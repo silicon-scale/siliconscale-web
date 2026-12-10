@@ -6,6 +6,7 @@ import { useCallback, useEffect, useId, useRef, useState, type TransitionEvent }
 import { Link, useLocation } from 'react-router-dom'
 import logo from '../assets/siliconscale-lockup.svg'
 import logoLight from '../assets/siliconscale-lockup-light.svg'
+import { CtaButton } from './home/CtaButton'
 import { useReveal } from '../context/RevealContext'
 import { trackEvent } from '@/utils/analytics'
 import { useScrollThreshold } from '@/hooks/useScrollThreshold'
@@ -294,19 +295,25 @@ export function Navbar() {
 
             <div className="flex items-center gap-4 md:gap-6">
               {!isMobile ? (
-                <motion.div
-                  whileHover={{ scale: 1.05, boxShadow: `0 0 20px ${brandGoldAlpha(0.3)}` }}
-                  whileTap={{ scale: 0.95 }}
-                  layout={false}
-                >
-                  <Link
-                    to="/contact"
-                    onClick={() => trackEvent('nav_click', { destination: 'contact' })}
-                    className={light ? `inline-flex min-h-11 items-center justify-center rounded-full bg-[#0B1220] px-6 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#1C2740] ${FOCUS_RING}` : bookCallClassName}
+                light ? (
+                  <CtaButton to="/contact" size="sm" onClick={() => trackEvent('nav_click', { destination: 'contact' })}>
+                    Start your business
+                  </CtaButton>
+                ) : (
+                  <motion.div
+                    whileHover={{ scale: 1.05, boxShadow: `0 0 20px ${brandGoldAlpha(0.3)}` }}
+                    whileTap={{ scale: 0.95 }}
+                    layout={false}
                   >
-                    {light ? 'Start a project' : 'Book Call'}
-                  </Link>
-                </motion.div>
+                    <Link
+                      to="/contact"
+                      onClick={() => trackEvent('nav_click', { destination: 'contact' })}
+                      className={bookCallClassName}
+                    >
+                      Book Call
+                    </Link>
+                  </motion.div>
+                )
               ) : null}
 
               <motion.button

@@ -19,10 +19,8 @@ import { useSectionInView } from '@/hooks/useSectionInView'
 import { trackEvent } from '@/utils/analytics'
 import { FOCUS_RING } from '@/lib/focus'
 import plaamStore from '@/assets/case-studies/plaam/2.webp?responsive'
-import plaamLogo from '@/assets/clients/plaam.webp'
-import lavviLogo from '@/assets/clients/lavvi.webp'
-import ddenLogo from '@/assets/clients/dden.webp'
-import siriLogo from '@/assets/clients/siri.webp'
+import markWhite from '@/assets/siliconscale-mark-white.svg'
+import { CtaButton } from './home/CtaButton'
 import './home/home.css'
 
 /*
@@ -106,9 +104,101 @@ function Ring({ value }: { value: number }) {
   )
 }
 
+type ChatItem =
+  | { at: number; kind: 'them' | 'us'; text: string; extra?: 'product' | 'pay' }
+  | { at: number; kind: 'typing' }
+  | { at: number; kind: 'system'; text: string }
+
+const CHAT: ChatItem[] = [
+  { at: 0, kind: 'them', text: 'Hi! Do you have bridal bangle sets in size 2.6?' },
+  { at: 1, kind: 'typing' },
+  { at: 2, kind: 'us', text: 'Yes, 3 sets in stock in 2.6. This one is our bestseller:', extra: 'product' },
+  { at: 3, kind: 'them', text: 'Lovely. Can I pay by UPI?' },
+  { at: 4, kind: 'typing' },
+  { at: 5, kind: 'us', text: 'Of course. Here is your secure link.', extra: 'pay' },
+  { at: 6, kind: 'system', text: 'Order #1048 confirmed' },
+]
+const STEP_MS = [1500, 1300, 2300, 1700, 1200, 2300, 3200]
+const LAST = STEP_MS.length - 1
+
+/** A SiliconScale AI sales agent taking an order over chat, on a loop. */
+function AgentChat({ run }: { run: boolean }) {
+  const [step, setStep] = useState(LAST)
+
+  useEffect(() => {
+    if (!run) {
+      setStep(LAST)
+      return
+    }
+    let t = 0
+    const tick = (n: number) => {
+      setStep(n)
+      const wait = n < 0 ? 700 : STEP_MS[n]
+      t = window.setTimeout(() => tick(n >= LAST ? -1 : n + 1), wait)
+    }
+    // Start from a full conversation so the first paint is never empty.
+    t = window.setTimeout(() => tick(-1), 2600)
+    return () => window.clearTimeout(t)
+  }, [run])
+
+  return (
+    <div className="hs-chat" data-reset={step < 0}>
+      <div className="hs-chat-head">
+        <span className="hs-chat-avatar">
+          <img src={markWhite} alt="" width={14} height={14} />
+        </span>
+        <span className="hs-chat-who">
+          <b>Store assistant</b>
+          <small>AI agent by SiliconScale</small>
+        </span>
+      </div>
+      <div className="hs-chat-body">
+        {CHAT.map((m, i) => {
+          if (m.kind === 'typing') {
+            return step === m.at ? (
+              <div key={i} className="hs-msg hs-msg--us hs-typing">
+                <i />
+                <i />
+                <i />
+              </div>
+            ) : null
+          }
+          if (step < m.at) return null
+          if (m.kind === 'system') {
+            return (
+              <div key={i} className="hs-sys">
+                <span className="hs-sys-tick">✓</span>
+                {m.text}
+              </div>
+            )
+          }
+          return (
+            <div key={i} className={`hs-msg hs-msg--${m.kind}`}>
+              {m.text}
+              {m.extra === 'product' ? (
+                <span className="hs-prod">
+                  <span className="hs-prod-img" />
+                  <span className="hs-prod-meta">
+                    <b>Kundan set</b>
+                    <small>₹1,850, size 2.6</small>
+                  </span>
+                </span>
+              ) : null}
+              {m.extra === 'pay' ? <span className="hs-pay">Pay ₹1,850 with UPI</span> : null}
+            </div>
+          )
+        })}
+      </div>
+      <div className="hs-chat-input">
+        <span>Message</span>
+        <i />
+      </div>
+    </div>
+  )
+}
+
 function HeroScene({ shown, motion }: { shown: boolean; motion: boolean }) {
   const stageRef = useRef<HTMLDivElement>(null)
-  const videoRef = useRef<HTMLVideoElement>(null)
 
   // Pointer parallax: desktop pointers only, rAF-throttled, off for reduced motion.
   useEffect(() => {
@@ -130,22 +220,6 @@ function HeroScene({ shown, motion }: { shown: boolean; motion: boolean }) {
     }
   }, [motion])
 
-  // Play the store walkthrough only while the hero is on screen.
-  useEffect(() => {
-    const v = videoRef.current
-    const stage = stageRef.current
-    if (!v || !stage) return
-    if (!motion) {
-      v.pause()
-      return
-    }
-    const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) void v.play().catch(() => {})
-      else v.pause()
-    })
-    io.observe(stage)
-    return () => io.disconnect()
-  }, [motion])
 
   return (
     <div
@@ -153,7 +227,7 @@ function HeroScene({ shown, motion }: { shown: boolean; motion: boolean }) {
       className="hs-stage"
       data-shown={shown}
       role="img"
-      aria-label="A phone playing the Siri Bridal Bangles store in front of the Plaam store in a browser, with cards showing Plaam's sales, its 16.96% conversion rate and a new order"
+      aria-label="A SiliconScale AI agent taking an order over chat on a phone, in front of a store we built, with cards showing 18 lakh rupees sold, a 14 to 17 percent conversion rate and an order taken on WhatsApp"
     >
       <Layer className="hs-slab" depth={5} order={0}>
         <span />
@@ -183,16 +257,7 @@ function HeroScene({ shown, motion }: { shown: boolean; motion: boolean }) {
       <Layer className="hs-phone" depth={24} order={2}>
         <div className="hs-device">
           <span className="hs-island" />
-          <video
-            ref={videoRef}
-            src="/videos/siri-bridal-bangles.mp4"
-            poster="/videos/siri-bridal-bangles-poster.jpg"
-            muted
-            loop
-            playsInline
-            autoPlay={motion}
-            preload="metadata"
-          />
+          <AgentChat run={shown && motion} />
         </div>
       </Layer>
 
@@ -201,22 +266,22 @@ function HeroScene({ shown, motion }: { shown: boolean; motion: boolean }) {
           <span>₹</span>
         </span>
         <span className="hs-order-text">
-          <b>New order on plaam.in</b>
-          <small>Paid via UPI, just now</small>
+          <b>Order taken on WhatsApp</b>
+          <small>By your AI agent, just now</small>
         </span>
       </Layer>
 
       <Layer className="hs-card hs-conv" depth={30} order={4}>
-        <Ring value={16.96} />
+        <Ring value={15.5} />
         <span>
-          <b>16.96%</b>
+          <b>14–17%</b>
           <small>of visitors buy</small>
         </span>
       </Layer>
 
       <Layer className="hs-card hs-sales" depth={32} order={5}>
-        <small>Plaam, total sales</small>
-        <b>₹12.8L+</b>
+        <small>Sold on stores we built</small>
+        <b>₹18L+</b>
         <Sparkline />
         <small className="hs-sales-foot">Since May 2026</small>
       </Layer>
@@ -299,35 +364,32 @@ function HeroSectionComponent() {
           </p>
 
           <div className={itemClass(3, 'mt-9 flex flex-wrap items-center gap-3')} onTransitionEnd={clearWillChange}>
-            <Link to="/contact" onClick={onStart} className={`${FOCUS_RING} hm-btn hm-btn--ink`}>
-              Start a project
-            </Link>
+            <CtaButton to="/contact" onClick={onStart}>
+              Start your business
+            </CtaButton>
             <Link to="/work" onClick={onWork} className={`${FOCUS_RING} hm-btn hm-btn--ghost`}>
               See our work
             </Link>
           </div>
 
-          <div className={itemClass(4, 'mt-10 flex items-center gap-4')} onTransitionEnd={clearWillChange}>
-            <div className="flex shrink-0 -space-x-2.5" aria-hidden>
-              {[plaamLogo, lavviLogo, ddenLogo, siriLogo].map((src) => (
-                <img
-                  key={src}
-                  src={src}
-                  alt=""
-                  width={40}
-                  height={40}
-                  className="h-10 w-10 rounded-full object-cover"
-                  style={{ boxShadow: '0 0 0 2.5px #F4F6F9' }}
-                />
-              ))}
-            </div>
-            <p className="max-w-[17rem] text-sm leading-5" style={{ color: '#4B5563' }}>
-              <strong className="font-semibold" style={{ color: '#0B1220' }}>
-                ₹18L+ sold
-              </strong>{' '}
-              on stores we built for Plaam, Lavvi and more
-            </p>
-          </div>
+          <dl className={itemClass(4, 'mt-10 flex items-stretch gap-6 sm:gap-8')} onTransitionEnd={clearWillChange}>
+            {[
+              ['1,800+', 'orders on stores we built'],
+              ['2,900+', 'customers since May 2026'],
+            ].map(([v, l], i) => (
+              <div key={v} className={`max-w-[12rem] ${i ? 'border-l pl-6 sm:pl-8' : ''}`} style={{ borderColor: '#D9DFE7' }}>
+                <dt className="sr-only">{l}</dt>
+                <dd>
+                  <span className="block text-[1.6rem] font-semibold leading-none tracking-[-0.045em]" style={{ color: '#0B1220' }}>
+                    {v}
+                  </span>
+                  <span className="mt-1.5 block text-[0.8rem] leading-5" style={{ color: '#4B5563' }}>
+                    {l}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         {/* --------------------------------------------------------- scene */}

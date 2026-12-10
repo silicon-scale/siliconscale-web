@@ -19,6 +19,7 @@ import ddenLogo from '@/assets/clients/dden.webp'
 import siriLogo from '@/assets/clients/siri.webp'
 import mark from '@/assets/siliconscale-mark-white.svg'
 
+import { CtaButton } from './CtaButton'
 import './home.css'
 
 /* ------------------------------------------------------------------ data */
@@ -190,25 +191,51 @@ function SectionHead({
   )
 }
 
-function Clients() {
+const CAPABILITIES = [
+  'Headless Shopify stores',
+  'AI sales agents',
+  'WhatsApp ordering',
+  'Custom platforms',
+  'UPI and payments',
+  'CRM automation',
+  'Admin dashboards',
+  'Integrations',
+] as const
+
+/** What we build, on a slow slanted ticker. Pauses on hover; static for reduced motion. */
+function Capabilities() {
+  const row = (hidden: boolean) => (
+    <ul className="hm-ticker-row" aria-hidden={hidden || undefined}>
+      {CAPABILITIES.map((c) => (
+        <li key={c}>
+          <span className="hm-ticker-tile" aria-hidden />
+          {c}
+        </li>
+      ))}
+    </ul>
+  )
   return (
-    <section aria-labelledby="hm-clients" className="pb-4 pt-2 lg:pt-0">
-      <div className="hm-shell">
-        <div className="mb-6 flex items-center justify-between gap-4">
-          <h2 id="hm-clients" className="hm-kicker">Our clients</h2>
-          <span className="hm-count">(4 brands, 2025–26)</span>
-        </div>
-        <ul className="hm-clients">
-          {CLIENTS.map((c) => (
-            <li key={c.name} className="hm-client hm-card">
-              <img src={c.logo} alt={`${c.name} logo`} width={320} height={320} loading="lazy" decoding="async" />
-              <p className="mt-3 px-1.5 text-[0.95rem] font-semibold tracking-[-0.02em]">{c.name}</p>
-              <p className="px-1.5 text-xs" style={{ color: '#6B7583' }}>{c.what}</p>
-            </li>
-          ))}
-        </ul>
+    <section aria-label="What we build" className="hm-ticker">
+      <div className="hm-ticker-track">
+        {row(false)}
+        {row(true)}
       </div>
     </section>
+  )
+}
+
+/** Brands we've built for: one quiet line, not a logo wall. */
+function BuiltFor() {
+  return (
+    <div className="mb-8 flex flex-wrap items-center gap-x-5 gap-y-3 md:mb-10">
+      <span className="text-xs" style={{ color: '#6B7583' }}>Built for</span>
+      {CLIENTS.map((c) => (
+        <span key={c.name} className="inline-flex items-center gap-2 text-sm font-semibold tracking-[-0.01em]">
+          <img src={c.logo} alt="" width={24} height={24} loading="lazy" decoding="async" className="h-6 w-6 rounded-md object-cover" />
+          {c.name}
+        </span>
+      ))}
+    </div>
   )
 }
 
@@ -305,11 +332,12 @@ function Work() {
           title="Stores that are open for business."
           aside={
             <div className="flex flex-col items-start gap-4">
-              <p className="hm-lede !text-[0.95rem]">Real brands, real orders. Every number below comes from the store's own Shopify analytics.</p>
+              <p className="hm-lede !text-[0.95rem]">Real orders on real stores. Every number below comes from the store's own Shopify analytics.</p>
               <Link to="/work" className={`hm-link ${FOCUS_RING}`}>View all work</Link>
             </div>
           }
         />
+        <BuiltFor />
         <div className="hm-work">
           {WORK.map((w) => (
             <WorkCard key={w.name} item={w} />
@@ -323,7 +351,7 @@ function Work() {
 function Services() {
   const [open, setOpen] = useState(0)
   return (
-    <section aria-labelledby="hm-services" className="px-3 sm:px-5 lg:px-6">
+    <section aria-labelledby="hm-services" className="px-3 pt-4 sm:px-5 lg:px-6">
       <div className="hm-dark mx-auto max-w-[90rem] py-14 lg:py-24">
         <div className="hm-shell">
           <p className="hm-kicker">What we do</p>
@@ -493,7 +521,9 @@ function Process() {
           aside={
             <div className="flex flex-col items-start gap-5">
               <p className="hm-lede !text-[0.95rem]">Clear scope, a preview you can click every week, and a launch date we plan around.</p>
-              <Link to="/contact" className={`hm-btn hm-btn--ink ${FOCUS_RING}`}>Start a project</Link>
+              <CtaButton to="/contact" onClick={() => trackEvent('cta_click', { location: 'home_process' })}>
+                Start your business
+              </CtaButton>
             </div>
           }
         />
@@ -655,7 +685,7 @@ function Contact() {
           style={{ background: '#8FABD4', transform: 'skewX(-14deg)' }}
         />
         <div className="hm-shell relative pb-16 sm:pb-0">
-          <p className="hm-kicker">Start a project</p>
+          <p className="hm-kicker">Let’s talk</p>
           <h2 id="hm-contact" className="hm-display mt-6 max-w-[14ch]" style={{ fontSize: 'clamp(2.6rem, 8vw, 6rem)' }}>
             Have a store to build?
           </h2>
@@ -663,13 +693,9 @@ function Contact() {
             Tell us what you sell and where it's stuck. We'll reply with how we'd build it, a timeline and a price.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link
-              to="/contact"
-              onClick={() => trackEvent('cta_click', { location: 'home_contact' })}
-              className={`hm-btn hm-btn--blue ${FOCUS_RING}`}
-            >
-              Tell us about your project
-            </Link>
+            <CtaButton to="/contact" variant="blue" onClick={() => trackEvent('cta_click', { location: 'home_contact' })}>
+              Start your business
+            </CtaButton>
             <a href="mailto:contact@siliconscale.dev" className={`hm-btn hm-btn--night-ghost ${FOCUS_RING}`}>
               contact@siliconscale.dev
             </a>
@@ -683,9 +709,9 @@ function Contact() {
 function HomeSectionsComponent() {
   return (
     <div className="hm">
-      <Clients />
-      <Work />
+      <Capabilities />
       <Services />
+      <Work />
       <WhyUs />
       <Process />
       <Plans />
