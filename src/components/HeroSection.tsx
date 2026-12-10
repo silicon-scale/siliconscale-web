@@ -20,6 +20,10 @@ import { trackEvent } from '@/utils/analytics'
 import { FOCUS_RING } from '@/lib/focus'
 import plaamStore from '@/assets/case-studies/plaam/2.webp?responsive'
 import markWhite from '@/assets/siliconscale-mark-white.svg'
+import plaamLogo from '@/assets/clients/plaam.webp'
+import lavviLogo from '@/assets/clients/lavvi.webp'
+import ddenLogo from '@/assets/clients/dden.webp'
+import siriLogo from '@/assets/clients/siri.webp'
 import { CtaButton } from './home/CtaButton'
 import './home/home.css'
 
@@ -372,24 +376,21 @@ function HeroSectionComponent() {
             </Link>
           </div>
 
-          <dl className={itemClass(4, 'mt-10 flex items-stretch gap-6 sm:gap-8')} onTransitionEnd={clearWillChange}>
-            {[
-              ['1,800+', 'orders on stores we built'],
-              ['2,900+', 'customers since May 2026'],
-            ].map(([v, l], i) => (
-              <div key={v} className={`max-w-[12rem] ${i ? 'border-l pl-6 sm:pl-8' : ''}`} style={{ borderColor: '#D9DFE7' }}>
-                <dt className="sr-only">{l}</dt>
-                <dd>
-                  <span className="block text-[1.6rem] font-semibold leading-none tracking-[-0.045em]" style={{ color: '#0B1220' }}>
-                    {v}
-                  </span>
-                  <span className="mt-1.5 block text-[0.8rem] leading-5" style={{ color: '#4B5563' }}>
-                    {l}
-                  </span>
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <div className={itemClass(4, 'mt-10 flex items-center gap-4 sm:gap-5')} onTransitionEnd={clearWillChange}>
+            <div className="hs-logos" aria-hidden>
+              {[plaamLogo, lavviLogo, ddenLogo, siriLogo].map((src, i) => (
+                <span key={src} style={{ zIndex: 4 - i }}>
+                  <img src={src} alt="" width={44} height={44} />
+                </span>
+              ))}
+            </div>
+            <p className="min-w-0 text-[0.8rem] leading-5 sm:text-sm sm:leading-6" style={{ color: '#4B5563' }}>
+              <strong className="block text-[0.98rem] font-semibold sm:text-[1.05rem] tracking-[-0.02em]" style={{ color: '#0B1220' }}>
+                Serving 2,900+ customers
+              </strong>
+              Trusted by 4 growing brands
+            </p>
+          </div>
         </div>
 
         {/* --------------------------------------------------------- scene */}

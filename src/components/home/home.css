@@ -985,3 +985,26 @@
   .hm-ticker-row { flex-wrap: wrap; gap: 0.5rem 0; }
   .hm-ticker-row[aria-hidden] { display: none; }
 }
+
+/* --- hero trust: overlapping client logos --- */
+.hs-logos { display: flex; padding: 4px; border-radius: 999px; background: #ffffff; box-shadow: 0 0 0 1px #e3e8ef, 0 10px 24px -18px rgba(11, 18, 32, 0.45); }
+.hs-logos { flex: none; }
+.hs-logos > span {
+  position: relative;
+  display: block;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: 0 0 0 3px #ffffff;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hs-logos > span + span { margin-left: -0.65rem; }
+@media (min-width: 640px) { .hs-logos > span { width: 2.75rem; height: 2.75rem; } }
+.hs-logos > span img { width: 100%; height: 100%; object-fit: cover; }
+.hs-logos:hover > span { transform: translateX(calc(var(--i, 0) * 1px)); }
+.hs-logos:hover > span:nth-child(2) { transform: translateX(6px); }
+.hs-logos:hover > span:nth-child(3) { transform: translateX(12px); }
+.hs-logos:hover > span:nth-child(4) { transform: translateX(18px); }
+.hs-logos:hover { padding-right: 22px; transition: padding 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) { .hs-logos > span, .hs-logos { transition: none; } }
