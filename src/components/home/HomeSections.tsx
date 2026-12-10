@@ -20,6 +20,7 @@ import workmitraShot from '@/assets/project-images/workmitra.webp?responsive'
 import { CtaButton } from './CtaButton'
 import { HomeBento } from './HomeBento'
 import { HomeServices } from './HomeServices'
+import { HomeContact } from './HomeContact'
 import './home.css'
 
 /* ------------------------------------------------------------------ data */
@@ -487,38 +488,6 @@ function Voices() {
   )
 }
 
-function Contact() {
-  return (
-    <section aria-labelledby="hm-contact" className="px-3 pb-3 sm:px-5 sm:pb-5 lg:px-6 lg:pb-6">
-      <div className="hm-dark relative mx-auto max-w-[90rem] overflow-hidden py-16 lg:py-28">
-        {/* The mark's accent tile, oversized, bleeding off the corner. */}
-        <span
-          aria-hidden
-          className="absolute -bottom-20 -right-24 h-44 w-44 rounded-[28px] opacity-90 sm:-right-16 sm:h-60 sm:w-60 lg:-bottom-32 lg:right-10 lg:h-[26rem] lg:w-[26rem] lg:rounded-[40px]"
-          style={{ background: '#8FABD4', transform: 'skewX(-14deg)' }}
-        />
-        <div className="hm-shell relative pb-16 sm:pb-0">
-          <p className="hm-kicker">Let’s talk</p>
-          <h2 id="hm-contact" className="hm-display mt-6 max-w-[14ch]" style={{ fontSize: 'clamp(2.6rem, 8vw, 6rem)' }}>
-            Have a store to build?
-          </h2>
-          <p className="mt-6 max-w-[30rem] text-base leading-7" style={{ color: '#A9B4C2' }}>
-            Tell us what you sell and where it's stuck. We'll reply with how we'd build it, a timeline and a price.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <CtaButton to="/contact" variant="blue" onClick={() => trackEvent('cta_click', { location: 'home_contact' })}>
-              Start your business
-            </CtaButton>
-            <a href="mailto:contact@siliconscale.dev" className={`hm-btn hm-btn--night-ghost ${FOCUS_RING}`}>
-              contact@siliconscale.dev
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function HomeSectionsComponent() {
   return (
     <div className="hm">
@@ -529,7 +498,7 @@ function HomeSectionsComponent() {
       <Process />
       <Plans />
       <Voices />
-      <Contact />
+      <HomeContact />
     </div>
   )
 }
