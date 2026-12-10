@@ -40,6 +40,7 @@ import axelsImage from '@/assets/project-images/axels.webp?responsive'
 import plaamImage from '@/assets/project-images/plaam.webp?responsive'
 import lavviImage from '@/assets/project-images/lavvi.webp?responsive'
 import siriImage from '@/assets/hero/siri-store.webp?responsive'
+import workmitraImage from '@/assets/project-images/workmitra.webp?responsive'
 
 import type { ResponsivePicture } from '@/types/images'
 
@@ -345,6 +346,25 @@ export const PROJECTS: Project[] = [
     challenge: placeholderChallenge('SIRI BRIDAL BANGLES'),
     solution: placeholderSolution('SIRI BRIDAL BANGLES'),
     results: placeholderResults('SIRI BRIDAL BANGLES'),
+  },
+  {
+    id: 'workmitra',
+    slug: 'workmitra',
+    title: 'WorkMitra',
+    description:
+      'A home services platform for Kakinada: customers book electricians, plumbers, carpenters and AC repair in minutes, and partners manage their jobs. Live at workmitra.in.',
+    image: workmitraImage,
+    imageAlt: 'WorkMitra homepage: "Handled with care, by people you can trust." with service categories',
+    link: 'https://www.workmitra.in/',
+    websiteUrl: 'https://www.workmitra.in/',
+    tag: 'Home Services Platform',
+    year: '2026',
+    services: 'UI/UX · PLATFORM · BOOKINGS · PAYMENTS',
+    statOverlay: { value: 'Live', label: 'Platform' },
+    gallery: galleryFrom(workmitraImage),
+    challenge: placeholderChallenge('WORKMITRA'),
+    solution: placeholderSolution('WORKMITRA'),
+    results: placeholderResults('WORKMITRA'),
   },
   {
     id: 'axels',

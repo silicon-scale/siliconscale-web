@@ -24,6 +24,7 @@ import plaamLogo from '@/assets/clients/plaam.webp'
 import lavviLogo from '@/assets/clients/lavvi.webp'
 import ddenLogo from '@/assets/clients/dden.webp'
 import siriLogo from '@/assets/clients/siri.webp'
+import workmitraLogo from '@/assets/clients/workmitra.webp'
 import { CtaButton } from './home/CtaButton'
 import './home/home.css'
 
@@ -473,11 +474,11 @@ function HeroSectionComponent() {
 
           <div className="mt-10 flex items-center gap-4 sm:gap-5">
             <div className="hs-logos hr-pop" style={{ '--hd': '0.95s' } as CSSProperties} aria-hidden>
-              {[plaamLogo, lavviLogo, ddenLogo, siriLogo].map((src, i) => (
+              {[plaamLogo, lavviLogo, siriLogo, workmitraLogo, ddenLogo].map((src, i) => (
                 <span
                   key={src}
                   className="hr-logo"
-                  style={{ zIndex: 4 - i, '--hd': `${1.05 + i * 0.08}s` } as CSSProperties}
+                  style={{ zIndex: 5 - i, '--hd': `${1.05 + i * 0.08}s` } as CSSProperties}
                 >
                   <img src={src} alt="" width={44} height={44} />
                 </span>
@@ -490,7 +491,7 @@ function HeroSectionComponent() {
               <strong className="block text-[0.98rem] font-semibold tracking-[-0.02em] sm:text-[1.05rem]" style={{ color: '#0B1220' }}>
                 Serving 2,900+ customers
               </strong>
-              Trusted by 4 growing brands
+              Trusted by 5 growing brands
             </p>
           </div>
         </div>

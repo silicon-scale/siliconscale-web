@@ -8,18 +8,18 @@ import { trackEvent } from '@/utils/analytics'
 import type { ResponsivePicture } from '@/types/images'
 
 import plaamShot from '@/assets/case-studies/plaam/2.webp?responsive'
-import plaamShot2 from '@/assets/case-studies/plaam/4.webp?responsive'
 import lavviShot from '@/assets/project-images/lavvi.webp?responsive'
 import ddenShot from '@/assets/project-images/dden.webp?responsive'
 import mnrdcShot from '@/assets/project-images/mnrdc.webp?responsive'
-import siriShot from '@/assets/hero/siri-store.webp?responsive'
 import plaamLogo from '@/assets/clients/plaam.webp'
 import lavviLogo from '@/assets/clients/lavvi.webp'
 import ddenLogo from '@/assets/clients/dden.webp'
 import siriLogo from '@/assets/clients/siri.webp'
-import mark from '@/assets/siliconscale-mark-white.svg'
+import workmitraLogo from '@/assets/clients/workmitra.webp'
+import workmitraShot from '@/assets/project-images/workmitra.webp?responsive'
 
 import { CtaButton } from './CtaButton'
+import { HomeBento } from './HomeBento'
 import './home.css'
 
 /* ------------------------------------------------------------------ data */
@@ -29,9 +29,11 @@ const CLIENTS = [
   { name: 'Lavvi', what: 'Craft & jewellery store', logo: lavviLogo },
   { name: 'Siri Bridal Bangles', what: 'Bridal bangles store', logo: siriLogo },
   { name: 'DDEN', what: 'Platform for fashion designers', logo: ddenLogo },
+  { name: 'WorkMitra', what: 'Home services platform', logo: workmitraLogo },
 ] as const
 
 type WorkItem = {
+  featured?: boolean
   name: string
   kind: string
   tags: string[]
@@ -54,6 +56,7 @@ const WORK: WorkItem[] = [
     ],
     shot: plaamShot,
     to: '/work/plaam',
+    featured: true,
   },
   {
     name: 'Lavvi',
@@ -79,6 +82,13 @@ const WORK: WorkItem[] = [
     tags: ['Platform', 'Three portals'],
     shot: ddenShot,
     to: '/work/dden',
+  },
+  {
+    name: 'WorkMitra',
+    kind: 'Home services you can book in minutes, in Kakinada',
+    tags: ['Platform', 'Bookings & payments'],
+    shot: workmitraShot,
+    href: 'https://www.workmitra.in/',
   },
 ]
 
@@ -309,7 +319,7 @@ function WorkCard({ item }: { item: WorkItem }) {
   const track = () => trackEvent('project_click', { project_name: item.name, surface: 'home' })
   if (item.to)
     return (
-      <Link to={item.to} onClick={track} className={`hm-work-card hm-card ${FOCUS_RING}`} aria-label={`${item.name} case study`}>
+      <Link to={item.to} onClick={track} className={`hm-work-card hm-card ${item.featured ? 'hm-work-card--wide' : ''} ${FOCUS_RING}`} aria-label={`${item.name} case study`}>
         {body}
       </Link>
     )
@@ -402,97 +412,6 @@ function Services() {
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
             <p className="text-sm" style={{ color: '#A9B4C2' }}>Not sure which one you need? Tell us the problem and we'll suggest the build.</p>
             <Link to="/services" className={`hm-btn hm-btn--night-ghost ${FOCUS_RING}`}>All services</Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function MiniBrowser({ url, shot }: { url: string; shot: ResponsivePicture }) {
-  return (
-    <div className="hm-browser">
-      <div className="hm-browser-bar"><i /><i /><i /><em>{url}</em></div>
-      <div className="relative aspect-[4/5] overflow-hidden">
-        <OptimizedImage src={shot} alt="" fill loading="lazy" decoding="async" sizes="160px" style={{ objectFit: 'cover', objectPosition: 'top center' }} />
-      </div>
-    </div>
-  )
-}
-
-function WhyUs() {
-  return (
-    <section aria-labelledby="hm-why" className="hm-section">
-      <div className="hm-shell">
-        <SectionHead
-          id="hm-why"
-          kicker="Why SiliconScale"
-          title={<>The shorter way to a store <span className="hm-mark">that sells.</span></>}
-          aside={<p className="hm-lede !text-[0.95rem]">Small senior team, one owner per project, and numbers you can check on a live store.</p>}
-        />
-        <div className="hm-bento">
-          <div className="hm-b-a hm-dark flex flex-col justify-between gap-10">
-            <img src={mark} alt="" width={36} height={36} className="h-9 w-9" />
-            <ol className="grid gap-0 text-sm" style={{ color: '#A9B4C2' }}>
-              {['Design', 'Build', 'Launch', 'Care'].map((s, i) => (
-                <li key={s} className="flex gap-4 border-t py-3" style={{ borderColor: '#23272E' }}>
-                  <span className="tabular-nums">0{i + 1}</span>
-                  <span style={{ color: '#F2F4F7' }}>{s}</span>
-                </li>
-              ))}
-            </ol>
-            <div>
-              <h3 className="hm-h3" style={{ color: '#F2F4F7' }}>One team, start to finish.</h3>
-              <p className="mt-2 text-sm leading-6" style={{ color: '#A9B4C2' }}>
-                The people who design your store are the ones who build it, launch it and look after it.
-              </p>
-            </div>
-          </div>
-
-          <div className="hm-b-b hm-card flex flex-col">
-            <div className="flex items-start justify-between gap-4">
-              <h3 className="hm-h3">Live stores, not mockups</h3>
-              <Link to="/work" className={`hm-link shrink-0 !text-xs ${FOCUS_RING}`}>All projects</Link>
-            </div>
-            <div className="mt-6 grid grid-cols-3 items-end gap-2.5 sm:gap-3">
-              <MiniBrowser url="plaam.in" shot={plaamShot2} />
-              <div className="-translate-y-3"><MiniBrowser url="lavvistore.com" shot={lavviShot} /></div>
-              <MiniBrowser url="siri" shot={siriShot} />
-            </div>
-          </div>
-
-          <div className="hm-b-c hm-card flex flex-col justify-between gap-8">
-            <p className="hm-tag">Plaam, May to Dec 2026</p>
-            <div>
-              <p className="text-[3.4rem] font-semibold leading-none tracking-[-0.06em]">16.96%</p>
-              <p className="mt-3 text-sm leading-6" style={{ color: '#4B5563' }}>
-                of visitors placed an order. Most online stores convert 1–3%.
-              </p>
-            </div>
-          </div>
-
-          <div className="hm-b-d hm-card flex flex-col justify-between gap-8">
-            <p className="hm-tag">Credentials</p>
-            <div>
-              <h3 className="hm-h3">Registered and accountable.</h3>
-              <ul className="mt-4 grid gap-2.5" style={{ color: '#0B1220' }}>
-                <li className="hm-check">Shopify Partner</li>
-                <li className="hm-check">MSME (Udyam) registered business</li>
-                <li className="hm-check">Based in Nellore, building for clients across India</li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="hm-b-e flex flex-col justify-between gap-8" style={{ background: '#8FABD4', color: '#07090C' }}>
-            <p className="text-xs font-medium" style={{ color: '#1C2B44' }}>How we work with you</p>
-            <div>
-              <h3 className="hm-h3">Focus on the business. We'll handle the web.</h3>
-              <ul className="mt-4 grid gap-2.5">
-                <li className="hm-check">You talk to the people building it</li>
-                <li className="hm-check">A working preview every week</li>
-                <li className="hm-check">Support after launch</li>
-              </ul>
-            </div>
           </div>
         </div>
       </div>
@@ -709,10 +628,10 @@ function Contact() {
 function HomeSectionsComponent() {
   return (
     <div className="hm">
+      <HomeBento />
       <Capabilities />
       <Services />
       <Work />
-      <WhyUs />
       <Process />
       <Plans />
       <Voices />
