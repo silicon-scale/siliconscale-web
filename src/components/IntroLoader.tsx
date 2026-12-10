@@ -54,8 +54,8 @@ function waitCriticalAssets(signal: AbortSignal): Promise<void> {
     try {
       if (document.fonts?.load) {
         await Promise.all([
-          document.fonts.load('700 48px "Open Sans"'),
-          document.fonts.load('400 16px "Open Sans"'),
+          document.fonts.load('600 48px "Sora"'),
+          document.fonts.load('400 16px "Sora"'),
         ])
         await document.fonts.ready
       }
@@ -243,7 +243,7 @@ export function IntroLoader({ visible, onExitComplete }: IntroLoaderProps) {
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          background: var(--brand-black);
+          background: #F4F6F9;
           transform: translate3d(0, 0, 0) scale(1);
           opacity: 1;
           pointer-events: auto;
@@ -275,17 +275,17 @@ export function IntroLoader({ visible, onExitComplete }: IntroLoaderProps) {
         }
         .intro-wordmark {
           margin: 0;
-          font-family: 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-          font-weight: 700;
+          font-family: 'Sora', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+          font-weight: 600;
           /* Tuned for single-line "SiliconScale" from ~320px through large desktop */
           font-size: clamp(1.75rem, 0.4rem + 8.2vw, 6.75rem);
           line-height: 1;
-          letter-spacing: -0.03em;
+          letter-spacing: -0.05em;
           white-space: nowrap;
           user-select: none;
         }
         .intro-wordmark--base {
-          color: rgba(255, 255, 255, 0.18);
+          color: rgba(11, 18, 32, 0.08);
         }
         .intro-liquid {
           position: absolute;
@@ -308,25 +308,25 @@ export function IntroLoader({ visible, onExitComplete }: IntroLoaderProps) {
           transform: translate3d(0, -100%, 0);
         }
         .intro-wordmark--fill {
-          color: #ffffff;
+          color: #0B1220;
         }
         .intro-progress {
           position: absolute;
           right: 0.05em;
           top: calc(100% + 0.55em);
           margin: 0;
-          font-family: 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+          font-family: 'Sora', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
           font-weight: 400;
           font-size: clamp(0.65rem, 0.35rem + 1.1vw, 0.95rem);
-          letter-spacing: 0.12em;
+          letter-spacing: 0.02em;
           text-transform: lowercase;
-          color: rgba(255, 255, 255, 0.45);
+          color: rgba(11, 18, 32, 0.45);
           white-space: nowrap;
           pointer-events: none;
         }
         .intro-progress-num {
           font-variant-numeric: tabular-nums;
-          color: rgba(255, 255, 255, 0.62);
+          color: #2F4A70;
         }
       `}</style>
 

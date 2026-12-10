@@ -3,6 +3,7 @@
 import { useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import {
+  Fragment,
   memo,
   useCallback,
   useEffect,
@@ -10,7 +11,6 @@ import {
   useState,
   type CSSProperties,
   type ReactNode,
-  type TransitionEvent,
 } from 'react'
 
 import { OptimizedImage } from './OptimizedImage'
@@ -36,12 +36,7 @@ import './home/home.css'
  * layers drift with the pointer at different depths.
  */
 
-function clearWillChange(e: TransitionEvent<HTMLElement>) {
-  if (e.target !== e.currentTarget) return
-  if (e.propertyName !== 'transform' && e.propertyName !== 'opacity') return
-  e.currentTarget.style.willChange = 'auto'
-  e.currentTarget.classList.remove('is-animating')
-}
+const HEADLINE = ['We', 'build', 'software', 'that', 'sells.'] as const
 
 function Layer({
   className,
@@ -108,94 +103,188 @@ function Ring({ value }: { value: number }) {
   )
 }
 
-type ChatItem =
-  | { at: number; kind: 'them' | 'us'; text: string; extra?: 'product' | 'pay' }
-  | { at: number; kind: 'typing' }
-  | { at: number; kind: 'system'; text: string }
+type ChatMsg =
+  | { id: number; kind: 'me'; text: string; time: string; read: boolean }
+  | { id: number; kind: 'agent'; text: string; time: string; extra?: 'product' | 'pay' }
+  | { id: number; kind: 'sys'; text: string }
 
-const CHAT: ChatItem[] = [
-  { at: 0, kind: 'them', text: 'Hi! Do you have bridal bangle sets in size 2.6?' },
-  { at: 1, kind: 'typing' },
-  { at: 2, kind: 'us', text: 'Yes, 3 sets in stock in 2.6. This one is our bestseller:', extra: 'product' },
-  { at: 3, kind: 'them', text: 'Lovely. Can I pay by UPI?' },
-  { at: 4, kind: 'typing' },
-  { at: 5, kind: 'us', text: 'Of course. Here is your secure link.', extra: 'pay' },
-  { at: 6, kind: 'system', text: 'Order #1048 confirmed' },
+const FINAL_CHAT: ChatMsg[] = [
+  { id: 1, kind: 'me', text: 'Hi! Do you have bridal bangle sets in size 2.6?', time: '10:42', read: true },
+  { id: 2, kind: 'agent', text: 'Yes, 3 sets are in stock in 2.6. This one is our bestseller:', time: '10:42', extra: 'product' },
+  { id: 3, kind: 'me', text: 'Lovely. Can I pay by UPI?', time: '10:43', read: true },
+  { id: 4, kind: 'agent', text: 'Of course. Here is your secure link.', time: '10:43', extra: 'pay' },
+  { id: 5, kind: 'sys', text: 'Paid. Order #1048 confirmed' },
 ]
-const STEP_MS = [1500, 1300, 2300, 1700, 1200, 2300, 3200]
-const LAST = STEP_MS.length - 1
 
-/** A SiliconScale AI sales agent taking an order over chat, on a loop. */
+function Ticks({ read }: { read: boolean }) {
+  return (
+    <svg viewBox="0 0 18 10" className="hs-ticks" data-read={read} aria-hidden>
+      <path d="M1 5.5 3.8 8.3 9.5 1.8M7 7.6l.7.7 5.7-6.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+/**
+ * A customer chatting with a SiliconScale AI sales agent, played like a real
+ * conversation: typing in the input bar, send, read ticks, "typing…", a
+ * product card, a UPI link that gets tapped, and the order confirmation.
+ */
 function AgentChat({ run }: { run: boolean }) {
-  const [step, setStep] = useState(LAST)
+  const [msgs, setMsgs] = useState<ChatMsg[]>(FINAL_CHAT)
+  const [draft, setDraft] = useState('')
+  const [typing, setTyping] = useState(false)
+  const [paying, setPaying] = useState(false)
+  const [fading, setFading] = useState(false)
+  const [sent, setSent] = useState(0)
 
   useEffect(() => {
     if (!run) {
-      setStep(LAST)
+      setMsgs(FINAL_CHAT)
+      setDraft('')
+      setTyping(false)
+      setPaying(false)
+      setFading(false)
       return
     }
-    let t = 0
-    const tick = (n: number) => {
-      setStep(n)
-      const wait = n < 0 ? 700 : STEP_MS[n]
-      t = window.setTimeout(() => tick(n >= LAST ? -1 : n + 1), wait)
+    let alive = true
+    const timers = new Set<number>()
+    const sleep = (ms: number) =>
+      new Promise<void>((resolve, reject) => {
+        const t = window.setTimeout(() => {
+          timers.delete(t)
+          if (alive) resolve()
+          else reject(new Error('stopped'))
+        }, ms)
+        timers.add(t)
+      })
+    let id = 100
+    const push = (m: ChatMsg) => setMsgs((list) => [...list, m])
+
+    const typeAndSend = async (text: string, time: string) => {
+      for (let i = 1; i <= text.length; i++) {
+        setDraft(text.slice(0, i))
+        const ch = text[i - 1]
+        await sleep(ch === ' ' ? 70 : ch === '?' || ch === '.' || ch === '!' ? 160 : 38)
+      }
+      await sleep(320)
+      setDraft('')
+      setSent((n) => n + 1)
+      const mine = ++id
+      push({ id: mine, kind: 'me', text, time, read: false })
+      await sleep(650)
+      setMsgs((list) => list.map((m) => (m.id === mine && m.kind === 'me' ? { ...m, read: true } : m)))
     }
-    // Start from a full conversation so the first paint is never empty.
-    t = window.setTimeout(() => tick(-1), 2600)
-    return () => window.clearTimeout(t)
+
+    const play = async () => {
+      for (;;) {
+        setMsgs([])
+        setPaying(false)
+        setFading(false)
+        await sleep(700)
+        await typeAndSend('Hi! Do you have bridal bangle sets in size 2.6?', '10:42')
+        await sleep(250)
+        setTyping(true)
+        await sleep(1500)
+        setTyping(false)
+        push({ id: ++id, kind: 'agent', text: 'Yes, 3 sets are in stock in 2.6. This one is our bestseller:', time: '10:42', extra: 'product' })
+        await sleep(1900)
+        await typeAndSend('Lovely. Can I pay by UPI?', '10:43')
+        await sleep(200)
+        setTyping(true)
+        await sleep(1100)
+        setTyping(false)
+        push({ id: ++id, kind: 'agent', text: 'Of course. Here is your secure link.', time: '10:43', extra: 'pay' })
+        await sleep(1500)
+        setPaying(true)
+        await sleep(900)
+        push({ id: ++id, kind: 'sys', text: 'Paid. Order #1048 confirmed' })
+        await sleep(3600)
+        setFading(true)
+        await sleep(650)
+      }
+    }
+    play().catch(() => {})
+    return () => {
+      alive = false
+      timers.forEach((t) => window.clearTimeout(t))
+      timers.clear()
+    }
   }, [run])
 
   return (
-    <div className="hs-chat" data-reset={step < 0}>
+    <div className="hs-chat" data-fading={fading}>
       <div className="hs-chat-head">
         <span className="hs-chat-avatar">
           <img src={markWhite} alt="" width={14} height={14} />
         </span>
         <span className="hs-chat-who">
           <b>Store assistant</b>
-          <small>AI agent by SiliconScale</small>
+          <small data-typing={typing}>{typing ? 'typing…' : 'AI agent by SiliconScale'}</small>
         </span>
       </div>
       <div className="hs-chat-body">
-        {CHAT.map((m, i) => {
-          if (m.kind === 'typing') {
-            return step === m.at ? (
-              <div key={i} className="hs-msg hs-msg--us hs-typing">
-                <i />
-                <i />
-                <i />
-              </div>
-            ) : null
-          }
-          if (step < m.at) return null
-          if (m.kind === 'system') {
-            return (
-              <div key={i} className="hs-sys">
-                <span className="hs-sys-tick">✓</span>
-                {m.text}
-              </div>
-            )
-          }
-          return (
-            <div key={i} className={`hs-msg hs-msg--${m.kind}`}>
-              {m.text}
-              {m.extra === 'product' ? (
-                <span className="hs-prod">
-                  <span className="hs-prod-img" />
-                  <span className="hs-prod-meta">
-                    <b>Kundan set</b>
-                    <small>₹1,850, size 2.6</small>
+        {msgs.map((m) => (
+          <div key={m.id} className="hs-row" data-kind={m.kind}>
+            <div className="hs-row-inner">
+              {m.kind === 'sys' ? (
+                <div className="hs-sys">
+                  <span className="hs-sys-tick">✓</span>
+                  {m.text}
+                </div>
+              ) : (
+                <div className={`hs-msg hs-msg--${m.kind}`}>
+                  {m.text}
+                  {m.kind === 'agent' && m.extra === 'product' ? (
+                    <span className="hs-prod">
+                      <span className="hs-prod-img" />
+                      <span className="hs-prod-meta">
+                        <b>Kundan set</b>
+                        <small>₹1,850, size 2.6</small>
+                      </span>
+                    </span>
+                  ) : null}
+                  {m.kind === 'agent' && m.extra === 'pay' ? (
+                    <span className="hs-pay" data-pressed={paying}>
+                      {paying ? 'Paid with UPI ✓' : 'Pay ₹1,850 with UPI'}
+                    </span>
+                  ) : null}
+                  <span className="hs-meta">
+                    {m.time}
+                    {m.kind === 'me' ? <Ticks read={m.read} /> : null}
                   </span>
-                </span>
-              ) : null}
-              {m.extra === 'pay' ? <span className="hs-pay">Pay ₹1,850 with UPI</span> : null}
+                </div>
+              )}
             </div>
-          )
-        })}
+          </div>
+        ))}
+        {typing ? (
+          <div className="hs-row" data-kind="agent">
+            <div className="hs-row-inner">
+              <div className="hs-msg hs-msg--agent hs-typing">
+                <i />
+                <i />
+                <i />
+              </div>
+            </div>
+          </div>
+        ) : null}
       </div>
-      <div className="hs-chat-input">
-        <span>Message</span>
-        <i />
+      <div className="hs-chat-input" data-active={draft.length > 0}>
+        <span className="hs-draft">
+          {draft ? (
+            <>
+              {draft}
+              <span className="hs-caret" />
+            </>
+          ) : (
+            'Message'
+          )}
+        </span>
+        <i key={sent} className="hs-send">
+          <svg viewBox="0 0 16 16" aria-hidden>
+            <path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </i>
       </div>
     </div>
   )
@@ -325,17 +414,6 @@ function HeroSectionComponent() {
 
   const animate = !prefersReducedMotion
 
-  const itemClass = (index: number, extra = '') =>
-    [
-      'reveal-item',
-      `reveal-item--${index}`,
-      extra,
-      revealClassOn ? 'is-revealed' : '',
-      revealClassOn && animate ? 'is-animating' : '',
-    ]
-      .filter(Boolean)
-      .join(' ')
-
   const onStart = useCallback(() => trackEvent('cta_click', { location: 'hero' }), [])
   const onWork = useCallback(() => trackEvent('cta_click', { location: 'hero_work' }), [])
 
@@ -343,7 +421,8 @@ function HeroSectionComponent() {
     <section
       ref={sectionRef}
       aria-label="Hero"
-      className="hm relative isolate w-full overflow-hidden"
+      className="hm hr-hero relative isolate w-full overflow-hidden"
+      data-in={revealClassOn}
       style={{ contain: 'layout paint' }}
     >
       <div aria-hidden className="hs-backdrop" />
@@ -351,41 +430,64 @@ function HeroSectionComponent() {
       <div className="hm-shell grid min-h-[100svh] grid-cols-1 content-center gap-y-12 pb-16 pt-28 sm:pt-32 lg:grid-cols-[1fr_1.08fr] lg:gap-x-8 lg:pb-20">
         {/* ---------------------------------------------------------- copy */}
         <div className="relative z-10 flex flex-col lg:self-center">
-          <p className={itemClass(0, 'hm-kicker')} onTransitionEnd={clearWillChange}>
+          <p className="hm-kicker hr-fade" style={{ '--hd': '0s' } as CSSProperties}>
             Shopify Partner studio
           </p>
 
-          <h1 className={itemClass(1, 'hm-display mt-6')} onTransitionEnd={clearWillChange}>
-            We build software that{' '}
-            <span className="hm-mark" data-ready={revealClassOn ? 'true' : 'false'}>
-              sells.
-            </span>
+          <h1 className="hm-display mt-6" aria-label="We build software that sells.">
+            {HEADLINE.map((w, i) => (
+              <Fragment key={w}>
+              <span className="hr-line" aria-hidden>
+                <span className="hr-word" style={{ '--hd': `${0.12 + i * 0.075}s` } as CSSProperties}>
+                  {w === 'sells.' ? (
+                    <span className="hm-mark" data-ready={revealClassOn ? 'true' : 'false'}>
+                      sells.
+                    </span>
+                  ) : (
+                    w
+                  )}
+                </span>
+              </span>
+              {i < HEADLINE.length - 1 ? ' ' : null}
+              </Fragment>
+            ))}
           </h1>
 
-          <p className={itemClass(2, 'hm-lede mt-7')} onTransitionEnd={clearWillChange}>
+          <p className="hm-lede hr-fade mt-7" style={{ '--hd': '0.6s' } as CSSProperties}>
             Headless Shopify stores, custom platforms and agentic systems for
             businesses that have outgrown templates and spreadsheets.
           </p>
 
-          <div className={itemClass(3, 'mt-9 flex flex-wrap items-center gap-3')} onTransitionEnd={clearWillChange}>
-            <CtaButton to="/contact" onClick={onStart}>
-              Start your business
-            </CtaButton>
-            <Link to="/work" onClick={onWork} className={`${FOCUS_RING} hm-btn hm-btn--ghost`}>
-              See our work
-            </Link>
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <span className="hr-pop" style={{ '--hd': '0.75s' } as CSSProperties}>
+              <CtaButton to="/contact" onClick={onStart}>
+                Start your business
+              </CtaButton>
+            </span>
+            <span className="hr-pop" style={{ '--hd': '0.84s' } as CSSProperties}>
+              <Link to="/work" onClick={onWork} className={`${FOCUS_RING} hm-btn hm-btn--ghost`}>
+                See our work
+              </Link>
+            </span>
           </div>
 
-          <div className={itemClass(4, 'mt-10 flex items-center gap-4 sm:gap-5')} onTransitionEnd={clearWillChange}>
-            <div className="hs-logos" aria-hidden>
+          <div className="mt-10 flex items-center gap-4 sm:gap-5">
+            <div className="hs-logos hr-pop" style={{ '--hd': '0.95s' } as CSSProperties} aria-hidden>
               {[plaamLogo, lavviLogo, ddenLogo, siriLogo].map((src, i) => (
-                <span key={src} style={{ zIndex: 4 - i }}>
+                <span
+                  key={src}
+                  className="hr-logo"
+                  style={{ zIndex: 4 - i, '--hd': `${1.05 + i * 0.08}s` } as CSSProperties}
+                >
                   <img src={src} alt="" width={44} height={44} />
                 </span>
               ))}
             </div>
-            <p className="min-w-0 text-[0.8rem] leading-5 sm:text-sm sm:leading-6" style={{ color: '#4B5563' }}>
-              <strong className="block text-[0.98rem] font-semibold sm:text-[1.05rem] tracking-[-0.02em]" style={{ color: '#0B1220' }}>
+            <p
+              className="hr-fade min-w-0 text-[0.8rem] leading-5 sm:text-sm sm:leading-6"
+              style={{ color: '#4B5563', '--hd': '1.2s' } as CSSProperties}
+            >
+              <strong className="block text-[0.98rem] font-semibold tracking-[-0.02em] sm:text-[1.05rem]" style={{ color: '#0B1220' }}>
                 Serving 2,900+ customers
               </strong>
               Trusted by 4 growing brands

@@ -815,7 +815,7 @@
   overflow: hidden;
   transition: opacity 0.5s;
 }
-.hs-chat[data-reset='true'] .hs-chat-body { opacity: 0; }
+
 .hs-msg {
   max-width: 86%;
   padding: 1.3cqw 1.8cqw;
@@ -913,14 +913,8 @@
   color: #a9b4c2;
   box-shadow: 0 0 0 1px #e3e8ef;
 }
-.hs-chat-input span { flex: 1; }
-.hs-chat-input i {
-  width: 4.2cqw;
-  height: 4.2cqw;
-  border-radius: 1cqw;
-  background: #8fabd4;
-  transform: skewX(-14deg);
-}
+
+
 @keyframes hs-pop {
   from { opacity: 0; transform: translateY(1.5cqw) scale(0.96); }
   to { opacity: 1; transform: none; }
@@ -1008,3 +1002,147 @@
 .hs-logos:hover > span:nth-child(4) { transform: translateX(18px); }
 .hs-logos:hover { padding-right: 22px; transition: padding 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
 @media (prefers-reduced-motion: reduce) { .hs-logos > span, .hs-logos { transition: none; } }
+
+/* =====================================================================
+ * Hero entrance — one orchestrated sequence, driven by [data-in] on the section.
+ * ===================================================================== */
+.hr-hero { --hr-ease: cubic-bezier(0.22, 1, 0.36, 1); --hr-spring: cubic-bezier(0.34, 1.45, 0.64, 1); }
+.hr-line {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  padding-right: 0.08em;
+  margin-right: -0.08em;
+}
+.hr-word {
+  display: inline-block;
+  transform: translate3d(0, 108%, 0) rotate(5deg);
+  transform-origin: 0 100%;
+  transition: transform 1s var(--hr-ease) var(--hd, 0s);
+}
+.hr-fade {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.9s var(--hr-ease) var(--hd, 0s),
+    filter 0.9s var(--hr-ease) var(--hd, 0s),
+    transform 0.9s var(--hr-ease) var(--hd, 0s);
+}
+.hr-pop {
+  display: inline-flex;
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.94);
+  transition:
+    opacity 0.7s var(--hr-ease) var(--hd, 0s),
+    transform 0.9s var(--hr-spring) var(--hd, 0s);
+}
+.hr-logo {
+  opacity: 0;
+  transform: scale(0.4) rotate(-20deg);
+  transition:
+    opacity 0.5s var(--hr-ease) var(--hd, 0s),
+    transform 0.7s var(--hr-spring) var(--hd, 0s);
+}
+.hr-hero[data-in='true'] .hr-word { transform: none; }
+.hr-hero[data-in='true'] .hr-fade { opacity: 1; filter: none; transform: none; }
+.hr-hero[data-in='true'] .hr-pop { opacity: 1; transform: none; }
+.hr-hero[data-in='true'] .hr-logo { opacity: 1; transform: none; }
+/* highlighter sweeps in once the last word has landed */
+.hr-hero .hm-mark::before { transition-delay: 0.95s; }
+
+/* scene layers: later start, blur to sharp, cards with a little spring */
+.hr-hero .hs-inner {
+  filter: blur(10px);
+  transition:
+    opacity 1s var(--ease) calc(0.55s + var(--o) * 0.12s),
+    filter 1s var(--ease) calc(0.55s + var(--o) * 0.12s),
+    transform 1.1s var(--ease) calc(0.55s + var(--o) * 0.12s);
+}
+.hr-hero .hs-card .hs-inner {
+  transform: translate3d(0, 4cqw, 0) scale(0.85);
+  transition:
+    opacity 0.8s var(--ease) calc(0.7s + var(--o) * 0.14s),
+    filter 0.8s var(--ease) calc(0.7s + var(--o) * 0.14s),
+    transform 1s cubic-bezier(0.34, 1.45, 0.64, 1) calc(0.7s + var(--o) * 0.14s);
+}
+.hr-hero .hs-slab .hs-inner { transform: translate3d(8cqw, 0, 0) scaleX(0.6); transform-origin: right center; }
+.hr-hero .hs-stage[data-shown='true'] .hs-inner { filter: none; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hr-word, .hr-fade, .hr-pop, .hr-logo, .hr-hero .hs-inner { transition: none !important; filter: none !important; }
+}
+
+/* =====================================================================
+ * Chat realism
+ * ===================================================================== */
+.hs-chat[data-fading='true'] .hs-chat-body { opacity: 0; }
+.hs-chat-who small[data-typing='true'] { color: #2f8f5b; font-weight: 600; }
+.hs-row { display: grid; grid-template-rows: 1fr; animation: hs-grow 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hs-row-inner { min-height: 0; display: flex; flex-direction: column; }
+.hs-row[data-kind='me'] .hs-row-inner { align-items: flex-end; }
+.hs-row[data-kind='agent'] .hs-row-inner { align-items: flex-start; }
+.hs-row[data-kind='sys'] .hs-row-inner { align-items: center; }
+@keyframes hs-grow { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
+.hs-msg--me {
+  align-self: flex-end;
+  background: #d6e2f3;
+  color: #0b1220;
+  border-bottom-right-radius: 0.6cqw;
+  transform-origin: 100% 100%;
+}
+.hs-msg--agent {
+  align-self: flex-start;
+  background: #ffffff;
+  color: #0b1220;
+  border-bottom-left-radius: 0.6cqw;
+  box-shadow: 0 0.3cqw 0.8cqw -0.4cqw rgba(11, 18, 32, 0.25);
+  transform-origin: 0 100%;
+}
+.hs-msg--agent .hs-prod { background: #f4f6f9; }
+.hs-meta {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.6cqw;
+  margin-top: 0.5cqw;
+  font-size: 0.75em;
+  color: #6b7583;
+}
+.hs-ticks { width: 2.6cqw; height: 1.5cqw; color: #a9b4c2; transition: color 0.3s; }
+.hs-ticks[data-read='true'] { color: #3b82f6; }
+.hs-pay { transition: transform 0.25s, background-color 0.3s; }
+.hs-pay[data-pressed='true'] { background: #2fb36b; color: #fff; transform: scale(0.96); }
+.hs-chat-input { transition: box-shadow 0.25s; }
+.hs-chat-input[data-active='true'] { box-shadow: 0 0 0 1px #8fabd4; color: #0b1220; }
+.hs-draft { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: clip; direction: ltr; }
+.hs-chat-input[data-active='true'] .hs-draft { display: flex; justify-content: flex-end; }
+.hs-caret {
+  display: inline-block;
+  width: 1px;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: #0b1220;
+  animation: hs-caret 0.9s steps(1) infinite;
+}
+@keyframes hs-caret { 50% { opacity: 0; } }
+.hs-send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 4.4cqw;
+  height: 4.4cqw;
+  border-radius: 1cqw;
+  background: #8fabd4;
+  color: #07090c;
+  transform: skewX(-14deg);
+  animation: hs-send 0.4s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+.hs-send svg { width: 55%; height: 55%; transform: skewX(14deg); }
+@keyframes hs-send { 0% { transform: skewX(-14deg) scale(0.7); } 100% { transform: skewX(-14deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .hs-row, .hs-send, .hs-caret { animation: none; }
+}
