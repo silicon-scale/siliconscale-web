@@ -19,35 +19,20 @@ import { useSectionInView } from '@/hooks/useSectionInView'
 import { trackEvent } from '@/utils/analytics'
 import { FOCUS_RING } from '@/lib/focus'
 import plaamStore from '@/assets/case-studies/plaam/2.webp?responsive'
-import lavviStore from '@/assets/project-images/lavvi.webp?responsive'
-import siriStore from '@/assets/hero/siri-store.webp?responsive'
 import plaamLogo from '@/assets/clients/plaam.webp'
 import lavviLogo from '@/assets/clients/lavvi.webp'
 import ddenLogo from '@/assets/clients/dden.webp'
 import siriLogo from '@/assets/clients/siri.webp'
 import './home/home.css'
-import type { ResponsivePicture } from '@/types/images'
 
 /*
- * Hero — "the mark as the showcase".
+ * Hero — a live product scene instead of a picture of one.
  *
- * The SiliconScale mark is four tiles on a 14° slant: three neutral, one
- * Signal Blue. Here the same four tiles, in the same proportions, hold the
- * work itself: three shipped storefronts and, in the blue tile, the number
- * those stores are judged by. One orchestrated entrance (tiles settle into
- * the mark), nothing else moves.
+ * Back to front: the brand's slanted accent slab, a tilted browser on the
+ * Plaam store, a phone actually playing the Siri store walkthrough, and three
+ * small UI cards carrying real figures. One staggered entrance; on desktop the
+ * layers drift with the pointer at different depths.
  */
-
-const SLANT = 14
-const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
-const MONO = '"DM Mono", ui-monospace, monospace'
-
-/** Tile boxes in % of the mosaic, from the logo's construction grid (0–100). */
-type TileBox = { left: number; top: number; size: number }
-const TILE_TL: TileBox = { left: 4, top: 4, size: 42 }
-const TILE_TR: TileBox = { left: 54, top: 21, size: 25 }
-const TILE_BL: TileBox = { left: 21, top: 54, size: 25 }
-const TILE_BR: TileBox = { left: 54, top: 54, size: 42 }
 
 function clearWillChange(e: TransitionEvent<HTMLElement>) {
   if (e.target !== e.currentTarget) return
@@ -56,89 +41,186 @@ function clearWillChange(e: TransitionEvent<HTMLElement>) {
   e.currentTarget.classList.remove('is-animating')
 }
 
-type TileProps = {
-  box: TileBox
+function Layer({
+  className,
+  depth,
+  order,
+  children,
+}: {
+  className: string
+  depth: number
   order: number
-  shown: boolean
-  animate: boolean
-  accent?: boolean
-  /** Full-bleed media, counter-skewed and scaled to cover the slanted tile. */
-  media?: ReactNode
-  /** Upright content laid over the tile (labels, the stat). Not scaled. */
-  children?: ReactNode
-}
-
-function Tile({ box, order, shown, animate, accent, media, children }: TileProps) {
-  const style: CSSProperties = {
-    left: `${box.left}%`,
-    top: `${box.top}%`,
-    width: `${box.size}%`,
-    height: `${box.size}%`,
-    borderRadius: 'clamp(10px, 1.6vw, 18px)',
-    background: accent ? '#8FABD4' : '#FFFFFF',
-    border: accent ? 'none' : '1px solid #D9DFE7',
-    boxShadow: accent ? '0 30px 60px -36px rgba(47,74,112,0.7)' : '0 30px 50px -38px rgba(11,18,32,0.45)',
-    opacity: shown ? 1 : 0,
-    transform: shown ? 'translate3d(0,0,0)' : 'translate3d(0, 36px, 0)',
-    transition: animate
-      ? `transform 0.9s ${EASE} ${0.35 + order * 0.09}s, opacity 0.9s ${EASE} ${0.35 + order * 0.09}s`
-      : 'none',
-  }
+  children: ReactNode
+}) {
   return (
-    <div className="absolute overflow-hidden" style={style}>
-      {media ? (
-        <div
-          className="absolute inset-0"
-          style={{ transform: `skewX(${SLANT}deg) scale(1.32)`, transformOrigin: 'center' }}
-        >
-          {media}
-        </div>
-      ) : null}
-      {/* Counter-skew so overlay content stays upright inside the slanted tile. */}
-      <div className="absolute inset-0" style={{ transform: `skewX(${SLANT}deg)`, transformOrigin: 'center' }}>
-        {children}
-      </div>
+    <div className={`hs-layer ${className}`} style={{ '--d': depth, '--o': order } as CSSProperties}>
+      <div className="hs-inner">{children}</div>
     </div>
   )
 }
 
-function Shot({
-  src,
-  alt,
-  position = 'top center',
-}: {
-  src: ResponsivePicture
-  alt: string
-  position?: string
-}) {
+/** Plaam's sales climbing since launch: shape only, drawn for the card. */
+function Sparkline() {
+  const line = 'M0 32 L10 30 L20 31 L30 27 L40 28 L50 23 L60 24 L70 18 L80 19 L90 12 L100 13 L110 6 L120 3'
   return (
-    <OptimizedImage
-        src={src}
-        alt={alt}
-        fill
-        loading="eager"
-        decoding="async"
-        sizes="(max-width: 1023px) 45vw, 22vw"
-        className="absolute inset-0 h-full w-full object-cover"
-        style={{ objectPosition: position }}
+    <svg viewBox="0 0 120 36" className="hs-spark" aria-hidden preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="hs-spark-fill" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stopColor="#8FABD4" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#8FABD4" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d={`${line} L120 36 L0 36 Z`} fill="url(#hs-spark-fill)" />
+      <path
+        className="hs-spark-line"
+        d={line}
+        pathLength={1}
+        fill="none"
+        stroke="#2F4A70"
+        strokeWidth="2"
+        strokeLinejoin="round"
+        strokeLinecap="round"
       />
+    </svg>
   )
 }
 
-function Label({ children }: { children: ReactNode }) {
+function Ring({ value }: { value: number }) {
   return (
-      <span
-        className="absolute bottom-[9%] left-[14%] whitespace-nowrap rounded-full px-2 py-0.5 text-[9px] sm:px-2.5 sm:py-1 sm:text-[11px]"
-        style={{
-          fontFamily: MONO,
-          background: 'rgba(11,18,32,0.86)',
-          color: '#F2F4F7',
-          letterSpacing: '0.02em',
-          backdropFilter: 'blur(6px)',
-        }}
-      >
-        {children}
-      </span>
+    <svg viewBox="0 0 36 36" className="hs-ring" aria-hidden>
+      <circle cx="18" cy="18" r="15" fill="none" stroke="#E6EBF2" strokeWidth="4" />
+      <circle
+        className="hs-ring-arc"
+        cx="18"
+        cy="18"
+        r="15"
+        fill="none"
+        stroke="#2F4A70"
+        strokeWidth="4.5"
+        strokeLinecap="round"
+        pathLength={100}
+        strokeDasharray={`${value} 100`}
+        transform="rotate(-90 18 18)"
+      />
+    </svg>
+  )
+}
+
+function HeroScene({ shown, motion }: { shown: boolean; motion: boolean }) {
+  const stageRef = useRef<HTMLDivElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  // Pointer parallax: desktop pointers only, rAF-throttled, off for reduced motion.
+  useEffect(() => {
+    const stage = stageRef.current
+    if (!stage || !motion) return
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+    let raf = 0
+    const onMove = (e: PointerEvent) => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        stage.style.setProperty('--px', ((e.clientX / window.innerWidth) * 2 - 1).toFixed(3))
+        stage.style.setProperty('--py', ((e.clientY / window.innerHeight) * 2 - 1).toFixed(3))
+      })
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('pointermove', onMove)
+    }
+  }, [motion])
+
+  // Play the store walkthrough only while the hero is on screen.
+  useEffect(() => {
+    const v = videoRef.current
+    const stage = stageRef.current
+    if (!v || !stage) return
+    if (!motion) {
+      v.pause()
+      return
+    }
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) void v.play().catch(() => {})
+      else v.pause()
+    })
+    io.observe(stage)
+    return () => io.disconnect()
+  }, [motion])
+
+  return (
+    <div
+      ref={stageRef}
+      className="hs-stage"
+      data-shown={shown}
+      role="img"
+      aria-label="A phone playing the Siri Bridal Bangles store in front of the Plaam store in a browser, with cards showing Plaam's sales, its 16.96% conversion rate and a new order"
+    >
+      <Layer className="hs-slab" depth={5} order={0}>
+        <span />
+      </Layer>
+
+      <Layer className="hs-browser" depth={12} order={1}>
+        <div className="hs-window">
+          <div className="hs-window-bar">
+            <i />
+            <i />
+            <i />
+            <span className="hs-url">plaam.in</span>
+          </div>
+          <div className="hs-window-body">
+            <OptimizedImage
+              src={plaamStore}
+              alt=""
+              fill
+              loading="eager"
+              decoding="async"
+              sizes="(max-width: 1023px) 80vw, 36vw"
+            />
+          </div>
+        </div>
+      </Layer>
+
+      <Layer className="hs-phone" depth={24} order={2}>
+        <div className="hs-device">
+          <span className="hs-island" />
+          <video
+            ref={videoRef}
+            src="/videos/siri-bridal-bangles.mp4"
+            poster="/videos/siri-bridal-bangles-poster.jpg"
+            muted
+            loop
+            playsInline
+            autoPlay={motion}
+            preload="metadata"
+          />
+        </div>
+      </Layer>
+
+      <Layer className="hs-card hs-order" depth={36} order={3}>
+        <span className="hs-order-icon">
+          <span>₹</span>
+        </span>
+        <span className="hs-order-text">
+          <b>New order on plaam.in</b>
+          <small>Paid via UPI, just now</small>
+        </span>
+      </Layer>
+
+      <Layer className="hs-card hs-conv" depth={30} order={4}>
+        <Ring value={16.96} />
+        <span>
+          <b>16.96%</b>
+          <small>of visitors buy</small>
+        </span>
+      </Layer>
+
+      <Layer className="hs-card hs-sales" depth={32} order={5}>
+        <small>Plaam, total sales</small>
+        <b>₹12.8L+</b>
+        <Sparkline />
+        <small className="hs-sales-foot">Since May 2026</small>
+      </Layer>
+    </div>
   )
 }
 
@@ -195,23 +277,13 @@ function HeroSectionComponent() {
       className="hm relative isolate w-full overflow-hidden"
       style={{ contain: 'layout paint' }}
     >
-      {/* Construction grid of the mark, faint, behind everything. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(11,18,32,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(11,18,32,0.05) 1px, transparent 1px)',
-          backgroundSize: '72px 72px',
-          maskImage: 'radial-gradient(ellipse 70% 60% at 70% 45%, #000 20%, transparent 75%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 70% 60% at 70% 45%, #000 20%, transparent 75%)',
-        }}
-      />
-      <div className="hm-shell grid min-h-[100svh] grid-cols-1 content-center gap-y-12 pb-14 pt-28 sm:pt-32 lg:grid-cols-[1.12fr_1fr] lg:gap-x-12 lg:pb-20">
+      <div aria-hidden className="hs-backdrop" />
+
+      <div className="hm-shell grid min-h-[100svh] grid-cols-1 content-center gap-y-12 pb-16 pt-28 sm:pt-32 lg:grid-cols-[1fr_1.08fr] lg:gap-x-8 lg:pb-20">
         {/* ---------------------------------------------------------- copy */}
-        <div className="flex flex-col lg:self-center">
+        <div className="relative z-10 flex flex-col lg:self-center">
           <p className={itemClass(0, 'hm-kicker')} onTransitionEnd={clearWillChange}>
-            Shopify Partner studio in Nellore, India
+            Shopify Partner studio
           </p>
 
           <h1 className={itemClass(1, 'hm-display mt-6')} onTransitionEnd={clearWillChange}>
@@ -226,10 +298,7 @@ function HeroSectionComponent() {
             businesses that have outgrown templates and spreadsheets.
           </p>
 
-          <div
-            className={itemClass(3, 'mt-9 flex flex-wrap items-center gap-3')}
-            onTransitionEnd={clearWillChange}
-          >
+          <div className={itemClass(3, 'mt-9 flex flex-wrap items-center gap-3')} onTransitionEnd={clearWillChange}>
             <Link to="/contact" onClick={onStart} className={`${FOCUS_RING} hm-btn hm-btn--ink`}>
               Start a project
             </Link>
@@ -238,10 +307,7 @@ function HeroSectionComponent() {
             </Link>
           </div>
 
-          <div
-            className={itemClass(4, 'mt-10 flex items-center gap-4')}
-            onTransitionEnd={clearWillChange}
-          >
+          <div className={itemClass(4, 'mt-10 flex items-center gap-4')} onTransitionEnd={clearWillChange}>
             <div className="flex shrink-0 -space-x-2.5" aria-hidden>
               {[plaamLogo, lavviLogo, ddenLogo, siriLogo].map((src) => (
                 <img
@@ -256,46 +322,17 @@ function HeroSectionComponent() {
               ))}
             </div>
             <p className="max-w-[17rem] text-sm leading-5" style={{ color: '#4B5563' }}>
-              <strong className="font-semibold" style={{ color: '#0B1220' }}>₹18L+ sold</strong> on stores we built
-              for Plaam, Lavvi and more
+              <strong className="font-semibold" style={{ color: '#0B1220' }}>
+                ₹18L+ sold
+              </strong>{' '}
+              on stores we built for Plaam, Lavvi and more
             </p>
           </div>
         </div>
 
-        {/* -------------------------------------------------------- mosaic */}
-        <div className="relative mx-auto w-full max-w-[23rem] sm:max-w-[30rem] lg:max-w-[38rem] lg:self-center">
-          <div
-            className="relative aspect-square w-full"
-            style={{ transform: `skewX(-${SLANT}deg)`, transformOrigin: 'center' }}
-            role="img"
-            aria-label="Storefronts built by SiliconScale: plaam.in, lavvistore.com and siribridalbangles.com, arranged as the SiliconScale mark"
-          >
-            <Tile box={TILE_TL} order={0} shown={revealClassOn} animate={animate} media={<Shot src={plaamStore} alt="" />}>
-              <Label>plaam.in</Label>
-            </Tile>
-            <Tile box={TILE_TR} order={1} shown={revealClassOn} animate={animate} media={<Shot src={lavviStore} alt="" position="center 30%" />}>
-              <Label>lavvi</Label>
-            </Tile>
-            <Tile box={TILE_BL} order={2} shown={revealClassOn} animate={animate} media={<Shot src={siriStore} alt="" position="center 18%" />}>
-              <Label>siri</Label>
-            </Tile>
-            <Tile box={TILE_BR} order={3} shown={revealClassOn} animate={animate} accent>
-              <div className="absolute inset-0 flex flex-col justify-center pl-[20%] pr-[8%]" style={{ color: '#07090C' }}>
-                <span
-                  className="font-semibold"
-                  style={{ fontSize: 'clamp(1.35rem, 3.1vw, 2.6rem)', letterSpacing: '-0.045em', lineHeight: 1, whiteSpace: 'nowrap' }}
-                >
-                  14–17%
-                </span>
-                <span className="mt-2 text-[11px] leading-4 sm:text-[13px] sm:leading-5" style={{ fontWeight: 600 }}>
-                  of visitors buy on stores we built
-                </span>
-                <span className="mt-1 text-[9px] leading-4 sm:text-[11px]" style={{ opacity: 0.72 }}>
-                  a typical store: 1–3%
-                </span>
-              </div>
-            </Tile>
-          </div>
+        {/* --------------------------------------------------------- scene */}
+        <div className="relative w-full lg:self-center">
+          <HeroScene shown={revealClassOn} motion={animate} />
         </div>
       </div>
     </section>
