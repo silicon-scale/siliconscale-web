@@ -4,7 +4,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Instagram, Linkedin, Menu, X } from 'lucide-react'
 import { useCallback, useEffect, useId, useRef, useState, type TransitionEvent } from 'react'
 import { Link } from 'react-router-dom'
-import logo from '../assets/SiliconScaleLogo.png'
+import logo from '../assets/siliconscale-lockup.svg'
 import { useReveal } from '../context/RevealContext'
 import { trackEvent } from '@/utils/analytics'
 import { useScrollThreshold } from '@/hooks/useScrollThreshold'
@@ -243,9 +243,9 @@ export function Navbar() {
             >
               <motion.img
                 src={logo}
-                alt="SiliconScale"
+                alt="SiliconScale Tech"
                 className={`w-auto transition-all duration-500 ${
-                  isScrolled ? 'h-8 md:h-10' : 'h-12 md:h-16'
+                  isScrolled ? 'h-6 md:h-7' : 'h-7 md:h-9'
                 }`}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}

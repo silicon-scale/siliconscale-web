@@ -104,8 +104,8 @@ function WorkListing() {
           <ScrollReveal className="work-header">
             <h1 id="work-heading">Results you can measure.</h1>
             <p>
-              Every project on this page is live — click through and see it running, not a
-              mockup.
+              Real stores with real orders. Every client project here is live or about to
+              launch, built and shipped by us.
             </p>
           </ScrollReveal>
         </div>
