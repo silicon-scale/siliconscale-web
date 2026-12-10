@@ -2012,10 +2012,11 @@
 }
 .hc-field label span { color: #4a6890; }
 .hc-field label .hc-opt { color: #a9b4c2; }
-.hc-field input:focus + label,
-.hc-field input:not(:placeholder-shown) + label,
-.hc-field textarea:focus + label,
-.hc-field textarea:not(:placeholder-shown) + label { transform: translateY(-0.6rem) scale(0.78); color: #4b5563; }
+.hc-field label { transform: translateY(-0.6rem) scale(0.78); color: #4b5563; }
+.hc-field input::placeholder,
+.hc-field textarea::placeholder { color: #a9b4c2; opacity: 1; }
+.hc-field input:focus::placeholder,
+.hc-field textarea:focus::placeholder { color: #c3ccd8; }
 .hc-chips { border: 0; padding: 0; margin: 0; min-width: 0; }
 .hc-chips legend { font-size: 0.8rem; font-weight: 600; color: #4b5563; margin-bottom: 0.5rem; padding: 0; }
 .hc-chips > div { display: flex; flex-wrap: wrap; gap: 0.4rem; }
