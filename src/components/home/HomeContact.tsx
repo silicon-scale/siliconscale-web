@@ -323,7 +323,7 @@ export function HomeContact() {
 
                 <div className="hc-submit">
                   <p>We reply within 24 hours. Your details stay with us.</p>
-                  <button type="submit" disabled={submitting} className={`hm-cta hm-cta--ink hm-cta--md ${FOCUS_RING}`}>
+                  <button type="submit" data-primary-cta="" disabled={submitting} className={`hm-cta hm-cta--ink hm-cta--md ${FOCUS_RING}`}>
                     <span className="hm-cta-roll" aria-hidden>
                       <span>{submitting ? 'Sending…' : 'Send message'}</span>
                       <span>{submitting ? 'Sending…' : 'Send message'}</span>

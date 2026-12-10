@@ -1,10 +1,9 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 
 import { OptimizedImage } from '@/components/OptimizedImage'
 import { FOCUS_RING } from '@/lib/focus'
 import { trackEvent } from '@/utils/analytics'
 import siriStore from '@/assets/hero/siri-desktop-full.webp?responsive'
-import { CtaButton } from './CtaButton'
 import './home.css'
 
 /*
@@ -21,6 +20,7 @@ const STAGES = [
     title: 'We learn how you sell today',
     body: 'A call or two about your customers, your products and what is slowing you down. We write it up in plain language.',
     get: 'A written scope, timeline and price',
+    cta: 'Send us your brief',
   },
   {
     key: 'wire',
@@ -28,6 +28,7 @@ const STAGES = [
     title: 'Shape before style',
     body: 'We map every page and the path from browsing to paying, so the structure is right before anything is pretty.',
     get: 'Page layouts you can click through',
+    cta: 'Get layouts for your store',
   },
   {
     key: 'design',
@@ -35,6 +36,7 @@ const STAGES = [
     title: 'Your brand, not a template',
     body: 'Type, colour and product photography come together into screens you approve one by one, on desktop and mobile.',
     get: 'Final designs for every page',
+    cta: 'See designs for your brand',
   },
   {
     key: 'build',
@@ -42,6 +44,7 @@ const STAGES = [
     title: 'Fast, tested, real',
     body: "A custom frontend on Shopify's checkout. We test payments end to end and share a working preview every week.",
     get: 'A preview link that works like the real thing',
+    cta: 'Get a working preview',
   },
   {
     key: 'live',
@@ -49,6 +52,7 @@ const STAGES = [
     title: 'Live, then better every month',
     body: 'We launch, watch the first orders arrive, and keep improving speed, search and conversion after go-live.',
     get: 'A live store and a team that stays on',
+    cta: 'Launch with us',
   },
 ] as const
 
@@ -183,6 +187,35 @@ function Canvas({ stage }: { stage: number }) {
   )
 }
 
+
+/** The process CTA follows the step in view and jumps to the contact form on this page. */
+function StepCta({ stage }: { stage: number }) {
+  const s = STAGES[stage]
+  const go = (e: MouseEvent<HTMLAnchorElement>) => {
+    const target = document.getElementById('contact')
+    trackEvent('cta_click', { location: `home_process_${s.key}` })
+    if (!target) return
+    e.preventDefault()
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    window.setTimeout(() => document.getElementById('hc-name')?.focus({ preventScroll: true }), 900)
+  }
+  return (
+    <a href="#contact" onClick={go} className={`hp-cta ${FOCUS_RING}`}>
+      <span className="hp-cta-tile" key={`n${stage}`}>
+        <span>0{stage + 1}</span>
+      </span>
+      <span className="hp-cta-label" key={`l${stage}`}>
+        {s.cta}
+      </span>
+      <span className="hp-cta-arrow" aria-hidden>
+        <svg viewBox="0 0 16 16" width="15" height="15">
+          <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
+    </a>
+  )
+}
+
 /* ----------------------------------------------------------------- section */
 
 function usePinned() {
@@ -248,9 +281,8 @@ export function HomeProcess() {
       </div>
       <div className="hp-head-aside">
         <p>Five steps, one team, and something you can click at every stage.</p>
-        <CtaButton to="/contact" onClick={() => trackEvent('cta_click', { location: 'home_process' })}>
-          Start your business
-        </CtaButton>
+        <StepCta stage={pinned ? stage : 0} />
+        <small className="hp-cta-note">Takes about two minutes, no call needed to start.</small>
       </div>
     </div>
   )

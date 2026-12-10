@@ -63,6 +63,37 @@ export function Navbar() {
   const { pathname } = useLocation()
   /** Homepage runs on the light (paper) ground; other pages are still dark. */
   const light = pathname === '/'
+  /** True while an in-page primary CTA is on screen: the navbar's own steps aside. */
+  const [pageCtaVisible, setPageCtaVisible] = useState(false)
+  useEffect(() => {
+    if (!light) {
+      setPageCtaVisible(false)
+      return
+    }
+    let raf = 0
+    const check = () => {
+      raf = 0
+      const vh = window.innerHeight
+      const any = Array.from(document.querySelectorAll<HTMLElement>('[data-primary-cta]')).some((el) => {
+        const r = el.getBoundingClientRect()
+        return r.width > 0 && r.bottom > 72 && r.top < vh
+      })
+      setPageCtaVisible((prev) => (prev === any ? prev : any))
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(check)
+    }
+    check()
+    const late = window.setTimeout(check, 1500)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.clearTimeout(late)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [light])
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [navRevealed, setNavRevealed] = useState(false)
   const menuId = useId()
@@ -296,9 +327,16 @@ export function Navbar() {
             <div className="flex items-center gap-4 md:gap-6">
               {!isMobile ? (
                 light ? (
-                  <CtaButton to="/contact" size="sm" onClick={() => trackEvent('nav_click', { destination: 'contact' })}>
-                    Start your business
-                  </CtaButton>
+                  <span className="nav-cta-slot" data-hidden={pageCtaVisible}>
+                    <CtaButton
+                      to="/contact"
+                      size="sm"
+                      primary={false}
+                      onClick={() => trackEvent('nav_click', { destination: 'contact' })}
+                    >
+                      Grow your business
+                    </CtaButton>
+                  </span>
                 ) : (
                   <motion.div
                     whileHover={{ scale: 1.05, boxShadow: `0 0 20px ${brandGoldAlpha(0.3)}` }}

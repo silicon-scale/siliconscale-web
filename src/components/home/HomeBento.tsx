@@ -301,7 +301,7 @@ function WholeThingCard() {
         </p>
         <div className="hb-whole-cta">
           <CtaButton to="/contact" variant="blue" onClick={() => trackEvent('cta_click', { location: 'bento_whole' })}>
-            Start your business
+            Grow your business
           </CtaButton>
         </div>
         <ul className="hb-creds">

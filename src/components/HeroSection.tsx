@@ -462,7 +462,7 @@ function HeroSectionComponent() {
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <span className="hr-pop" style={{ '--hd': '0.75s' } as CSSProperties}>
               <CtaButton to="/contact" onClick={onStart}>
-                Start your business
+                Grow your business
               </CtaButton>
             </span>
             <span className="hr-pop" style={{ '--hd': '0.84s' } as CSSProperties}>

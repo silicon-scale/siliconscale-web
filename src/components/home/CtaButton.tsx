@@ -12,6 +12,8 @@ type Props = {
   size?: 'md' | 'sm'
   className?: string
   onClick?: () => void
+  /** Marks an in-page primary CTA; the navbar hides its own while one is on screen. */
+  primary?: boolean
 }
 
 function Arrow() {
@@ -30,7 +32,7 @@ function Arrow() {
  * - a light sweep across the pill, a press-down, and a ripple from the click point
  * All movement is skipped when the visitor prefers reduced motion.
  */
-export function CtaButton({ to, children, variant = 'ink', size = 'md', className = '', onClick }: Props) {
+export function CtaButton({ to, children, variant = 'ink', size = 'md', className = '', onClick, primary = true }: Props) {
   const ref = useRef<HTMLAnchorElement>(null)
   const raf = useRef(0)
 
@@ -78,6 +80,7 @@ export function CtaButton({ to, children, variant = 'ink', size = 'md', classNam
     <Link
       ref={ref}
       to={to}
+      data-primary-cta={primary ? '' : undefined}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       onClick={onPress}

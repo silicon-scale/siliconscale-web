@@ -326,7 +326,7 @@ export function HomeServices() {
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <CtaButton to="/contact" variant="blue" onClick={() => trackEvent('cta_click', { location: 'services' })}>
-                Start your business
+                Grow your business
               </CtaButton>
               <Link to="/services" className={`hm-btn hm-btn--night-ghost ${FOCUS_RING}`}>
                 All services
