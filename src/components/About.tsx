@@ -1,536 +1,375 @@
-"use client";
+'use client'
 
-import { useEffect } from "react";
-import { Link } from "react-router-dom";
-import ScrollReveal from "@/components/ui/ScrollReveal";
-import { SplashHoverButton } from "@/components/ui/SplashHoverButton";
-import { PageHeroBackdrop } from "@/components/ui/PageHero";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 
-/* ─── Data ───────────────────────────────────────────────── */
-const PRINCIPLES = [
-	{
-		icon: (
-			<svg
-				width="44"
-				height="44"
-				viewBox="0 0 28 28"
-				fill="none"
-				stroke="currentColor"
-				strokeWidth="1.2"
-			>
-				<circle cx="14" cy="14" r="10" />
-				<ellipse cx="14" cy="14" rx="10" ry="5" />
-				<line x1="14" y1="4" x2="14" y2="24" />
-			</svg>
-		),
-		title: "Built to grow with you",
-		desc: "A system that works today and still works when you're 10x the size. We build for where you're going, not just where you are.",
-	},
-	{
-		icon: (
-			<svg
-				width="44"
-				height="44"
-				viewBox="0 0 28 28"
-				fill="none"
-				stroke="currentColor"
-				strokeWidth="1.2"
-			>
-				<path d="M7 21 L20 8" />
-				<path d="M20 8 L13 8" />
-				<path d="M20 8 L20 15" />
-			</svg>
-		),
-		title: "Function first, polish always",
-		desc: "A tool nobody wants to use is a failed tool. We build things that work correctly AND feel good to use — not one at the expense of the other.",
-	},
-	{
-		icon: (
-			<svg
-				width="44"
-				height="44"
-				viewBox="0 0 28 28"
-				fill="none"
-				stroke="currentColor"
-				strokeWidth="1.2"
-			>
-				<polyline points="14,5 14,14 19,19" />
-				<circle cx="14" cy="14" r="9" />
-			</svg>
-		),
-		title: "We ship, not just plan",
-		desc: "Clean code, tested before it's handed off, explained in plain language — not a black box you're afraid to touch after we leave.",
-	},
-];
+import { OptimizedImage } from '@/components/OptimizedImage'
+import { FOCUS_RING } from '@/lib/focus'
+import { trackEvent } from '@/utils/analytics'
+import type { ResponsivePicture } from '@/types/images'
+import rdcShot from '@/assets/project-images/rdc.webp?responsive'
+import axelsShot from '@/assets/project-images/axels.webp?responsive'
+import mnrdcShot from '@/assets/project-images/mnrdc.webp?responsive'
+import ddenShot from '@/assets/project-images/dden.webp?responsive'
+import plaamShot from '@/assets/case-studies/plaam/2.webp?responsive'
+import siriShot from '@/assets/hero/siri-desktop-full.webp?responsive'
+import workmitraShot from '@/assets/project-images/workmitra.webp?responsive'
+import lavviShot from '@/assets/project-images/lavvi.webp?responsive'
+import pavanCut from '@/assets/team/pavan.webp'
+import maniCut from '@/assets/team/mani.webp'
+import { CtaButton } from '@/components/home/CtaButton'
+import '@/components/home/home.css'
 
-/* ─── Light Beam ─────────────────────────────────────────── */
-function LightBeam() {
-	return (
-		<div
-			className="light-beam"
-			style={{
-				position: "absolute",
-				right: 0,
-				top: "50%",
-				transform: "translateY(-55%)",
-				width: "62%",
-				height: "80%",
-				pointerEvents: "none",
-			}}
-		>
-			<svg
-				width="100%"
-				height="100%"
-				viewBox="0 0 900 600"
-				preserveAspectRatio="xMinYMid meet"
-			>
-				<defs>
-					<radialGradient
-						id="beamOuter"
-						cx="0%"
-						cy="50%"
-						r="100%"
-						gradientUnits="userSpaceOnUse"
-						fx="0"
-						fy="300"
-					>
-						<stop offset="0%" stopColor="#c8dcff" stopOpacity="0.0" />
-						<stop offset="10%" stopColor="#c8dcff" stopOpacity="0.22" />
-						<stop offset="55%" stopColor="#7aabee" stopOpacity="0.08" />
-						<stop offset="100%" stopColor="#000" stopOpacity="0" />
-					</radialGradient>
-					<radialGradient
-						id="beamCore"
-						cx="0%"
-						cy="50%"
-						r="55%"
-						gradientUnits="userSpaceOnUse"
-						fx="0"
-						fy="300"
-					>
-						<stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-						<stop offset="20%" stopColor="#daeaff" stopOpacity="0.35" />
-						<stop offset="100%" stopColor="#000" stopOpacity="0" />
-					</radialGradient>
-				</defs>
-				{/* wide soft halo */}
-				<polygon points="0,300 900,0 900,600" fill="url(#beamOuter)" />
-				{/* tight bright core */}
-				<polygon points="0,300 900,240 900,360" fill="url(#beamCore)" />
-				{/* razor center */}
-				<line
-					x1="0"
-					y1="300"
-					x2="900"
-					y2="300"
-					stroke="white"
-					strokeWidth="1.2"
-					strokeOpacity="0.55"
-				/>
-			</svg>
-		</div>
-	);
+/*
+ * About — the story, told through what we actually shipped.
+ * A progress rail fills as you read; each chapter reveals with its proof.
+ */
+
+type Chapter = {
+  when: string
+  title: string
+  body: ReactNode
+  visual: ReactNode
 }
 
-/* ─── Section Label ──────────────────────────────────────── */
-function SectionLabel({ text }: { text: string }) {
-	return (
-		<p
-			style={{
-				fontFamily: "'DM Mono',monospace",
-				fontSize: 12,
-				letterSpacing: "0.2em",
-				color: "rgba(255,255,255,0.55)",
-				marginBottom: 48,
-				textTransform: "uppercase",
-			}}
-		>
-			{"[ " + text + " ]"}
-		</p>
-	);
+function Shot({ src, url, alt }: { src: ResponsivePicture; url: string; alt: string }) {
+  return (
+    <figure className="ab-shot">
+      <div className="ab-shot-bar">
+        <i />
+        <i />
+        <i />
+        <span>{url}</span>
+      </div>
+      <div className="ab-shot-body">
+        <OptimizedImage src={src} alt={alt} fill loading="lazy" decoding="async" sizes="(max-width: 1023px) 92vw, 46vw" />
+      </div>
+    </figure>
+  )
 }
 
-/* ─── Page ───────────────────────────────────────────────── */
-export default function AboutPage() {
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
+function Trio() {
+  const items: { src: ResponsivePicture; url: string }[] = [
+    { src: lavviShot, url: 'lavvistore.com' },
+    { src: workmitraShot, url: 'workmitra.in' },
+    { src: siriShot, url: 'siribridalbangles.in' },
+  ]
+  return (
+    <div className="ab-trio">
+      {items.map((it, i) => (
+        <div key={it.url} className="ab-trio-item" style={{ '--i': i } as CSSProperties}>
+          <Shot src={it.src} url={it.url} alt="" />
+        </div>
+      ))}
+      <div className="ab-trio-stat">
+        <b>₹18L+</b>
+        <small>sold on stores we built, 1,800+ orders</small>
+      </div>
+    </div>
+  )
+}
 
-	return (
-		<div
-			style={{
-				background: "#000",
-				color: "#fff",
-				minHeight: "100vh",
-				fontFamily: "'Sora','Helvetica Neue',sans-serif",
-				overflowX: "hidden",
-			}}
-		>
-			<style>{`
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+function Next() {
+  return (
+    <div className="ab-next">
+      <div className="ab-next-msg ab-next-msg--them">Do you have the gold set in size 2.6?</div>
+      <div className="ab-next-msg ab-next-msg--us">Yes, 3 in stock. Here’s your UPI link.</div>
+      <div className="ab-next-ok">✓ Order confirmed, Shopify updated</div>
+      <p>Stores that answer, sell and follow up on their own.</p>
+    </div>
+  )
+}
 
-        .join-btn {
-          display: inline-flex; align-items: center; gap: 8px;
-          border: 1px solid rgba(255,255,255,0.28);
-          padding: 12px 24px; border-radius: 8px;
-          font-family: 'DM Mono',monospace; font-size: 11px;
-          letter-spacing: 0.14em; text-transform: uppercase;
-          color: #fff; background: transparent; cursor: pointer;
-          text-decoration: none; transition: background 0.25s, border-color 0.25s;
+const CHAPTERS: Chapter[] = [
+  {
+    when: '2023',
+    title: 'It started at university.',
+    body: (
+      <>
+        Our first real website was for Parul University’s Research &amp; Development Cell. Real
+        researchers, real deadlines, and the first lesson that stuck: people only care whether it
+        works for them.
+      </>
+    ),
+    visual: <Shot src={rdcShot} url="Parul University R&D Cell" alt="Parul University Research & Development Cell website" />,
+  },
+  {
+    when: '2024',
+    title: 'Practising commerce on our own time.',
+    body: (
+      <>
+        Before anyone paid us to build a store, we built one anyway. AXELS was a practice jewellery
+        store, made to learn catalogues, product pages and checkout end to end.
+      </>
+    ),
+    visual: <Shot src={axelsShot} url="AXELS, practice project" alt="AXELS practice jewellery store" />,
+  },
+  {
+    when: 'Next',
+    title: 'A system a lab could run on.',
+    body: (
+      <>
+        For the Micro-Nano Research &amp; Development Center we built a resource booking platform
+        with an admin panel, so researchers could book equipment without the back-and-forth. Our
+        first taste of building a tool a team depends on every day.
+      </>
+    ),
+    visual: <Shot src={mnrdcShot} url="Micro-Nano R&D Center" alt="Micro-Nano Research & Development Center booking platform" />,
+  },
+  {
+    when: 'Then',
+    title: 'From an idea to a platform.',
+    body: (
+      <>
+        DDEN came to us as an idea: a place where fashion designers show their work and get
+        discovered. We turned it into a platform with portfolios, profiles and discovery, built
+        from nothing.
+      </>
+    ),
+    visual: <Shot src={ddenShot} url="dden.in" alt="DDEN platform for fashion designers" />,
+  },
+  {
+    when: 'May 2026',
+    title: 'SiliconScale Tech, officially.',
+    body: (
+      <>
+        We registered SiliconScale Tech as a business, became a Shopify Partner, and shipped our
+        first headless store. Plaam went live selling jewellery-making materials, and kept going.
+      </>
+    ),
+    visual: <Shot src={plaamShot} url="plaam.in" alt="Plaam storefront" />,
+  },
+  {
+    when: 'Aug – Dec 2026',
+    title: 'Proof, in orders.',
+    body: (
+      <>
+        Lavvi launched in August. WorkMitra started taking home-service bookings in Kakinada. Siri
+        Bridal Bangles went live in December. Across the stores we built, customers have bought
+        more than ₹18 lakh worth of products.
+      </>
+    ),
+    visual: <Trio />,
+  },
+  {
+    when: 'Now',
+    title: 'Stores that sell for themselves.',
+    body: (
+      <>
+        Our next chapter is agentic systems: AI agents built into the stores we make, answering
+        customers, taking orders on WhatsApp and handling the follow-ups, so the owners can get back
+        to running the business.
+      </>
+    ),
+    visual: <Next />,
+  },
+]
+
+const BELIEFS = [
+  {
+    title: 'Built to grow with you',
+    body: "A system that works today and still works when you're ten times the size. We build for where you're going, not just where you are.",
+  },
+  {
+    title: 'Function first, polish always',
+    body: 'A tool nobody wants to use is a failed tool. We build things that work correctly and feel good to use, never one at the expense of the other.',
+  },
+  {
+    title: 'We ship, not just plan',
+    body: "Clean code, tested before hand-off and explained in plain language. Not a black box you're afraid to touch after we leave.",
+  },
+] as const
+
+function ChapterBlock({ c, i }: { c: Chapter; i: number }) {
+  const ref = useRef<HTMLLIElement>(null)
+  const [seen, setSeen] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setSeen(true)
+          io.disconnect()
         }
-        .join-btn:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.55); }
-        .join-btn--splash:hover { background: transparent; border-color: rgba(255,255,255,0.28); }
-        .join-btn:focus-visible {
-          outline: 2px solid var(--focus-ring);
-          outline-offset: 3px;
-        }
+      },
+      { threshold: 0.15 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
-        .ghost-btn {
-          display: inline-flex; align-items: center; gap: 8px;
-          border: 1px solid rgba(255,255,255,0.2);
-          padding: 12px 24px; border-radius: 8px;
-          font-family: 'DM Mono',monospace; font-size: 11px;
-          letter-spacing: 0.14em; text-transform: uppercase;
-          color: rgba(255,255,255,0.6); background: transparent;
-          cursor: pointer; text-decoration: none; transition: all 0.25s;
-        }
-        .ghost-btn:hover { border-color: rgba(255,255,255,0.45); color: #fff; }
-        .ghost-btn:focus-visible {
-          outline: 2px solid var(--focus-ring);
-          outline-offset: 3px;
-        }
+  return (
+    <li ref={ref} className="ab-ch" data-seen={seen}>
+      <div className="ab-ch-copy">
+        <p className="ab-ch-when">
+          <span>{String(i + 1).padStart(2, '0')}</span>
+          {c.when}
+        </p>
+        <h3 className="ab-ch-title">{c.title}</h3>
+        <p className="ab-ch-body">{c.body}</p>
+      </div>
+      <div className="ab-ch-visual">{c.visual}</div>
+    </li>
+  )
+}
 
-        .stat-row {
-          display: flex; border-top: 1px solid rgba(255,255,255,0.1);
-          border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-        .stat-cell {
-          flex: 1; padding: 44px 0 44px 40px;
-          border-right: 1px solid rgba(255,255,255,0.1);
-        }
-        .stat-cell:last-child { border-right: none; }
+export default function About() {
+  const storyRef = useRef<HTMLElement>(null)
+  const fillRef = useRef<HTMLSpanElement>(null)
 
-        .pc {
-          flex: 1; padding: 64px 56px;
-          border-left: 1px solid rgba(255,255,255,0.1);
-          transition: border-color 0.3s;
-        }
-        .pc:hover { border-color: rgba(255,255,255,0.35); }
-        .pc:first-child { border-left: none; padding-left: 0; }
+  useEffect(() => {
+    const el = storyRef.current
+    if (!el) return
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const r = el.getBoundingClientRect()
+      const vh = window.innerHeight
+      const p = Math.min(1, Math.max(0, (vh * 0.55 - r.top) / r.height))
+      if (fillRef.current) fillRef.current.style.transform = `scaleY(${p})`
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
 
-        .mission-section {
-          position: relative;
-          min-height: 100vh;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          padding: 60px 56px 110px;
-          overflow: hidden;
-        }
+  return (
+    <div className="hm ab">
+      {/* ------------------------------------------------------------ hero */}
+      <section className="ab-hero" aria-labelledby="ab-heading">
+        <div className="hm-shell">
+          <p className="hm-kicker tm-in">About</p>
+          <h1 id="ab-heading" className="ab-title tm-in" style={{ '--d': '0.08s' } as CSSProperties}>
+            From a university lab to stores <span className="hm-mark">that sell.</span>
+          </h1>
+          <div className="ab-hero-row tm-in" style={{ '--d': '0.18s' } as CSSProperties}>
+            <p className="hm-lede">
+              SiliconScale Tech builds the stores, platforms and automations that businesses run on. We
+              didn’t start as an agency. We started by building things for people who needed them to
+              work, and we still build that way.
+            </p>
+            <dl className="ab-hero-stats">
+              <div>
+                <dt>Sold on stores we built</dt>
+                <dd>₹18L+</dd>
+              </div>
+              <div>
+                <dt>Orders placed</dt>
+                <dd>1,800+</dd>
+              </div>
+              <div>
+                <dt>Brands live</dt>
+                <dd>5</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
 
-        .bottom-row {
-          position: absolute;
-          bottom: 36px;
-          left: 56px;
-          right: 56px;
-          z-index: 2;
-          display: flex;
-          justify-content: space-between;
-          align-items: flex-end;
-          gap: 24;
-          flex-wrap: wrap;
-        }
+      {/* ----------------------------------------------------------- story */}
+      <section ref={storyRef} className="ab-story" aria-labelledby="ab-story-heading">
+        <div className="hm-shell">
+          <div className="ab-story-head">
+            <p className="hm-kicker">Our story</p>
+            <h2 id="ab-story-heading" className="hm-h2 mt-5">
+              Seven chapters, all shipped.
+            </h2>
+          </div>
+          <div className="ab-story-grid">
+            <div className="ab-rail" aria-hidden>
+              <span className="ab-rail-fill" ref={fillRef} />
+            </div>
+            <ol className="ab-chapters">
+              {CHAPTERS.map((c, i) => (
+                <ChapterBlock key={c.title} c={c} i={i} />
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
 
-        .stats-section {
-          padding: 0 56px;
-        }
+      {/* --------------------------------------------------------- beliefs */}
+      <section className="hm-section !pt-0" aria-labelledby="ab-beliefs">
+        <div className="hm-shell">
+          <div className="hm-dark ab-beliefs">
+            <div className="ab-beliefs-head">
+              <p className="hm-kicker">What we believe</p>
+              <h2 id="ab-beliefs" className="hm-h2 mt-5">
+                Three rules we don’t bend.
+              </h2>
+            </div>
+            <ol className="ab-beliefs-list">
+              {BELIEFS.map((b, i) => (
+                <li key={b.title}>
+                  <span className="ab-b-num">0{i + 1}</span>
+                  <h3>{b.title}</h3>
+                  <p>{b.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
 
-        .principles-section {
-          padding: 128px 56px;
-        }
+      {/* ------------------------------------------------------- people */}
+      <section className="hm-section !pt-0" aria-labelledby="ab-people">
+        <div className="hm-shell">
+          <div className="ab-people">
+            <div className="ab-people-faces" aria-hidden>
+              <span data-tone="blue">
+                <img src={pavanCut} alt="" width={900} height={1100} loading="lazy" />
+              </span>
+              <span data-tone="ink">
+                <img src={maniCut} alt="" width={900} height={1100} loading="lazy" />
+              </span>
+            </div>
+            <div>
+              <p className="hm-kicker">The people</p>
+              <h2 id="ab-people" className="ab-people-title">
+                Founder-led, start to finish.
+              </h2>
+              <p className="hm-lede mt-4 !text-[0.95rem]">
+                Pavan Sohith leads engineering and Mani Jhaneswar leads design. You work with both of
+                us, directly.
+              </p>
+              <Link to="/team" className={`hm-link mt-6 inline-block ${FOCUS_RING}`}>
+                Meet the team
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        .cta-section {
-          padding: 80px 56px;
-          border-top: 1px solid rgba(255,255,255,0.08);
-          position: relative;
-          overflow: hidden;
-        }
-
-        .light-beam {
-          position: absolute;
-          right: 0;
-          top: 50%;
-          transform: translateY(-55%);
-          width: 62%;
-          height: 80%;
-          pointer-events: none;
-        }
-
-        @media (max-width: 1024px) {
-          .mission-section { padding: 50px 40px 90px; }
-          .bottom-row { left: 40px; right: 40px; bottom: 30px; }
-          .stats-section { padding: 0 40px; }
-          .principles-section { padding: 100px 40px; }
-          .cta-section { padding: 60px 40px; }
-          .light-beam { width: 50%; height: 70%; }
-        }
-
-        @media (max-width: 768px) {
-          .mission-section { padding: 10px 20px 80px; }
-          .bottom-row { left: 20px; right: 20px; bottom: 20px; flex-direction: column; align-items: flex-start; gap: 16px; }
-          .stats-section { padding: 0 20px; }
-          .principles-section { padding: 64px 20px; }
-          .cta-section { padding: 40px 20px; }
-          .light-beam { display: none; }
-        }
-
-        @media (max-width: 480px) {
-          .mission-section { padding: 5px 16px 60px; }
-          .bottom-row { left: 16px; right: 16px; bottom: 16px; }
-          .stats-section { padding: 0 16px; }
-          .principles-section { padding: 48px 16px; }
-          .cta-section { padding: 32px 16px; }
-          .stat-cell { padding: 32px 0 32px 20px; }
-          .pc { padding: 40px 20px; }
-        }
-
-        @media (max-width: 860px) {
-          .principles-wrap { flex-direction: column !important; }
-          .pc { border-left: none !important; border-top: 1px solid rgba(255,255,255,0.1); padding: 44px 0 !important; }
-          .stat-row { flex-wrap: wrap; }
-          .stat-cell { flex: 1 1 50%; }
-        }
-      `}</style>
-
-			{/* ════ HERO / MISSION ════ */}
-			<section className="mission-section">
-				<PageHeroBackdrop showGlow={false} />
-				<LightBeam />
-
-				<ScrollReveal style={{ position: "relative", zIndex: 2 }}>
-					<SectionLabel text="OUR MISSION" />
-				</ScrollReveal>
-
-				<ScrollReveal
-					as="h1"
-					delay={0.08}
-					style={{
-						position: "relative",
-						zIndex: 2,
-						fontSize: "clamp(54px,9vw,136px)",
-						fontWeight: 700,
-						lineHeight: 1.0,
-						letterSpacing: "-0.035em",
-						maxWidth: 800,
-						color: "rgba(255,255,255,0.22)",
-					}}
-				>
-					Design.{" "}
-					<span style={{ color: "rgba(255,255,255,0.55)" }}>Build.</span>{" "}
-					<span style={{ color: "rgba(255,255,255,0.82)" }}>Grow.</span>
-				</ScrollReveal>
-
-				<ScrollReveal delay={0.16} className="bottom-row">
-					<div
-						style={{
-							display: "flex",
-							alignItems: "center",
-							gap: 8,
-							color: "rgba(255,255,255,0.55)",
-							fontSize: 20,
-						}}
-					>
-						↓
-					</div>
-					<p
-						style={{
-							fontFamily: "'DM Mono',monospace",
-							fontSize: 13,
-							lineHeight: 1.75,
-							color: "rgba(255,255,255,0.52)",
-							fontWeight: 300,
-							maxWidth: 540,
-						}}
-					>
-						SiliconScale builds the systems, stores, and automation that let a business
-						run with less friction and more revenue. We&apos;re not chasing awards —
-						we&apos;re building things that work, and hold up under real use.
-					</p>
-					<Link to="/contact" className="join-btn">
-						Start a project
-					</Link>
-				</ScrollReveal>
-			</section>
-
-			{/* ════ STATS ════ */}
-			<div className="stats-section">
-				<div className="stat-row">
-					{[
-						{ n: "12+", l: "Real Projects Delivered" },
-						{ n: "2.5+", l: "Years Building" },
-						{ n: "95%", l: "Client Retention" },
-						{ n: "6+", l: "Businesses Served" },
-					].map((s, i) => (
-						<ScrollReveal key={s.l} staggerIndex={i + 1} className="stat-cell">
-							<p
-								style={{
-									fontSize: "clamp(30px,4vw,52px)",
-									fontWeight: 700,
-									letterSpacing: "-0.03em",
-									marginBottom: 10,
-								}}
-							>
-								{s.n}
-							</p>
-							<p
-								style={{
-									fontFamily: "'DM Mono',monospace",
-									fontSize: 11,
-									letterSpacing: "0.12em",
-									textTransform: "uppercase",
-									color: "rgba(255,255,255,0.32)",
-								}}
-							>
-								{s.l}
-							</p>
-						</ScrollReveal>
-					))}
-				</div>
-			</div>
-
-			{/* ════ PRINCIPLES ════ */}
-			<section className="principles-section">
-				<ScrollReveal>
-					<SectionLabel text="OUR PRINCIPLES" />
-				</ScrollReveal>
-
-				<div
-					style={{
-						display: "flex",
-						justifyContent: "space-between",
-						alignItems: "flex-end",
-						marginBottom: 80,
-						flexWrap: "wrap",
-						gap: 24,
-					}}
-				>
-					<ScrollReveal
-						as="h2"
-						delay={0.08}
-						style={{
-							fontSize: "clamp(38px,5.5vw,76px)",
-							fontWeight: 700,
-							letterSpacing: "-0.03em",
-							lineHeight: 1.05,
-						}}
-					>
-						What we actually believe
-					</ScrollReveal>
-					<ScrollReveal
-						as="p"
-						delay={0.16}
-						style={{
-							fontFamily: "'DM Mono',monospace",
-							fontSize: 14,
-							lineHeight: 1.75,
-							color: "rgba(255,255,255,0.48)",
-							maxWidth: 400,
-							fontWeight: 300,
-						}}
-					>
-						A remote team spread across India, working like we&apos;re in the next
-						room — you deal directly with the people building your system, not a
-						layer of account management.
-					</ScrollReveal>
-				</div>
-
-				<div className="principles-wrap" style={{ display: "flex" }}>
-					{PRINCIPLES.map((p, i) => (
-						<ScrollReveal key={p.title} staggerIndex={i + 1} className="pc">
-							<div
-								style={{
-									color: "rgba(255,255,255,0.55)",
-									marginBottom: 72,
-								}}
-							>
-								{p.icon}
-							</div>
-							<h3
-								style={{
-									fontSize: 26,
-									fontWeight: 600,
-									letterSpacing: "-0.01em",
-									marginBottom: 20,
-									lineHeight: 1.3,
-								}}
-							>
-								{p.title}
-							</h3>
-							<p
-								style={{
-									fontFamily: "'DM Mono',monospace",
-									fontSize: 15,
-									lineHeight: 1.85,
-									color: "rgba(255,255,255,0.55)",
-									fontWeight: 300,
-								}}
-							>
-								{p.desc}
-							</p>
-						</ScrollReveal>
-					))}
-				</div>
-			</section>
-
-			{/* ════ CTA ════ */}
-			<section className="cta-section">
-				<div
-					style={{
-						position: "absolute",
-						top: "40%",
-						left: "15%",
-						width: 700,
-						height: 500,
-						background:
-							"radial-gradient(ellipse, rgba(255,107,43,0.055) 0%, transparent 65%)",
-						pointerEvents: "none",
-						transform: "translate(-50%,-50%)",
-					}}
-				/>
-				<ScrollReveal>
-					<SectionLabel text="WORK WITH US" />
-				</ScrollReveal>
-				<ScrollReveal
-					as="h2"
-					delay={0.08}
-					style={{
-						fontSize: "clamp(46px,8vw,112px)",
-						fontWeight: 700,
-						letterSpacing: "-0.04em",
-						lineHeight: 0.95,
-						maxWidth: 820,
-						marginBottom: 56,
-					}}
-				>
-					Have something
-					<br />
-					worth{" "}
-					<span style={{ color: "rgba(255,255,255,0.25)" }}>building?</span>
-				</ScrollReveal>
-				<ScrollReveal
-					delay={0.16}
-					style={{ display: "flex", gap: 16, flexWrap: "wrap" }}
-				>
-					<SplashHoverButton
-						to="/contact"
-						variant="outline"
-						className="join-btn join-btn--splash"
-						style={{ fontSize: 12 }}
-					>
-						Talk to us
-					</SplashHoverButton>
-				</ScrollReveal>
-			</section>
-		</div>
-	);
+      {/* ------------------------------------------------------------ CTA */}
+      <section className="hm-section !pt-0" aria-labelledby="ab-cta">
+        <div className="hm-shell">
+          <div className="hm-dark tm-cta">
+            <div>
+              <p className="hm-kicker">Chapter eight</p>
+              <h2 id="ab-cta" className="tm-cta-title">
+                Your store could be the next one in this story.
+              </h2>
+            </div>
+            <div className="tm-cta-actions">
+              <CtaButton to="/contact" variant="blue" onClick={() => trackEvent('cta_click', { location: 'about' })}>
+                Grow your business
+              </CtaButton>
+              <Link to="/work" className={`hm-btn hm-btn--night-ghost ${FOCUS_RING}`}>
+                See our work
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
 }
