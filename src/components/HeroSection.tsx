@@ -21,6 +21,11 @@ import { FOCUS_RING } from '@/lib/focus'
 import plaamStore from '@/assets/case-studies/plaam/2.webp?responsive'
 import lavviStore from '@/assets/project-images/lavvi.webp?responsive'
 import siriStore from '@/assets/hero/siri-store.webp?responsive'
+import plaamLogo from '@/assets/clients/plaam.webp'
+import lavviLogo from '@/assets/clients/lavvi.webp'
+import ddenLogo from '@/assets/clients/dden.webp'
+import siriLogo from '@/assets/clients/siri.webp'
+import './home/home.css'
 import type { ResponsivePicture } from '@/types/images'
 
 /*
@@ -35,7 +40,6 @@ import type { ResponsivePicture } from '@/types/images'
 
 const SLANT = 14
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
-const SORA = 'Sora, system-ui, -apple-system, "Segoe UI", sans-serif'
 const MONO = '"DM Mono", ui-monospace, monospace'
 
 /** Tile boxes in % of the mosaic, from the logo's construction grid (0–100). */
@@ -71,8 +75,9 @@ function Tile({ box, order, shown, animate, accent, media, children }: TileProps
     width: `${box.size}%`,
     height: `${box.size}%`,
     borderRadius: 'clamp(10px, 1.6vw, 18px)',
-    background: accent ? 'var(--brand-gold)' : '#12161D',
-    border: accent ? 'none' : '1px solid #23272E',
+    background: accent ? '#8FABD4' : '#FFFFFF',
+    border: accent ? 'none' : '1px solid #D9DFE7',
+    boxShadow: accent ? '0 30px 60px -36px rgba(47,74,112,0.7)' : '0 30px 50px -38px rgba(11,18,32,0.45)',
     opacity: shown ? 1 : 0,
     transform: shown ? 'translate3d(0,0,0)' : 'translate3d(0, 36px, 0)',
     transition: animate
@@ -126,7 +131,7 @@ function Label({ children }: { children: ReactNode }) {
         className="absolute bottom-[9%] left-[14%] whitespace-nowrap rounded-full px-2 py-0.5 text-[9px] sm:px-2.5 sm:py-1 sm:text-[11px]"
         style={{
           fontFamily: MONO,
-          background: 'rgba(7,9,12,0.78)',
+          background: 'rgba(11,18,32,0.86)',
           color: '#F2F4F7',
           letterSpacing: '0.02em',
           backdropFilter: 'blur(6px)',
@@ -187,67 +192,78 @@ function HeroSectionComponent() {
     <section
       ref={sectionRef}
       aria-label="Hero"
-      className="relative isolate w-full overflow-hidden bg-page"
-      style={{ contain: 'layout paint', fontFamily: SORA }}
+      className="hm relative isolate w-full overflow-hidden"
+      style={{ contain: 'layout paint' }}
     >
-      <div className="mx-auto grid min-h-[100svh] w-full max-w-[84rem] grid-cols-1 content-center gap-y-12 px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:grid-cols-[1.08fr_1fr] lg:grid-rows-[auto_auto] lg:gap-x-10 lg:gap-y-0 lg:px-12 lg:pb-20 xl:px-16">
+      {/* Construction grid of the mark, faint, behind everything. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(11,18,32,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(11,18,32,0.05) 1px, transparent 1px)',
+          backgroundSize: '72px 72px',
+          maskImage: 'radial-gradient(ellipse 70% 60% at 70% 45%, #000 20%, transparent 75%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 70% 60% at 70% 45%, #000 20%, transparent 75%)',
+        }}
+      />
+      <div className="hm-shell grid min-h-[100svh] grid-cols-1 content-center gap-y-12 pb-14 pt-28 sm:pt-32 lg:grid-cols-[1.12fr_1fr] lg:gap-x-12 lg:pb-20">
         {/* ---------------------------------------------------------- copy */}
-        <div className="flex max-w-[38rem] flex-col lg:col-start-1 lg:row-start-1 lg:self-end">
-          <p
-            className={itemClass(0, 'text-sm sm:text-[0.95rem]')}
-            style={{ color: '#A9B4C2' }}
-            onTransitionEnd={clearWillChange}
-          >
+        <div className="flex flex-col lg:self-center">
+          <p className={itemClass(0, 'hm-kicker')} onTransitionEnd={clearWillChange}>
             Shopify Partner studio in Nellore, India
           </p>
 
-          <h1
-            className={itemClass(1, 'mt-5 font-semibold text-white')}
-            style={{
-              fontSize: 'clamp(2.75rem, 6.4vw, 6.4rem)',
-              lineHeight: 0.98,
-              letterSpacing: '-0.045em',
-              textWrap: 'balance',
-            }}
-            onTransitionEnd={clearWillChange}
-          >
-            We build software that sells.
+          <h1 className={itemClass(1, 'hm-display mt-6')} onTransitionEnd={clearWillChange}>
+            We build software that{' '}
+            <span className="hm-mark" data-ready={revealClassOn ? 'true' : 'false'}>
+              sells.
+            </span>
           </h1>
 
-          <p
-            className={itemClass(2, 'mt-6 max-w-[33rem] text-base leading-7 sm:text-lg sm:leading-8')}
-            style={{ color: '#A9B4C2' }}
-            onTransitionEnd={clearWillChange}
-          >
+          <p className={itemClass(2, 'hm-lede mt-7')} onTransitionEnd={clearWillChange}>
             Headless Shopify stores, custom platforms and agentic systems for
             businesses that have outgrown templates and spreadsheets.
           </p>
 
           <div
-            className={itemClass(3, 'mt-9 flex flex-wrap items-center gap-x-7 gap-y-4')}
+            className={itemClass(3, 'mt-9 flex flex-wrap items-center gap-3')}
             onTransitionEnd={clearWillChange}
           >
-            <Link
-              to="/contact"
-              onClick={onStart}
-              className={`${FOCUS_RING} inline-flex min-h-12 items-center justify-center rounded-full px-7 text-[0.95rem] font-semibold transition-colors duration-200 hover:bg-[#b9cde8]`}
-              style={{ background: 'var(--brand-gold)', color: '#07090C' }}
-            >
+            <Link to="/contact" onClick={onStart} className={`${FOCUS_RING} hm-btn hm-btn--ink`}>
               Start a project
             </Link>
-            <Link
-              to="/work"
-              onClick={onWork}
-              className={`${FOCUS_RING} inline-flex min-h-12 items-center text-[0.95rem] font-semibold text-white underline decoration-white/30 underline-offset-[6px] transition-colors duration-200 hover:decoration-[var(--brand-gold)]`}
-            >
-              See the work
+            <Link to="/work" onClick={onWork} className={`${FOCUS_RING} hm-btn hm-btn--ghost`}>
+              See our work
             </Link>
           </div>
 
+          <div
+            className={itemClass(4, 'mt-10 flex items-center gap-4')}
+            onTransitionEnd={clearWillChange}
+          >
+            <div className="flex shrink-0 -space-x-2.5" aria-hidden>
+              {[plaamLogo, lavviLogo, ddenLogo, siriLogo].map((src) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="h-10 w-10 rounded-full object-cover"
+                  style={{ boxShadow: '0 0 0 2.5px #F4F6F9' }}
+                />
+              ))}
+            </div>
+            <p className="max-w-[17rem] text-sm leading-5" style={{ color: '#4B5563' }}>
+              <strong className="font-semibold" style={{ color: '#0B1220' }}>₹18L+ sold</strong> on stores we built
+              for Plaam, Lavvi and more
+            </p>
+          </div>
         </div>
 
         {/* -------------------------------------------------------- mosaic */}
-        <div className="relative mx-auto w-full max-w-[24rem] sm:max-w-[32rem] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-[38rem] lg:self-center">
+        <div className="relative mx-auto w-full max-w-[23rem] sm:max-w-[30rem] lg:max-w-[38rem] lg:self-center">
           <div
             className="relative aspect-square w-full"
             style={{ transform: `skewX(-${SLANT}deg)`, transformOrigin: 'center' }}
@@ -274,41 +290,13 @@ function HeroSectionComponent() {
                 <span className="mt-2 text-[11px] leading-4 sm:text-[13px] sm:leading-5" style={{ fontWeight: 600 }}>
                   of visitors buy on stores we built
                 </span>
-                <span className="mt-1 text-[9px] leading-4 sm:text-[11px]" style={{ fontFamily: MONO, opacity: 0.72 }}>
-                  typical store: 1–3%
+                <span className="mt-1 text-[9px] leading-4 sm:text-[11px]" style={{ opacity: 0.72 }}>
+                  a typical store: 1–3%
                 </span>
               </div>
             </Tile>
           </div>
         </div>
-        <dl
-          className={itemClass(3, 'grid max-w-[38rem] grid-cols-3 gap-4 border-t pt-6 sm:gap-8 lg:col-start-1 lg:row-start-2 lg:mt-12 lg:self-start')}
-          style={{ borderColor: '#23272E' }}
-          onTransitionEnd={clearWillChange}
-        >
-          {[
-            { value: '₹18L+', label: 'in sales on stores we built' },
-            { value: '1,800+', label: 'orders since launch' },
-            { value: '2,900+', label: 'customers served' },
-          ].map((s) => (
-            <div key={s.value} className="min-w-0">
-              <dt className="sr-only">{s.label}</dt>
-              <dd
-                className="text-2xl font-semibold text-white sm:text-[1.9rem]"
-                style={{ letterSpacing: '-0.03em', lineHeight: 1.1 }}
-              >
-                {s.value}
-              </dd>
-              <dd
-                className="mt-2 text-[11px] leading-4 sm:text-xs sm:leading-5"
-                style={{ fontFamily: MONO, color: '#A9B4C2' }}
-                aria-hidden="true"
-              >
-                {s.label}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   )

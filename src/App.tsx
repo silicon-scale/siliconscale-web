@@ -3,13 +3,6 @@ import { AnimatePresence, motion } from "framer-motion"
 import { lazy, memo, Suspense, useEffect, useState, type ReactNode } from "react"
 import { Navbar } from "./components/Navbar"
 import { HeroSection } from "./components/HeroSection"
-import { ServicesBentoGrid } from "./components/ServicesBentoGrid"
-import { Highlights } from "./components/Highlights"
-import { Services } from "./components/Services.tsx"
-import { HowWeDo } from "./components/HowWeDo"
-import { Testimonials } from "./components/Testimonials"
-import PreContactCTA from "./components/PreContactCTA"
-import FinalCTA from "./components/FinalCTA"
 import { Footer } from "./components/Footer"
 import { IntroLoader } from "./components/IntroLoader"
 import { RevealProvider, useReveal } from "./context/RevealContext"
@@ -18,6 +11,9 @@ import { syncDocumentSeoForPath } from "./lib/document-seo"
 import { PerfDebugOverlay } from "./components/PerfDebugOverlay"
 import { LenisProvider, useLenis } from "./providers/LenisProvider"
 
+const HomeSections = lazy(() =>
+  import("./components/home/HomeSections").then((m) => ({ default: m.HomeSections })),
+)
 const About = lazy(() => import("./components/About"))
 const Work = lazy(() => import("./components/Work"))
 const WorkCaseStudy = lazy(() => import("./components/WorkCaseStudy"))
@@ -77,29 +73,9 @@ const Home = memo(function Home() {
     <>
       <HeroSection />
       {belowFold ? (
-        <>
-          <div className="cv-auto">
-            <ServicesBentoGrid />
-          </div>
-          <div className="cv-auto">
-            <Highlights />
-          </div>
-          <div className="cv-auto">
-            <Services />
-          </div>
-          <div className="cv-auto">
-            <HowWeDo />
-          </div>
-          <div className="cv-auto">
-            <Testimonials />
-          </div>
-          <div className="cv-auto">
-            <PreContactCTA />
-          </div>
-          <div className="cv-auto">
-            <FinalCTA />
-          </div>
-        </>
+        <Suspense fallback={null}>
+          <HomeSections />
+        </Suspense>
       ) : null}
     </>
   )

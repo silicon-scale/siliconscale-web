@@ -910,6 +910,9 @@ html {
 .reveal-item--3 {
   transition-delay: 0.42s;
 }
+.reveal-item--4 {
+  transition-delay: 0.56s;
+}
 .reveal-item.is-animating {
   will-change: transform, opacity;
 }

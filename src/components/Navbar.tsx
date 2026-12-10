@@ -3,8 +3,9 @@
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Instagram, Linkedin, Menu, X } from 'lucide-react'
 import { useCallback, useEffect, useId, useRef, useState, type TransitionEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import logo from '../assets/siliconscale-lockup.svg'
+import logoLight from '../assets/siliconscale-lockup-light.svg'
 import { useReveal } from '../context/RevealContext'
 import { trackEvent } from '@/utils/analytics'
 import { useScrollThreshold } from '@/hooks/useScrollThreshold'
@@ -58,6 +59,9 @@ export function Navbar() {
     return () => mql.removeEventListener('change', onChange)
   }, [])
   const isScrolled = useScrollThreshold(40)
+  const { pathname } = useLocation()
+  /** Homepage runs on the light (paper) ground; other pages are still dark. */
+  const light = pathname === '/'
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [navRevealed, setNavRevealed] = useState(false)
   const menuId = useId()
@@ -209,7 +213,11 @@ export function Navbar() {
     .filter(Boolean)
     .join(' ')
 
-  const navShellClass = isScrolled
+  const navShellClass = light
+    ? isScrolled
+      ? 'transition-colors duration-500 border-b border-[#0B1220]/[0.08] bg-[#F4F6F9]/85 backdrop-blur-xl'
+      : 'transition-colors duration-500 bg-transparent'
+    : isScrolled
     ? prefersReducedMotion
       ? 'transition-colors duration-500 border-b border-white/10 bg-[#0a0a0c]/78 shadow-2xl'
       : 'nav-glass-shell transition-colors duration-500 border-b border-white/10 bg-black/68 shadow-2xl'
@@ -242,7 +250,7 @@ export function Navbar() {
               onClick={() => trackEvent('nav_click', { destination: 'home' })}
             >
               <motion.img
-                src={logo}
+                src={light ? logoLight : logo}
                 alt="SiliconScale Tech"
                 className={`w-auto transition-all duration-500 ${
                   isScrolled ? 'h-6 md:h-7' : 'h-7 md:h-9'
@@ -271,10 +279,10 @@ export function Navbar() {
                   >
                     <Link
                       to={link.path}
-                      className={`relative text-white text-xs lg:text-base uppercase tracking-[0.18em] lg:tracking-[0.25em] hover:text-white/80 transition-colors duration-300 group rounded-sm ${FOCUS_RING}`}
+                      className={`relative ${light ? 'text-[#0B1220] text-sm lg:text-[0.95rem] font-medium hover:text-[#2F4A70]' : 'text-white text-xs lg:text-base uppercase tracking-[0.18em] lg:tracking-[0.25em] hover:text-white/80'} transition-colors duration-300 group rounded-sm ${FOCUS_RING}`}
                     >
                       {link.name}
-                      <span className="absolute left-0 -bottom-2 h-[1px] w-0 bg-gradient-to-r from-brand-gold to-brand-gold/50 transition-all duration-300 group-hover:w-full" />
+                      <span className={`absolute left-0 -bottom-2 h-[1px] w-0 transition-all duration-300 group-hover:w-full ${light ? 'bg-[#0B1220]' : 'bg-gradient-to-r from-brand-gold to-brand-gold/50'}`} />
                     </Link>
                   </div>
                 ))}
@@ -294,9 +302,9 @@ export function Navbar() {
                   <Link
                     to="/contact"
                     onClick={() => trackEvent('nav_click', { destination: 'contact' })}
-                    className={bookCallClassName}
+                    className={light ? `inline-flex min-h-11 items-center justify-center rounded-full bg-[#0B1220] px-6 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#1C2740] ${FOCUS_RING}` : bookCallClassName}
                   >
-                    Book Call
+                    {light ? 'Start a project' : 'Book Call'}
                   </Link>
                 </motion.div>
               ) : null}
@@ -307,7 +315,7 @@ export function Navbar() {
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={() => setIsMobileMenuOpen((open) => !open)}
-                className={`md:hidden text-white p-2 rounded-button bg-white/10 ${FOCUS_RING}`}
+                className={`md:hidden p-2 rounded-button ${light ? 'text-[#0B1220] bg-[#0B1220]/[0.06]' : 'text-white bg-white/10'} ${FOCUS_RING}`}
                 layout={false}
                 aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={isMobileMenuOpen}
