@@ -21,6 +21,7 @@ import { CtaButton } from './CtaButton'
 import { HomeBento } from './HomeBento'
 import { HomeServices } from './HomeServices'
 import { HomeContact } from './HomeContact'
+import { HomeProcess } from './HomeProcess'
 import './home.css'
 
 /* ------------------------------------------------------------------ data */
@@ -314,102 +315,6 @@ function Work() {
   )
 }
 
-function Dots({ n }: { n: number }) {
-  return (
-    <span className="hm-dots" aria-hidden>
-      {[0, 1, 2].map((i) => (
-        <i key={i} data-on={i < n} />
-      ))}
-    </span>
-  )
-}
-
-function Process() {
-  return (
-    <section aria-labelledby="hm-process" className="hm-section !pt-0">
-      <div className="hm-shell">
-        <SectionHead
-          id="hm-process"
-          kicker="Process"
-          title="From brief to live store in weeks, not months."
-          aside={
-            <div className="flex flex-col items-start gap-5">
-              <p className="hm-lede !text-[0.95rem]">Clear scope, a preview you can click every week, and a launch date we plan around.</p>
-              <CtaButton to="/contact" onClick={() => trackEvent('cta_click', { location: 'home_process' })}>
-                Start your business
-              </CtaButton>
-            </div>
-          }
-        />
-        <ol className="hm-steps">
-          <li className="hm-step hm-card">
-            <p className="flex items-center justify-between text-xs" style={{ color: '#6B7583' }}>
-              <span>Step</span>
-              <span className="font-semibold" style={{ color: '#0B1220' }}>01<Dots n={1} /></span>
-            </p>
-            <h3 className="hm-h3 mt-6">Discover and scope</h3>
-            <p className="mt-2 text-sm leading-6" style={{ color: '#4B5563' }}>We learn how you sell today, agree on what we're building, and fix the timeline.</p>
-            <div className="hm-step-visual" aria-hidden>
-              <div className="absolute inset-4 rounded-xl bg-white p-4 shadow-[0_0_0_1px_#D9DFE7]">
-                <p className="text-[11px] font-semibold">Scope: new store</p>
-                <ul className="mt-3 grid gap-2 text-[10px]" style={{ color: '#4B5563' }}>
-                  {['Catalogue and collections', 'COD and UPI checkout', 'WhatsApp order alerts', 'Launch date agreed'].map((t, i) => (
-                    <li key={t} className="flex items-center gap-2">
-                      <span className="grid h-3.5 w-3.5 place-items-center rounded-[3px]" style={{ background: i < 3 ? '#0B1220' : '#D9DFE7', transform: 'skewX(-14deg)' }} />
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </li>
-          <li className="hm-step hm-card">
-            <p className="flex items-center justify-between text-xs" style={{ color: '#6B7583' }}>
-              <span>Step</span>
-              <span className="font-semibold" style={{ color: '#0B1220' }}>02<Dots n={2} /></span>
-            </p>
-            <h3 className="hm-h3 mt-6">Design and build</h3>
-            <p className="mt-2 text-sm leading-6" style={{ color: '#4B5563' }}>You see real screens early and a working store every week, not a big reveal at the end.</p>
-            <div className="hm-step-visual" aria-hidden>
-              <div className="absolute inset-x-6 top-5 bottom-0">
-                <div className="hm-browser h-full">
-                  <div className="hm-browser-bar"><i /><i /><i /><em>preview.plaam.in</em></div>
-                  <div className="relative h-full">
-                    <OptimizedImage src={plaamShot} alt="" fill loading="lazy" decoding="async" sizes="320px" style={{ objectFit: 'cover', objectPosition: 'top center' }} />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li className="hm-step hm-card">
-            <p className="flex items-center justify-between text-xs" style={{ color: '#6B7583' }}>
-              <span>Step</span>
-              <span className="font-semibold" style={{ color: '#0B1220' }}>03<Dots n={3} /></span>
-            </p>
-            <h3 className="hm-h3 mt-6">Launch and care</h3>
-            <p className="mt-2 text-sm leading-6" style={{ color: '#4B5563' }}>We ship, watch the first orders come in, and stay on to keep improving.</p>
-            <div className="hm-step-visual" style={{ background: '#8FABD4' }} aria-hidden>
-              <div
-                className="absolute left-1/2 top-1/2 w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-xl bg-white p-3.5 shadow-[0_24px_40px_-24px_rgba(11,18,32,0.6)]"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[10px] font-bold text-white" style={{ background: '#0B1220', transform: 'skewX(-14deg)' }}>
-                    <span style={{ transform: 'skewX(14deg)' }}>₹</span>
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-[11px] font-semibold">New order #1001</p>
-                    <p className="truncate text-[10px]" style={{ color: '#6B7583' }}>Paid via UPI, ships tomorrow</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-  )
-}
-
 function Plans() {
   return (
     <section aria-labelledby="hm-plans" className="hm-section !pt-0">
@@ -495,7 +400,7 @@ function HomeSectionsComponent() {
       <Capabilities />
       <HomeServices />
       <Work />
-      <Process />
+      <HomeProcess />
       <Plans />
       <Voices />
       <HomeContact />

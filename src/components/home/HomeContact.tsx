@@ -277,18 +277,18 @@ export function HomeContact() {
                 />
                 <div className="hc-row">
                   <Field id="hc-name" label="Full name" required>
-                    <input id="hc-name" name="name" autoComplete="name" placeholder="Pavan Sohith" value={form.name} onChange={(e) => set('name')(e.target.value)} required />
+                    <input id="hc-name" name="name" autoComplete="name" placeholder="e.g. Pavan Sohith" value={form.name} onChange={(e) => set('name')(e.target.value)} required />
                   </Field>
                   <Field id="hc-company" label="Business name" required>
-                    <input id="hc-company" name="company" autoComplete="organization" placeholder="SiliconScale Tech" value={form.company} onChange={(e) => set('company')(e.target.value)} required />
+                    <input id="hc-company" name="company" autoComplete="organization" placeholder="e.g. SiliconScale Tech" value={form.company} onChange={(e) => set('company')(e.target.value)} required />
                   </Field>
                 </div>
                 <div className="hc-row">
                   <Field id="hc-phone" label="Phone or WhatsApp" required>
-                    <input id="hc-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210" value={form.phone} onChange={(e) => set('phone')(e.target.value)} required />
+                    <input id="hc-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="e.g. +91 98765 43210" value={form.phone} onChange={(e) => set('phone')(e.target.value)} required />
                   </Field>
                   <Field id="hc-email" label="Email">
-                    <input id="hc-email" name="email" type="email" autoComplete="email" placeholder="you@yourbrand.com" value={form.email} onChange={(e) => set('email')(e.target.value)} />
+                    <input id="hc-email" name="email" type="email" autoComplete="email" placeholder="e.g. you@yourbrand.com" value={form.email} onChange={(e) => set('email')(e.target.value)} />
                   </Field>
                 </div>
 
@@ -301,7 +301,7 @@ export function HomeContact() {
                 />
 
                 <Field id="hc-desc" label="What you sell and what’s stuck" required>
-                  <textarea id="hc-desc" name="description" rows={4} placeholder="We sell handmade bangles on Instagram and want our own store with UPI checkout." value={form.description} onChange={(e) => set('description')(e.target.value)} required />
+                  <textarea id="hc-desc" name="description" rows={4} placeholder="e.g. We sell handmade bangles on Instagram and want our own store with UPI checkout." value={form.description} onChange={(e) => set('description')(e.target.value)} required />
                 </Field>
 
                 <div className="hc-row hc-row--chips">
