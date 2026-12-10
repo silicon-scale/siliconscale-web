@@ -331,10 +331,11 @@ export default function App() {
         {loaderMounted && (
           <IntroLoader
             visible={loaderVisible}
+            onExitStart={() => setMountStage((s) => (s === 0 ? 1 : s))}
             onExitComplete={() => {
               setLoaderVisible(false)
               setLoaderMounted(false)
-              setMountStage(1)
+              setMountStage((s) => (s === 0 ? 1 : s))
             }}
           />
         )}
