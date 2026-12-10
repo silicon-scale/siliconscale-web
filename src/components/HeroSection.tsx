@@ -18,7 +18,7 @@ import { useReveal } from '../context/RevealContext'
 import { useSectionInView } from '@/hooks/useSectionInView'
 import { trackEvent } from '@/utils/analytics'
 import { FOCUS_RING } from '@/lib/focus'
-import plaamStore from '@/assets/case-studies/plaam/2.webp?responsive'
+import siriStore from '@/assets/hero/siri-desktop.webp?responsive'
 import markWhite from '@/assets/siliconscale-mark-white.svg'
 import plaamLogo from '@/assets/clients/plaam.webp'
 import lavviLogo from '@/assets/clients/lavvi.webp'
@@ -332,11 +332,11 @@ function HeroScene({ shown, motion }: { shown: boolean; motion: boolean }) {
             <i />
             <i />
             <i />
-            <span className="hs-url">plaam.in</span>
+            <span className="hs-url">siribridalbangles.in</span>
           </div>
           <div className="hs-window-body">
             <OptimizedImage
-              src={plaamStore}
+              src={siriStore}
               alt=""
               fill
               loading="eager"

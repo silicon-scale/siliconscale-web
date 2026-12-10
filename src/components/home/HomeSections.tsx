@@ -27,7 +27,7 @@ import './home.css'
 const CLIENTS = [
   { name: 'Plaam', what: 'Craft & jewellery store', logo: plaamLogo },
   { name: 'Lavvi', what: 'Craft & jewellery store', logo: lavviLogo },
-  { name: 'Siri Bridal Bangles', what: 'Bridal bangles, launching soon', logo: siriLogo },
+  { name: 'Siri Bridal Bangles', what: 'Bridal bangles store', logo: siriLogo },
   { name: 'DDEN', what: 'Platform for fashion designers', logo: ddenLogo },
 ] as const
 
@@ -70,7 +70,7 @@ const WORK: WorkItem[] = [
     name: 'Siri Bridal Bangles',
     kind: 'Bridal bangles store, handcrafted in Kakinada',
     tags: ['E-commerce', 'Mobile first'],
-    note: 'Launching soon',
+    href: 'https://www.siribridalbangles.in/',
     video: { src: '/videos/siri-bridal-bangles.mp4', poster: '/videos/siri-bridal-bangles-poster.jpg' },
   },
   {
