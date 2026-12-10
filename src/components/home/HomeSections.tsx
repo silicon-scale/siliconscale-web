@@ -1,6 +1,6 @@
-import { memo, useState, type ReactNode } from 'react'
+import { memo, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Bot, Plug, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
 import { OptimizedImage } from '@/components/OptimizedImage'
 import { FOCUS_RING } from '@/lib/focus'
@@ -10,7 +10,6 @@ import type { ResponsivePicture } from '@/types/images'
 import plaamShot from '@/assets/case-studies/plaam/2.webp?responsive'
 import lavviShot from '@/assets/project-images/lavvi.webp?responsive'
 import ddenShot from '@/assets/project-images/dden.webp?responsive'
-import mnrdcShot from '@/assets/project-images/mnrdc.webp?responsive'
 import plaamLogo from '@/assets/clients/plaam.webp'
 import lavviLogo from '@/assets/clients/lavvi.webp'
 import ddenLogo from '@/assets/clients/dden.webp'
@@ -20,6 +19,7 @@ import workmitraShot from '@/assets/project-images/workmitra.webp?responsive'
 
 import { CtaButton } from './CtaButton'
 import { HomeBento } from './HomeBento'
+import { HomeServices } from './HomeServices'
 import './home.css'
 
 /* ------------------------------------------------------------------ data */
@@ -89,51 +89,6 @@ const WORK: WorkItem[] = [
     tags: ['Platform', 'Bookings & payments'],
     shot: workmitraShot,
     href: 'https://www.workmitra.in/',
-  },
-]
-
-type Service = {
-  title: string
-  body: string
-  chips: string[]
-  thumbs: ReactNode
-}
-
-const Thumb = ({ src }: { src: ResponsivePicture }) => (
-  <span>
-    <OptimizedImage src={src} alt="" fill loading="lazy" decoding="async" sizes="88px" />
-  </span>
-)
-const IconThumb = ({ children, blue }: { children: ReactNode; blue?: boolean }) => (
-  <span style={{ background: blue ? '#8FABD4' : '#12161D', display: 'grid', placeItems: 'center', color: blue ? '#07090C' : '#F2F4F7' }}>
-    <span style={{ transform: 'skewX(14deg)', display: 'grid' }}>{children}</span>
-  </span>
-)
-
-const SERVICES: Service[] = [
-  {
-    title: 'Headless Shopify stores',
-    body: "Custom storefronts on Shopify's checkout and inventory, designed around your brand instead of a theme. Fast on phones, simple for your team to run.",
-    chips: ['Storefront design', 'React frontends', 'Shopify checkout', 'Collections & search', 'Speed & SEO', 'Analytics'],
-    thumbs: (<><Thumb src={plaamShot} /><Thumb src={lavviShot} /></>),
-  },
-  {
-    title: 'Custom platforms & web apps',
-    body: 'Booking systems, marketplaces, admin panels and customer portals that replace the spreadsheets and WhatsApp threads your team has outgrown.',
-    chips: ['Booking & marketplaces', 'Admin panels', 'Payments', 'Customer portals', 'Reports'],
-    thumbs: (<><Thumb src={ddenShot} /><Thumb src={mnrdcShot} /></>),
-  },
-  {
-    title: 'Agentic systems & automation',
-    body: 'AI agents that do real work: answering customers, qualifying leads, moving orders along and handling the repetitive admin in between.',
-    chips: ['Customer reply agents', 'Lead qualification', 'Order workflows', 'CRM automation'],
-    thumbs: (<><IconThumb blue><Bot size={18} /></IconThumb><IconThumb><Plug size={16} /></IconThumb></>),
-  },
-  {
-    title: 'Integrations & care',
-    body: "We connect the tools you already pay for, then look after the site once it's live so nothing breaks quietly while you run the business.",
-    chips: ['CRM & payments', 'APIs & webhooks', 'Hosting & backups', 'Monthly improvements'],
-    thumbs: (<><IconThumb><Plug size={16} /></IconThumb><IconThumb blue><ShieldCheck size={17} /></IconThumb></>),
   },
 ]
 
@@ -358,67 +313,6 @@ function Work() {
   )
 }
 
-function Services() {
-  const [open, setOpen] = useState(0)
-  return (
-    <section aria-labelledby="hm-services" className="px-3 pt-4 sm:px-5 lg:px-6">
-      <div className="hm-dark mx-auto max-w-[90rem] py-14 lg:py-24">
-        <div className="hm-shell">
-          <p className="hm-kicker">What we do</p>
-          <h2 id="hm-services" className="hm-h2 mb-10 mt-5 lg:mb-14">
-            Services.<sup className="hm-count ml-2 align-super" style={{ color: '#A9B4C2' }}>(4)</sup>
-          </h2>
-          <div>
-            {SERVICES.map((s, i) => {
-              const isOpen = open === i
-              const panelId = `hm-svc-${i}`
-              return (
-                <div key={s.title} className="hm-svc-row" data-open={isOpen}>
-                  <button
-                    type="button"
-                    className={`hm-svc-head ${FOCUS_RING}`}
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpen(isOpen ? -1 : i)}
-                    onMouseEnter={(e) => {
-                      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) setOpen(i)
-                      void e
-                    }}
-                  >
-                    <span className="hm-svc-num">(00{i + 1})</span>
-                    <span className="hm-svc-thumbs" aria-hidden>{s.thumbs}</span>
-                    <span className="hm-svc-title">{s.title}</span>
-                    <span className="hm-svc-plus" aria-hidden />
-                  </button>
-                  <div id={panelId} className="hm-svc-body" role="region" aria-label={s.title}>
-                    <div>
-                      <div className="hm-svc-inner">
-                        <p className="text-[0.95rem] leading-7" style={{ color: '#A9B4C2' }}>{s.body}</p>
-                        <div>
-                          <p className="mb-3 text-xs" style={{ color: '#A9B4C2' }}>Includes</p>
-                          <div className="flex flex-wrap gap-2">
-                            {s.chips.map((c) => (
-                              <span key={c} className="hm-chip">{c}</span>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-sm" style={{ color: '#A9B4C2' }}>Not sure which one you need? Tell us the problem and we'll suggest the build.</p>
-            <Link to="/services" className={`hm-btn hm-btn--night-ghost ${FOCUS_RING}`}>All services</Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function Dots({ n }: { n: number }) {
   return (
     <span className="hm-dots" aria-hidden>
@@ -630,7 +524,7 @@ function HomeSectionsComponent() {
     <div className="hm">
       <HomeBento />
       <Capabilities />
-      <Services />
+      <HomeServices />
       <Work />
       <Process />
       <Plans />
