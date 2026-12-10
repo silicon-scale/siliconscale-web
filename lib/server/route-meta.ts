@@ -130,7 +130,7 @@ export const FOUNDER = {
   description:
     "Pavan Sohith is the Founder and CEO of SiliconScale Tech, a software agency in Nellore, India building custom software, headless Shopify stores and AI agents.",
   imagePath: "/team/pavan-sohith.webp",
-  sameAs: ["https://github.com/pavansohith"],
+  sameAs: ["https://www.linkedin.com/in/pavansohith/", "https://github.com/pavansohith"],
 } as const
 
 export function founderId(siteUrl = getSiteUrl()): string {
