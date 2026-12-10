@@ -42,7 +42,7 @@ export function FounderCard({ founder }: FounderCardProps) {
       >
         <OptimizedImage
           src={image}
-          alt={name}
+          alt={`${name}, ${role} at SiliconScale Tech`}
           width={680}
           height={680}
           loading="lazy"

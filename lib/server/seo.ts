@@ -130,7 +130,7 @@ function injectJsonLdBlocks(html: string, blocks: Record<string, unknown>[]): st
   let next = stripInjectedJsonLd(html)
   // Also strip legacy Article-only injection without id
   next = next.replace(
-    /<script type="application\/ld\+json">[\s\S]*?"@type"\s*:\s*"(Article|BlogPosting|Organization|WebSite|BreadcrumbList)"[\s\S]*?<\/script>\s*/gi,
+    /<script type="application\/ld\+json">[\s\S]*?"@type"\s*:\s*"(Article|BlogPosting|Organization|WebSite|BreadcrumbList|Person|ProfilePage)"[\s\S]*?<\/script>\s*/gi,
     "",
   )
   return next.replace(/<\/head>/i, `    ${scripts}\n  </head>`)

@@ -13,7 +13,7 @@ import { brandGoldAlpha } from '@/lib/brand'
 const FOUNDERS: Founder[] = [
   {
     name: 'Pavan Sohith',
-    role: 'Co-Founder',
+    role: 'Founder & CEO',
     description:
       '"Architect of SiliconScale\'s technical backbone. Specializes in scalable platforms, high-performance systems, and future-ready digital infrastructure."',
     image: pavanPhoto,
