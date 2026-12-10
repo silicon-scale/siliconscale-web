@@ -62,7 +62,7 @@ export function Navbar() {
   const isScrolled = useScrollThreshold(40)
   const { pathname } = useLocation()
   /** Homepage runs on the light (paper) ground; other pages are still dark. */
-  const light = pathname === '/'
+  const light = pathname === '/' || pathname === '/team'
   /** True while an in-page primary CTA is on screen: the navbar's own steps aside. */
   const [pageCtaVisible, setPageCtaVisible] = useState(false)
   useEffect(() => {
