@@ -116,11 +116,42 @@ const PLANS = [
   },
 ] as const
 
+/** Client testimonials, in their own words. */
 const QUOTES = [
-  { quote: 'Fast iterations, thoughtful design decisions, and a final build we’re genuinely proud to share.', name: 'Prathysha', role: 'Founder, Plaam' },
-  { quote: 'SiliconScale delivered a polished experience with strong performance and clear communication throughout.', name: 'Sriram', role: 'CEO, DDEN' },
-  { quote: 'Great attention to detail and a smooth process end to end. The result feels modern and reliable.', name: 'Pranav Rathi', role: 'Web & Digital Media Associate, MNRDC' },
-] as const
+  {
+    quote: 'Fast iterations, thoughtful design decisions, and a final build we’re genuinely proud to share.',
+    name: 'Prathysha',
+    role: 'Founder, Plaam',
+    logo: plaamLogo as string | undefined,
+  },
+  {
+    quote:
+      'SiliconScale delivered a cost-efficient website in under two weeks. Their proactive approach made it effortless for our team to manage orders, upload products, and run updates on our own.',
+    name: 'Harsha Suggisetti',
+    role: 'Lavvi',
+    logo: lavviLogo as string | undefined,
+  },
+  {
+    quote:
+      'SiliconScale turned our vision into a premium, user-friendly storefront while patiently answering every question we had. From setting up Razorpay to sorting out payment issues directly with Shopify, they stayed hands-on until everything was ready to go.',
+    name: 'Siri',
+    role: 'Siri Bridal Bangles',
+    logo: siriLogo as string | undefined,
+  },
+  {
+    quote:
+      'Even when our initial requirements were high-level, Pavan stepped directly into our users’ shoes to architect a sophisticated, intuitive platform—saving me from having to over-explain every detail along the way.',
+    name: 'Eshwar',
+    role: 'WorkMitra',
+    logo: workmitraLogo as string | undefined,
+  },
+  {
+    quote: 'SiliconScale delivered a polished experience with strong performance and clear communication throughout.',
+    name: 'Sriram',
+    role: 'CEO, DDEN',
+    logo: undefined as string | undefined,
+  },
+]
 
 /* -------------------------------------------------------------- sections */
 
@@ -371,7 +402,11 @@ function Voices() {
             <li key={q.name} className="hm-quote hm-card">
               <blockquote>“{q.quote}”</blockquote>
               <div className="flex items-center gap-3">
-                <span className="hm-avatar" aria-hidden><span>{initials(q.name)}</span></span>
+                {q.logo ? (
+                  <img className="hm-quote-logo" src={q.logo} alt="" width={40} height={40} loading="lazy" />
+                ) : (
+                  <span className="hm-avatar" aria-hidden><span>{initials(q.name)}</span></span>
+                )}
                 <div>
                   <p className="text-sm font-semibold">{q.name}</p>
                   <p className="text-xs" style={{ color: '#6B7583' }}>{q.role}</p>

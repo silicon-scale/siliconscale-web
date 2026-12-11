@@ -3988,3 +3988,10 @@ a.wk-also-item:hover { box-shadow: inset 0 0 0 1px #4a6890; }
 .ts-tool:hover .ts-tool-go { color: #2f4a70; transform: translate(2px, -2px); }
 @media (prefers-reduced-motion: reduce) { .ts-tools li { opacity: 1; transform: none; transition: none; } }
 .ts-tool-icon[data-dark] { background: #0b1220; }
+/* Testimonials: two wide cards, then three (five clients). */
+@media (min-width: 900px) {
+  .hm-quotes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .hm-quotes > .hm-quote { grid-column: span 2; }
+  .hm-quotes > .hm-quote:nth-child(-n + 2) { grid-column: span 3; }
+}
+.hm-quote-logo { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 99px; object-fit: cover; box-shadow: 0 0 0 1px rgba(11, 18, 32, 0.08); }
