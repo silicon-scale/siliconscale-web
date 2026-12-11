@@ -2183,15 +2183,19 @@
 .ft-top-btn:hover > span { background: #8fabd4; color: #07090c; transform: skewX(-14deg) translateY(-3px); box-shadow: none; }
 .ft-giant {
   position: relative;
-  width: min(96vw, 84rem);
-  margin: 1rem auto -5%;
-  padding-inline: 1.25rem;
+  width: min(100%, 84rem);
+  margin: 2rem auto 0;
+  padding: 0 1.25rem 1.75rem;
   pointer-events: none;
   user-select: none;
-  -webkit-mask-image: linear-gradient(#000 35%, transparent 92%);
-  mask-image: linear-gradient(#000 35%, transparent 92%);
+  /* Whole lockup stays visible; only its lower edge fades into the footer. */
+  -webkit-mask-image: linear-gradient(#000 45%, rgba(0, 0, 0, 0.25) 100%);
+  mask-image: linear-gradient(#000 45%, rgba(0, 0, 0, 0.25) 100%);
 }
-.ft-giant svg { display: block; width: 100%; height: auto; }
+.ft-giant svg { display: block; width: 100%; height: auto; overflow: visible; }
+@media (min-width: 640px) { .ft-giant { padding-inline: 2rem; } }
+@media (min-width: 1024px) { .ft-giant { margin-top: 3rem; padding: 0 3rem 2.5rem; } }
+@media (min-width: 1280px) { .ft-giant { padding-inline: 4rem; } }
 @media (prefers-reduced-motion: reduce) {
   .ft-social, .ft-link, .ft-link::before, .ft-mail, .ft-mail svg, .ft-top-btn > span { transition: none; }
 }

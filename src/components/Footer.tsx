@@ -151,13 +151,13 @@ function FooterComponent() {
         </div>
       </div>
 
-      {/* The real lockup, huge, cropped by the page edge. */}
+      {/* The lockup as a quiet watermark, sized to the page width so it never crops. */}
       <div className="ft-giant" aria-hidden>
-        <svg viewBox="0 0 651 100" preserveAspectRatio="xMidYMin meet">
+        <svg viewBox="0 0 651 100" preserveAspectRatio="xMidYMid meet">
           <defs>
             <linearGradient id="ft-giant-fill" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor="#1A2130" />
-              <stop offset="85%" stopColor="#07090C" />
+              <stop offset="0%" stopColor="#1F2733" />
+              <stop offset="100%" stopColor="#0E1218" />
             </linearGradient>
           </defs>
           <g transform="scale(1.0638) translate(-4 -3)">
@@ -166,16 +166,13 @@ function FooterComponent() {
                 key={i}
                 d={d}
                 fill={i === 3 ? '#4A6890' : 'url(#ft-giant-fill)'}
-                fillOpacity={i === 3 ? 0.55 : 1}
-                stroke={i === 3 ? '#4A6890' : 'url(#ft-giant-fill)'}
-                strokeOpacity={i === 3 ? 0.55 : 1}
-                strokeWidth={5}
+                fillOpacity={i === 3 ? 0.45 : 1}
                 strokeLinejoin="round"
               />
             ))}
           </g>
           <path d={WORD_SILICONSCALE} fill="url(#ft-giant-fill)" />
-          <path d={WORD_TECH} fill="url(#ft-giant-fill)" />
+          <path d={WORD_TECH} fill="url(#ft-giant-fill)" fillOpacity={0.75} />
         </svg>
       </div>
     </footer>
