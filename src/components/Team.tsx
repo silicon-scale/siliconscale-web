@@ -1,326 +1,240 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-import { useReducedMotion } from 'framer-motion'
-import { FounderCard, type Founder } from './FounderCard'
-import ScrollReveal from '@/components/ui/ScrollReveal'
-import maniPhoto from '../assets/jhaneswar.webp'
-import pavanPhoto from '../assets/tillu.webp'
-import abdulPhoto from '../assets/abdul.webp'
-import { useIsMobile } from '@/hooks/useIsMobile'
-import { brandGoldAlpha } from '@/lib/brand'
+import { useCallback, useRef, type CSSProperties, type PointerEvent } from 'react'
+import { Link } from 'react-router-dom'
+import { Github, Linkedin } from 'lucide-react'
 
-const FOUNDERS: Founder[] = [
+import { FOCUS_RING } from '@/lib/focus'
+import { trackEvent } from '@/utils/analytics'
+import pavanCut from '@/assets/team/pavan.webp'
+import maniCut from '@/assets/team/mani.webp'
+import { CtaButton } from '@/components/home/CtaButton'
+import '@/components/home/home.css'
+
+/*
+ * Team — founder-led, in the brand kit.
+ * Each founder stands in front of a slanted tile from the logo and breaks out
+ * of the card's top edge; the card tilts gently towards the pointer.
+ */
+
+type Person = {
+  name: string
+  role: string
+  photo: string
+  tone: 'blue' | 'ink'
+  owns: string
+  bio: string
+  askAbout: string[]
+  links: { href: string; label: string; Icon: typeof Linkedin }[]
+}
+
+const PEOPLE: Person[] = [
   {
     name: 'Pavan Sohith',
-    role: 'Co-Founder',
-    description:
-      '"Architect of SiliconScale\'s technical backbone. Specializes in scalable platforms, high-performance systems, and future-ready digital infrastructure."',
-    image: pavanPhoto,
-
-    // Slightly lower crop so more shoulders are visible
-    objectPosition: '50% 14%',
+    role: 'Founder & CEO',
+    photo: pavanCut,
+    tone: 'blue',
+    owns: 'Engineering, architecture and delivery',
+    bio: "Pavan designs and builds the technical side of every project: headless Shopify storefronts, custom platforms and the AI agents that run on top of them. He's the person on your call about how it will work and when it ships.",
+    askAbout: ['Headless Shopify', 'System architecture', 'AI agents', 'Integrations'],
+    links: [
+      { href: 'https://www.linkedin.com/in/pavansohith/', label: 'Pavan on LinkedIn', Icon: Linkedin },
+      { href: 'https://github.com/pavansohith', label: 'Pavan on GitHub', Icon: Github },
+    ],
   },
   {
     name: 'Mani Jhaneswar',
     role: 'Co-Founder',
-    description:
-      '"Leads SiliconScale\'s creative vision and digital product design — building cinematic user experiences and scalable brand systems for the companies we work with."',
-    image: maniPhoto,
-
-    objectPosition: '50% 8%',
-  },
-  {
-    name: 'Abdul Mohsin',
-    role: 'VP of Sales',
-    description:
-      '"Drives SiliconScale\'s growth and client partnerships — turning cold outreach into long-term retainers, and pipeline into predictable revenue."',
-    image: abdulPhoto,
-
-    objectPosition: '50% 8%',
+    photo: maniCut,
+    tone: 'ink',
+    owns: 'Design, brand and product experience',
+    bio: 'Mani leads creative direction and product design, turning brands into storefronts and interfaces that feel considered, from the first screen to the checkout.',
+    askAbout: ['Brand & UI', 'Product design', 'UX flows', 'Design systems'],
+    links: [],
   },
 ]
 
-// Pre-rendered off-screen glow sprite. ctx.shadowBlur recomputes a blur
-// convolution on every single draw call — doing that for 90 dots every
-// frame is one of the most expensive things a 2D canvas can do. Baking the
-// glow into a small gradient sprite once, then just drawImage-ing it per
-// dot, gets the same soft look at a fraction of the cost (drawImage is
-// cheap and GPU-composited; shadowBlur is not).
-function createGlowSprite(): HTMLCanvasElement {
-  const size = 48
-  const sprite = document.createElement('canvas')
-  sprite.width = size
-  sprite.height = size
-  const sctx = sprite.getContext('2d')
-  if (!sctx) return sprite
+const PRINCIPLES = [
+  { title: 'Founders on every project', body: 'No account managers or hand-offs. The people you meet are the people who build.' },
+  { title: 'A working preview every week', body: 'You see real progress you can click, not status reports.' },
+  { title: 'We stay after launch', body: 'Hosting, fixes and steady improvements, from the same two people.' },
+] as const
 
-  const grad = sctx.createRadialGradient(
-    size / 2,
-    size / 2,
-    0,
-    size / 2,
-    size / 2,
-    size / 2
+const STACK = ['React', 'TypeScript', 'Shopify', 'Node.js', 'Prisma', 'Supabase', 'Razorpay', 'Claude'] as const
+
+function PersonCard({ p, index }: { p: Person; index: number }) {
+  const ref = useRef<HTMLElement>(null)
+  const raf = useRef(0)
+
+  const onMove = useCallback((e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse') return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const el = ref.current
+    if (!el) return
+    cancelAnimationFrame(raf.current)
+    raf.current = requestAnimationFrame(() => {
+      const r = el.getBoundingClientRect()
+      el.style.setProperty('--rx', (((e.clientY - r.top) / r.height - 0.5) * -6).toFixed(2) + 'deg')
+      el.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 8).toFixed(2) + 'deg')
+      el.style.setProperty('--gx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%')
+    })
+  }, [])
+  const onLeave = useCallback(() => {
+    cancelAnimationFrame(raf.current)
+    ref.current?.style.setProperty('--rx', '0deg')
+    ref.current?.style.setProperty('--ry', '0deg')
+  }, [])
+
+  return (
+    <article
+      ref={ref}
+      className="tm-card"
+      data-tone={p.tone}
+      style={{ '--d': `${0.15 + index * 0.15}s` } as CSSProperties}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+    >
+      <div className="tm-portrait" aria-hidden>
+        <span className="tm-tile tm-tile--big" />
+        <span className="tm-tile tm-tile--small" />
+        <img src={p.photo} alt="" width={900} height={1100} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+        <span className="tm-shine" />
+      </div>
+      <div className="tm-info">
+        <p className="tm-role">
+          <span>{p.role}</span>
+          {p.owns}
+        </p>
+        <h2 className="tm-name">{p.name}</h2>
+        <p className="tm-bio">{p.bio}</p>
+        <div className="tm-ask">
+          <p>Ask {p.name.split(' ')[0]} about</p>
+          <ul>
+            {p.askAbout.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+        </div>
+        {p.links.length ? (
+          <div className="tm-links">
+            {p.links.map(({ href, label, Icon }) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={`tm-link ${FOCUS_RING}`}>
+                <span>
+                  <Icon size={17} strokeWidth={1.8} aria-hidden />
+                </span>
+              </a>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    </article>
   )
-  grad.addColorStop(0, brandGoldAlpha(1))
-  grad.addColorStop(0.35, brandGoldAlpha(0.55))
-  grad.addColorStop(1, brandGoldAlpha(0))
-
-  sctx.fillStyle = grad
-  sctx.beginPath()
-  sctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2)
-  sctx.fill()
-
-  return sprite
 }
 
 export default function Team() {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
-  const sectionRef = useRef<HTMLElement>(null)
-  const glowSpriteRef = useRef<HTMLCanvasElement | null>(null)
-  const prefersReducedMotion = useReducedMotion()
-  const isMobile = useIsMobile()
-  const enableCanvas = !isMobile && !prefersReducedMotion
-
-  useEffect(() => {
-    if (!enableCanvas) return
-
-    const canvas = canvasRef.current
-    if (!canvas) return
-
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
-
-    if (!glowSpriteRef.current) {
-      glowSpriteRef.current = createGlowSprite()
-    }
-    const glowSprite = glowSpriteRef.current
-
-    let animId: number
-    let running = false
-    let isVisible = document.visibilityState !== 'hidden'
-    let isInView = true
-    let resizeQueued = false
-
-    let dots: {
-      x: number
-      y: number
-      r: number
-      vx: number
-      vy: number
-      baseA: number
-      twAmp: number
-      twSpeed: number
-      twPhase: number
-    }[] = []
-
-    function resize() {
-      canvas.width = canvas.offsetWidth
-      canvas.height = canvas.offsetHeight
-    }
-
-    function init() {
-      dots = Array.from({ length: 90 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 1.1 + 0.25,
-        vx: (Math.random() - 0.5) * 0.18,
-        vy: (Math.random() - 0.5) * 0.18,
-        baseA: Math.random() * 0.14 + 0.05,
-        twAmp: Math.random() * 0.22 + 0.06,
-        twSpeed: Math.random() * 0.006 + 0.002,
-        twPhase: Math.random() * Math.PI * 2,
-      }))
-    }
-
-    function draw() {
-      if (!running) return
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
-
-      const t = performance.now()
-
-      dots.forEach((d) => {
-        const tw = (Math.sin(t * d.twSpeed + d.twPhase) + 1) / 2
-        const a = Math.min(0.7, d.baseA + tw * d.twAmp)
-
-        // Soft glow — pre-rendered sprite, scaled per dot, alpha modulated
-        // via globalAlpha instead of recomputing a blur per draw call.
-        const glowSize = Math.max(6, d.r * 14 * (0.6 + tw * 0.4))
-        ctx.globalAlpha = a
-        ctx.drawImage(
-          glowSprite,
-          d.x - glowSize / 2,
-          d.y - glowSize / 2,
-          glowSize,
-          glowSize
-        )
-        ctx.globalAlpha = 1
-
-        // Crisp core dot on top, no shadow
-        ctx.beginPath()
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2)
-        ctx.fillStyle = brandGoldAlpha(Math.min(1, a + 0.25))
-        ctx.fill()
-
-        d.x += d.vx
-        d.y += d.vy
-
-        if (d.x < 0) d.x = canvas.width
-        if (d.x > canvas.width) d.x = 0
-        if (d.y < 0) d.y = canvas.height
-        if (d.y > canvas.height) d.y = 0
-      })
-
-      animId = requestAnimationFrame(draw)
-    }
-
-    function start() {
-      if (running || !isVisible || !isInView) return
-      running = true
-      animId = requestAnimationFrame(draw)
-    }
-
-    function stop() {
-      if (!running) return
-      running = false
-      cancelAnimationFrame(animId)
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isInView = !!entry?.isIntersecting
-        isInView ? start() : stop()
-      },
-      { threshold: 0.08 }
-    )
-
-    const onVisibilityChange = () => {
-      isVisible = document.visibilityState !== 'hidden'
-      isVisible ? start() : stop()
-    }
-
-    const onResize = () => {
-      if (resizeQueued) return
-
-      resizeQueued = true
-
-      requestAnimationFrame(() => {
-        resizeQueued = false
-        resize()
-        init()
-      })
-    }
-
-    resize()
-    init()
-
-    observer.observe(sectionRef.current ?? canvas)
-
-    document.addEventListener('visibilitychange', onVisibilityChange)
-    window.addEventListener('resize', onResize)
-
-    start()
-
-    return () => {
-      stop()
-      observer.disconnect()
-      document.removeEventListener('visibilitychange', onVisibilityChange)
-      window.removeEventListener('resize', onResize)
-    }
-  }, [enableCanvas])
-
   return (
-    <section
-      id="team"
-      ref={sectionRef}
-      className="relative min-h-screen overflow-hidden bg-page text-white"
-      aria-labelledby="team-heading"
-    >
-      <div className="absolute inset-0 pointer-events-none z-0">
-        <div
-          className="absolute -top-40 left-1/2 h-[700px] w-[900px] -translate-x-1/2 rounded-full"
-          style={{
-            background:
-              'radial-gradient(circle at center, rgb(var(--brand-gold-rgb) / 0.06) 0%, transparent 65%)',
-          }}
-        />
-
-        <div
-          className="absolute -bottom-52 right-1/4 h-[600px] w-[700px] rounded-full"
-          style={{
-            background:
-              'radial-gradient(circle at center, rgba(255,255,255,0.03) 0%, transparent 70%)',
-          }}
-        />
-      </div>
-
-      <div
-        className="absolute inset-0 pointer-events-none z-[1]"
-        aria-hidden
-        style={{
-          opacity: 0.28,
-          backgroundImage:
-            'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.32) 1.2px, transparent 0)',
-          backgroundSize: '16px 16px',
-          maskImage:
-            'radial-gradient(circle at center, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 55%, rgba(0,0,0,0.55) 78%, rgba(0,0,0,0) 100%)',
-          WebkitMaskImage:
-            'radial-gradient(circle at center, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 55%, rgba(0,0,0,0.55) 78%, rgba(0,0,0,0) 100%)',
-        }}
-      />
-
-      {enableCanvas ? (
-        <canvas
-          ref={canvasRef}
-          className="absolute inset-0 h-full w-full pointer-events-none z-0"
-          style={{ opacity: 0.5 }}
-          aria-hidden
-        />
-      ) : (
-        <div className="absolute inset-0 pointer-events-none z-0" />
-      )}
-
-      {/* Changed max-w-6xl -> max-w-7xl */}
-      <div className="relative z-10 mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:px-12">
-        <ScrollReveal className="pt-20 text-center md:pt-24">
-          <h1
-            id="team-heading"
-            className="my-8 leading-[1.2]"
-            style={{
-              fontSize: 'clamp(2rem,2vw,2.6rem)',
-              fontWeight: 900,
-            }}
-          >
-            The People
-            <br />
-            <em>Building SiliconScale</em>
+    <div className="hm tm">
+      {/* ------------------------------------------------------------ hero */}
+      <section className="tm-hero" aria-labelledby="tm-heading">
+        <div className="hm-shell">
+          <p className="hm-kicker tm-in" style={{ '--d': '0s' } as CSSProperties}>
+            Team
+          </p>
+          <h1 id="tm-heading" className="tm-title tm-in" style={{ '--d': '0.08s' } as CSSProperties}>
+            The people building <span className="hm-mark">your store.</span>
           </h1>
-        </ScrollReveal>
-
-        {/* Slightly smaller gap = wider cards */}
-        <div className="mt-12 mb-16 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10 lg:grid-cols-3 lg:gap-8">
-          {FOUNDERS.map((founder, i) => (
-            <ScrollReveal
-              key={founder.name}
-              staggerIndex={i + 1}
-              className={
-                // Third card: at md (2-col grid) center it, capped to one column's
-                // width, in the spanned row; at lg (3-col grid) it's a normal cell.
-                // These classes live on ScrollReveal itself (not FounderCard's
-                // <article>) because ScrollReveal's own root div is the actual grid
-                // item — grid-column/max-width only take effect on a direct child.
-                i === 2
-                  ? 'md:col-span-2 md:mx-auto md:max-w-[calc(50%-1.25rem)] lg:col-span-1 lg:mx-0 lg:max-w-none'
-                  : undefined
-              }
-            >
-              <FounderCard founder={founder} />
-            </ScrollReveal>
-          ))}
+          <p className="hm-lede tm-in mt-6" style={{ '--d': '0.16s' } as CSSProperties}>
+            SiliconScale is founder-led. The two of us design, build and look after every project, so
+            you always know exactly who is doing the work.
+          </p>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* -------------------------------------------------------- founders */}
+      <section aria-label="Founders" className="tm-people">
+        <div className="hm-shell">
+          <div className="tm-grid">
+            {PEOPLE.map((p, i) => (
+              <PersonCard key={p.name} p={p} index={i} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------- how we work */}
+      <section aria-labelledby="tm-how" className="hm-section !pb-0">
+        <div className="hm-shell">
+          <div className="tm-how">
+            <div>
+              <p className="hm-kicker">How we work</p>
+              <h2 id="tm-how" className="hm-h2 mt-5">
+                Small on purpose.
+              </h2>
+              <p className="hm-lede mt-5 !text-[0.95rem]">
+                Two founders, close to every project, and the full attention that comes with it.
+              </p>
+            </div>
+            <ol className="tm-principles">
+              {PRINCIPLES.map((pr, i) => (
+                <li key={pr.title}>
+                  <span className="tm-p-num">0{i + 1}</span>
+                  <div>
+                    <h3>{pr.title}</h3>
+                    <p>{pr.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="tm-proof">
+            <dl>
+              <div>
+                <dt>Sold on stores we built</dt>
+                <dd>₹18L+</dd>
+              </div>
+              <div>
+                <dt>Orders placed</dt>
+                <dd>1,800+</dd>
+              </div>
+              <div>
+                <dt>Brands live</dt>
+                <dd>5</dd>
+              </div>
+            </dl>
+            <div className="tm-stack">
+              <p>What we build with</p>
+              <ul>
+                {STACK.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------ CTA */}
+      <section aria-labelledby="tm-cta" className="hm-section">
+        <div className="hm-shell">
+          <div className="hm-dark tm-cta">
+            <div>
+              <p className="hm-kicker">Work with us</p>
+              <h2 id="tm-cta" className="tm-cta-title">
+                Meet the team on a call, not in a sales funnel.
+              </h2>
+            </div>
+            <div className="tm-cta-actions">
+              <CtaButton to="/contact" variant="blue" onClick={() => trackEvent('cta_click', { location: 'team' })}>
+                Grow your business
+              </CtaButton>
+              <Link to="/work" className={`hm-btn hm-btn--night-ghost ${FOCUS_RING}`}>
+                See our work
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   )
 }

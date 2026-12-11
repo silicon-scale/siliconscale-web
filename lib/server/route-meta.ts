@@ -66,9 +66,9 @@ export const STATIC_ROUTE_SEO: Record<string, Omit<PageSeoMeta, "canonicalPath">
   },
   "/team": {
     path: "/team",
-    title: "Team — SiliconScale",
+    title: "Pavan Sohith, Founder & CEO — SiliconScale Team",
     description:
-      "Meet the people behind SiliconScale — builders who design, ship, and own the systems your business runs on.",
+      "Meet Pavan Sohith, Founder & CEO of SiliconScale Tech, and the team that designs, ships, and owns the systems your business runs on.",
     ogType: "website",
   },
   "/tool-stack": {
@@ -120,15 +120,92 @@ export const CASE_STUDY_SEO: Record<
 export const CASE_STUDY_SLUGS = Object.keys(CASE_STUDY_SEO)
 
 /** Stable lastmod for static marketing URLs (YYYY-MM-DD). Bump when content materially changes. */
-export const STATIC_SITEMAP_LASTMOD = "2026-07-01"
+export const STATIC_SITEMAP_LASTMOD = "2026-12-10"
+
+/** Founder profile — keep in sync with src/components/Team.tsx and index.html. */
+export const FOUNDER = {
+  name: "Pavan Sohith",
+  alternateName: ["Ratakonda Venkata Pavan Sohith", "R V Pavan Sohith"],
+  jobTitle: "Founder & CEO",
+  description:
+    "Pavan Sohith is the Founder and CEO of SiliconScale Tech, a software agency in Nellore, India building custom software, headless Shopify stores and AI agents.",
+  imagePath: "/team/pavan-sohith.webp",
+  sameAs: ["https://www.linkedin.com/in/pavansohith/", "https://github.com/pavansohith"],
+} as const
+
+export function founderId(siteUrl = getSiteUrl()): string {
+  return `${siteUrl}/team#pavan-sohith`
+}
+
+export function organizationId(siteUrl = getSiteUrl()): string {
+  return `${siteUrl}/#organization`
+}
+
+export function founderPersonJsonLd(siteUrl = getSiteUrl()) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": founderId(siteUrl),
+    name: FOUNDER.name,
+    alternateName: [...FOUNDER.alternateName],
+    jobTitle: FOUNDER.jobTitle,
+    description: FOUNDER.description,
+    image: `${siteUrl}${FOUNDER.imagePath}`,
+    url: `${siteUrl}/team`,
+    worksFor: { "@id": organizationId(siteUrl) },
+    knowsAbout: [
+      "Software architecture",
+      "Shopify development",
+      "Headless commerce",
+      "Salesforce",
+      "AI agents",
+    ],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Nellore",
+      addressRegion: "Andhra Pradesh",
+      addressCountry: "IN",
+    },
+    sameAs: [...FOUNDER.sameAs],
+  }
+}
+
+/** ProfilePage wrapper so Google treats /team as the founder's profile page. */
+export function founderProfilePageJsonLd(siteUrl = getSiteUrl()) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: `${siteUrl}/team`,
+    name: `${FOUNDER.name} — ${FOUNDER.jobTitle}, SiliconScale Tech`,
+    mainEntity: { "@id": founderId(siteUrl) },
+  }
+}
 
 export function organizationJsonLd(siteUrl = getSiteUrl()) {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": organizationId(siteUrl),
     name: "SiliconScale",
+    legalName: "SiliconScale Tech",
+    alternateName: ["SiliconScale Tech", "Silicon Scale"],
     url: siteUrl,
     logo: `${siteUrl}/android-chrome-512x512.png`,
+    email: "contact@siliconscale.dev",
+    foundingDate: "2026-05-29",
+    founder: {
+      "@type": "Person",
+      "@id": founderId(siteUrl),
+      name: FOUNDER.name,
+      jobTitle: FOUNDER.jobTitle,
+    },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Nellore",
+      addressRegion: "Andhra Pradesh",
+      postalCode: "524004",
+      addressCountry: "IN",
+    },
     sameAs: [
       "https://www.instagram.com/siliconscale",
       "https://www.linkedin.com/company/siliconscale",
@@ -172,19 +249,35 @@ export function resolveStaticPageSeo(pathname: string, siteUrl = getSiteUrl()): 
     canonicalPath: entry.path,
     ogType: entry.ogType ?? "website",
     ogImage: defaultOgImage(siteUrl),
-    jsonLd:
-      path === "/"
-        ? [organizationJsonLd(siteUrl), websiteJsonLd(siteUrl)]
-        : [
-            breadcrumbJsonLd(
-              [
-                { name: "Home", path: "/" },
-                { name: entry.title.split(" — ")[0] || entry.title, path: entry.path },
-              ],
-              siteUrl,
-            ),
-          ],
+    jsonLd: staticPageJsonLd(path, entry, siteUrl),
   }
+}
+
+function staticPageJsonLd(
+  path: string,
+  entry: { title: string; path: string },
+  siteUrl: string,
+): Record<string, unknown>[] {
+  if (path === "/") {
+    return [organizationJsonLd(siteUrl), websiteJsonLd(siteUrl), founderPersonJsonLd(siteUrl)]
+  }
+  const breadcrumbName = path === "/team" ? "Team" : entry.title.split(" — ")[0] || entry.title
+  const blocks: Record<string, unknown>[] = [
+    breadcrumbJsonLd(
+      [
+        { name: "Home", path: "/" },
+        { name: breadcrumbName, path: entry.path },
+      ],
+      siteUrl,
+    ),
+  ]
+  if (path === "/team") {
+    blocks.push(founderProfilePageJsonLd(siteUrl), founderPersonJsonLd(siteUrl), organizationJsonLd(siteUrl))
+  }
+  if (path === "/about") {
+    blocks.push(organizationJsonLd(siteUrl), founderPersonJsonLd(siteUrl))
+  }
+  return blocks
 }
 
 export function resolveCaseStudySeo(slug: string, siteUrl = getSiteUrl()): PageSeoMeta | null {

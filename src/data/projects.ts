@@ -39,6 +39,8 @@ import rdcImage from '@/assets/project-images/rdc.webp?responsive'
 import axelsImage from '@/assets/project-images/axels.webp?responsive'
 import plaamImage from '@/assets/project-images/plaam.webp?responsive'
 import lavviImage from '@/assets/project-images/lavvi.webp?responsive'
+import siriImage from '@/assets/hero/siri-store.webp?responsive'
+import workmitraImage from '@/assets/project-images/workmitra.webp?responsive'
 
 import type { ResponsivePicture } from '@/types/images'
 
@@ -99,6 +101,8 @@ export type Project = {
   challengeImages?: ResponsivePicture[]
   /** Results section heading (falls back to generic default in template). */
   resultsHeading?: string
+  /** Vertical screen recording shown in place of the screenshot (muted, looping). */
+  video?: { src: string; poster: string; label: string }
 }
 
 const PH = (project: string, field: string) =>
@@ -166,7 +170,7 @@ export const PROJECTS: Project[] = [
     description:
       'A LinkedIn-style platform where fashion designers showcase their work and get discovered by recruiters and brands.',
     image: ddenImage,
-    imageAlt: PH('DDEN', 'listing / hero image alt'),
+    imageAlt: 'DDEN app screens showing designer portfolios and profiles',
     link: 'https://www.dden.in/',
     websiteUrl: 'https://www.dden.in/',
     year: PH('DDEN', 'year'),
@@ -233,9 +237,10 @@ export const PROJECTS: Project[] = [
     year: '2026',
     services: 'BRANDING · DESIGN · DEVELOPMENT',
     tagline: 'Where Creativity Finds Its Supplies',
-    statOverlay: { value: '13.87%', label: 'Conversion Rate' },
+    statOverlay: { value: '16.96%', label: 'Conversion Rate' },
     caseStudy: true,
     introHeadline: 'From WhatsApp Orders to a Storefront That Never Sleeps',
+    heroImage: plaam2,
     introBody: [
       "PLAAM started as a small business selling jewellery-making and craft materials — silk threads, kundans, clip stones, and everything in between — with every order coming through WhatsApp. As the customer base grew, so did the messages, and PLAAM's team simply couldn't keep up. Replies were delayed, orders were missed, and there was no real way to browse the full catalog without asking.",
       "They needed a proper online store, but as a small business, a fully custom-built platform with its own servers, databases, and ongoing infrastructure costs wasn't realistic — or necessary.",
@@ -257,22 +262,22 @@ export const PROJECTS: Project[] = [
     },
     results: [
       {
-        value: '₹2.5L+',
+        value: '₹12.8L+',
         label: 'Revenue Generated',
-        description: 'Live storefront revenue attributed to the shipped PLAAM experience.',
+        description: 'Storefront sales from launch in May 2026 to 8 December 2026 (Shopify analytics).',
       },
       {
-        value: '300+',
+        value: '1,315',
         label: 'Orders Processed',
-        description: 'Orders fulfilled through the craft & jewellery storefront.',
+        description: 'Orders placed and fulfilled through the craft & jewellery storefront since launch.',
       },
       {
-        value: '13.87%',
+        value: '16.96%',
         label: 'Conversion Rate',
-        description: 'Measured conversion on the launched storefront.',
+        description: 'Share of sessions that ended in an order. Typical online stores convert 1–3%.',
       },
       {
-        value: '1,500+',
+        value: '7,700+',
         label: 'Site Sessions',
         description:
           'Organic and returning traffic the storefront now handles independently — visibility PLAAM never had through WhatsApp alone.',
@@ -284,28 +289,92 @@ export const PROJECTS: Project[] = [
     slug: 'lavvi',
     title: 'LavviStore',
     description:
-      'Designed and developed a high-performance e-commerce platform for LavviStore, focused on delivering a premium shopping experience through clean design, fast performance, mobile-first responsiveness, and scalable architecture.',
+      'A headless Shopify storefront for handmade jewellery-making materials, live since August 2026.',
     image: lavviImage,
     imageAlt: 'LavviStore e-commerce website preview',
     link: 'https://www.lavvistore.com/',
     websiteUrl: 'https://www.lavvistore.com/',
-    tag: 'Featured Client Project',
-    year: '2025',
+    tag: 'Craft & Jewellery Store',
+    year: '2026',
     services: 'BRANDING · UI/UX · E-COMMERCE · DEVELOPMENT',
-    statOverlay: { value: '100%', label: 'Custom Solution' },
+    statOverlay: { value: '13.99%', label: 'Conversion Rate' },
     gallery: galleryFrom(lavviImage),
     challenge: placeholderChallenge('LAVVI'),
     solution: placeholderSolution('LAVVI'),
-    results: placeholderResults('LAVVI'),
+    results: [
+      {
+        value: '₹5.3L+',
+        label: 'Revenue Generated',
+        description: 'Storefront sales from launch on 10 August 2026 to 8 December 2026 (Shopify analytics).',
+      },
+      {
+        value: '491',
+        label: 'Orders Processed',
+        description: 'Orders placed through the storefront in its first four months.',
+      },
+      {
+        value: '13.99%',
+        label: 'Conversion Rate',
+        description: 'Share of sessions that ended in an order. Typical online stores convert 1–3%.',
+      },
+      {
+        value: '975',
+        label: 'Customers',
+        description: 'Customers who have bought from or signed up on the store since launch.',
+      },
+    ],
+  },
+  {
+    id: 'siri-bridal-bangles',
+    slug: 'siri-bridal-bangles',
+    title: 'Siri Bridal Bangles',
+    description:
+      'A headless Shopify storefront for a bridal bangles brand handcrafted in Kakinada: collections, rich product pages and a cart with pincode-based delivery. Live at siribridalbangles.in.',
+    image: siriImage,
+    imageAlt: 'Siri Bridal Bangles storefront on a phone: "Not just bangles. Pieces of your story."',
+    link: 'https://www.siribridalbangles.in/',
+    websiteUrl: 'https://www.siribridalbangles.in/',
+    tag: 'Bridal Jewellery Store',
+    year: '2026',
+    services: 'UI/UX · E-COMMERCE · DEVELOPMENT',
+    statOverlay: { value: 'Live', label: 'Storefront' },
+    video: {
+      src: '/videos/siri-bridal-bangles.mp4',
+      poster: '/videos/siri-bridal-bangles-poster.jpg',
+      label: 'Screen recording of the Siri Bridal Bangles store: home page, collections, product grid and cart',
+    },
+    gallery: galleryFrom(siriImage),
+    challenge: placeholderChallenge('SIRI BRIDAL BANGLES'),
+    solution: placeholderSolution('SIRI BRIDAL BANGLES'),
+    results: placeholderResults('SIRI BRIDAL BANGLES'),
+  },
+  {
+    id: 'workmitra',
+    slug: 'workmitra',
+    title: 'WorkMitra',
+    description:
+      'A home services platform for Kakinada: customers book electricians, plumbers, carpenters and AC repair in minutes, and partners manage their jobs. Live at workmitra.in.',
+    image: workmitraImage,
+    imageAlt: 'WorkMitra homepage: "Handled with care, by people you can trust." with service categories',
+    link: 'https://www.workmitra.in/',
+    websiteUrl: 'https://www.workmitra.in/',
+    tag: 'Home Services Platform',
+    year: '2026',
+    services: 'UI/UX · PLATFORM · BOOKINGS · PAYMENTS',
+    statOverlay: { value: 'Live', label: 'Platform' },
+    gallery: galleryFrom(workmitraImage),
+    challenge: placeholderChallenge('WORKMITRA'),
+    solution: placeholderSolution('WORKMITRA'),
+    results: placeholderResults('WORKMITRA'),
   },
   {
     id: 'axels',
     slug: 'axels',
     title: 'AXELS',
     description:
-      'A self-directed build exploring skills/learning platform UX and performance — built to sharpen our own process, not for a paying client.',
+      'A practice jewellery store we built on our own time to learn catalogues, product pages and checkout end to end. Not a client project.',
     image: axelsImage,
-    imageAlt: 'AXELS sample skills platform UI',
+    imageAlt: 'AXELS practice jewellery store home page',
     link: 'https://axels-beta.vercel.app/',
     websiteUrl: 'https://axels-beta.vercel.app/',
     tag: 'Sample Project — Not a Client Engagement',
@@ -333,7 +402,7 @@ export const INDEPENDENT_PROJECTS: Project[] = [
     isIndependent: true,
     caseStudy: true,
     image: mnrdcImage,
-    imageAlt: PH('MICRONANO R&D', 'listing / hero image alt'),
+    imageAlt: 'Micro-Nano Research & Development Center website with resource booking',
     link: PH('MICRONANO R&D', 'link'),
     websiteUrl: PH('MICRONANO R&D', 'website URL'),
     year: PH('MICRONANO R&D', 'year'),

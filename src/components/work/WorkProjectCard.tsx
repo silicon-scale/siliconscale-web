@@ -70,6 +70,21 @@ function BrowserMockup({
         <span className="work-browser-dot" style={{ background: '#28c840' }} />
       </div>
       <div ref={shotRef} className={`work-browser-shot work-shot-zoom ${PROJECT_SCREENSHOT_CONTAIN_CLASS}`}>
+        {project.video ? (
+          <div className="work-video-stage">
+            <video
+              className="work-video"
+              src={project.video.src}
+              poster={project.video.poster}
+              muted
+              loop
+              playsInline
+              autoPlay={!prefersReducedMotion}
+              preload="metadata"
+              aria-label={project.video.label}
+            />
+          </div>
+        ) : (
         <OptimizedImage
           src={project.image}
           alt={project.imageAlt}
@@ -82,6 +97,7 @@ function BrowserMockup({
           sizes="(max-width: 767px) 100vw, (max-width: 1280px) 65vw, 720px"
           style={{ aspectRatio: 'unset' }}
         />
+        )}
       </div>
     </div>
   )
@@ -244,6 +260,22 @@ export function WorkProjectCardStyles() {
         transform-origin: center top;
         transition: transform 750ms ${SCROLL_REVEAL_EASE};
         backface-visibility: hidden;
+      }
+      .work-video-stage {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #07090C;
+      }
+      .work-video {
+        height: 92%;
+        aspect-ratio: 9 / 16;
+        border-radius: 18px;
+        border: 1px solid #23272E;
+        object-fit: cover;
+        background: #12161D;
       }
       .work-shot-zoom.is-visible .work-browser-image {
         transform: scale(1) translateZ(0);

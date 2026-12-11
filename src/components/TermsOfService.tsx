@@ -331,7 +331,7 @@ export default function TermsOfService() {
               <strong>SiliconScale Tech.</strong>
             </li>
             <li>
-              <strong>Address</strong>: Hyderabad, India
+              <strong>Address</strong>: Nellore, Andhra Pradesh, India
             </li>
             <li>
               <strong>Email</strong>: contact@siliconscale.dev
