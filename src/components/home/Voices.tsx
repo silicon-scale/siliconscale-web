@@ -1,18 +1,27 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 
+import { OptimizedImage } from '@/components/OptimizedImage'
 import { FOCUS_RING } from '@/lib/focus'
 import { trackEvent } from '@/utils/analytics'
+import type { ResponsivePicture } from '@/types/images'
 import plaamLogo from '@/assets/clients/plaam.webp'
 import lavviLogo from '@/assets/clients/lavvi.webp'
 import siriLogo from '@/assets/clients/siri.webp'
 import workmitraLogo from '@/assets/clients/workmitra.webp'
 import ddenLogo from '@/assets/clients/dden.webp'
+import plaamShot from '@/assets/case-studies/plaam/2.webp?responsive'
+import lavviShot from '@/assets/project-images/lavvi.webp?responsive'
+import siriShot from '@/assets/hero/siri-desktop-full.webp?responsive'
+import workmitraShot from '@/assets/project-images/workmitra.webp?responsive'
+import ddenShot from '@/assets/project-images/dden.webp?responsive'
 import './home.css'
 
 /*
- * "In their words." A quiet list: each client's key line set large, in their
- * own words, with the full quote underneath and who said it beside it.
+ * "In their words." Each client's key line, in their own words, set large in a
+ * list. As you scroll (or point at one), the line in focus darkens, the rest
+ * step back, and the panel beside it shows that client's live site, full
+ * quote and name. On phones every row carries its own quote and link.
  */
 
 type Voice = {
@@ -23,6 +32,7 @@ type Voice = {
   name: string
   role: string
   logo: string
+  shot: ResponsivePicture
   before: string
   mark: string
   after: string
@@ -39,6 +49,7 @@ const VOICES: Voice[] = [
     name: 'Harsha Suggisetti',
     role: 'Lavvi',
     logo: lavviLogo,
+    shot: lavviShot,
     before: 'SiliconScale delivered a cost-efficient website ',
     mark: 'in under two weeks.',
     after: ' Their proactive approach made it effortless for our team to manage orders, upload products, and run updates on our own.',
@@ -52,6 +63,7 @@ const VOICES: Voice[] = [
     name: 'Siri',
     role: 'Siri Bridal Bangles',
     logo: siriLogo,
+    shot: siriShot,
     before:
       'SiliconScale turned our vision into a premium, user-friendly storefront while patiently answering every question we had. From setting up Razorpay to sorting out payment issues directly with Shopify, they ',
     mark: 'stayed hands-on until everything was ready to go.',
@@ -66,6 +78,7 @@ const VOICES: Voice[] = [
     name: 'Eshwar',
     role: 'WorkMitra',
     logo: workmitraLogo,
+    shot: workmitraShot,
     before: 'Even when our initial requirements were high-level, Pavan stepped directly into our users’ shoes to architect a sophisticated, intuitive platform—',
     mark: 'saving me from having to over-explain every detail',
     after: ' along the way.',
@@ -79,6 +92,7 @@ const VOICES: Voice[] = [
     name: 'Prathysha',
     role: 'Founder, Plaam',
     logo: plaamLogo,
+    shot: plaamShot,
     before: 'Fast iterations, thoughtful design decisions, and ',
     mark: 'a final build we’re genuinely proud to share.',
     after: '',
@@ -93,6 +107,7 @@ const VOICES: Voice[] = [
     name: 'Sriram',
     role: 'CEO, DDEN',
     logo: ddenLogo,
+    shot: ddenShot,
     before: 'SiliconScale delivered a polished experience with ',
     mark: 'strong performance and clear communication',
     after: ' throughout.',
@@ -102,50 +117,59 @@ const VOICES: Voice[] = [
   },
 ]
 
-function Row({ v, i }: { v: Voice; i: number }) {
+const arrow = (
+  <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden>
+    <path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+function SiteLink({ v, className = '' }: { v: Voice; className?: string }) {
   const track = () => trackEvent('testimonial_open', { client: v.id })
-  const arrow = (
-    <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden>
-      <path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-  return (
-    <figure className="vc-row" style={{ '--i': i } as CSSProperties}>
-      <p className="vc-line" aria-hidden>
-        “{v.line}”
-      </p>
-      <div className="vc-side">
-        <blockquote className="vc-full">
-          <p>
-            “{v.before}
-            {v.mark}
-            {v.after}”
-          </p>
-        </blockquote>
-        <figcaption className="vc-by">
-          <img src={v.logo} alt="" width={40} height={40} loading="lazy" />
-          <span className="vc-who">
-            <b>{v.name}</b>
-            <small>{v.role}</small>
-          </span>
-          {v.internal ? (
-            <Link to={v.href} className={`vc-link ${FOCUS_RING}`} onClick={track}>
-              Case study {arrow}
-            </Link>
-          ) : (
-            <a href={v.href} target="_blank" rel="noopener noreferrer" className={`vc-link ${FOCUS_RING}`} onClick={track}>
-              {v.url} {arrow}
-            </a>
-          )}
-        </figcaption>
-      </div>
-    </figure>
+  return v.internal ? (
+    <Link to={v.href} className={`vc-link ${FOCUS_RING} ${className}`} onClick={track}>
+      Read the case study {arrow}
+    </Link>
+  ) : (
+    <a href={v.href} target="_blank" rel="noopener noreferrer" className={`vc-link ${FOCUS_RING} ${className}`} onClick={track}>
+      Visit {v.url} {arrow}
+    </a>
   )
 }
 
+function By({ v }: { v: Voice }) {
+  return (
+    <span className="vc-by">
+      <img src={v.logo} alt="" width={40} height={40} loading="lazy" />
+      <span>
+        <b>{v.name}</b>
+        <small>{v.role}</small>
+      </span>
+    </span>
+  )
+}
+
+const fullQuote = (v: Voice) => `“${v.before}${v.mark}${v.after}”`
+
 export function Voices() {
-  const listRef = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(0)
   const [shown, setShown] = useState(false)
+  const listRef = useRef<HTMLOListElement>(null)
+  const rowsRef = useRef<(HTMLLIElement | null)[]>([])
+  const v = VOICES[active]
+
+  // The row crossing the middle of the screen is the one in focus.
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i))
+        }
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    )
+    rowsRef.current.forEach((r) => r && io.observe(r))
+    return () => io.disconnect()
+  }, [])
 
   useEffect(() => {
     const el = listRef.current
@@ -161,7 +185,7 @@ export function Voices() {
           io.disconnect()
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0.1 },
     )
     io.observe(el)
     return () => io.disconnect()
@@ -181,10 +205,70 @@ export function Voices() {
             Every quote is from a client whose site is live today. Open any of them and see for yourself.
           </p>
         </div>
-        <div ref={listRef} className="vc-list" data-shown={shown}>
-          {VOICES.map((v, i) => (
-            <Row key={v.id} v={v} i={i} />
-          ))}
+
+        <div className="vc-layout" data-shown={shown}>
+          <ol ref={listRef} className="vc-list">
+            {VOICES.map((c, i) => (
+              <li
+                key={c.id}
+                ref={(el) => {
+                  rowsRef.current[i] = el
+                }}
+                data-i={i}
+                data-active={i === active}
+                className="vc-row"
+                style={{ '--i': i } as CSSProperties}
+                onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(i)}
+              >
+                <figure>
+                  <p className="vc-line">
+                    <span className="vc-tile" aria-hidden />“{c.line}”
+                  </p>
+                  <figcaption className="vc-who">
+                    {c.name}, {c.role}
+                  </figcaption>
+                  {/* phones: the whole quote and link live in the row */}
+                  <div className="vc-inline">
+                    <blockquote className="vc-full">
+                      <p>{fullQuote(c)}</p>
+                    </blockquote>
+                    <div className="vc-inline-foot">
+                      <By v={c} />
+                      <SiteLink v={c} />
+                    </div>
+                  </div>
+                </figure>
+              </li>
+            ))}
+          </ol>
+
+          {/* desktop: one panel that follows the line in focus */}
+          <aside className="vc-panel" aria-label={`${v.brand}: the full quote and live site`}>
+            <div className="vc-browser">
+              <div className="vc-bar" aria-hidden>
+                <i />
+                <i />
+                <i />
+                <span key={v.id}>{v.url}</span>
+              </div>
+              <div className="vc-shots">
+                {VOICES.map((c, i) => (
+                  <div key={c.id} className="vc-shot" data-on={i === active}>
+                    <OptimizedImage src={c.shot} alt={i === active ? `${c.brand} website` : ''} fill loading="lazy" decoding="async" sizes="34vw" />
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="vc-panel-body" key={v.id}>
+              <blockquote className="vc-full">
+                <p>{fullQuote(v)}</p>
+              </blockquote>
+              <div className="vc-panel-foot">
+                <By v={v} />
+                <SiteLink v={v} />
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
