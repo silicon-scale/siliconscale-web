@@ -170,7 +170,7 @@ export const PROJECTS: Project[] = [
     description:
       'A LinkedIn-style platform where fashion designers showcase their work and get discovered by recruiters and brands.',
     image: ddenImage,
-    imageAlt: PH('DDEN', 'listing / hero image alt'),
+    imageAlt: 'DDEN app screens showing designer portfolios and profiles',
     link: 'https://www.dden.in/',
     websiteUrl: 'https://www.dden.in/',
     year: PH('DDEN', 'year'),
@@ -288,7 +288,7 @@ export const PROJECTS: Project[] = [
     slug: 'lavvi',
     title: 'LavviStore',
     description:
-      'A headless Shopify storefront for handmade jewellery-making materials. Live since August 2026: ₹5.3L+ in sales, 491 orders and a 13.99% conversion rate.',
+      'A headless Shopify storefront for handmade jewellery-making materials, live since August 2026.',
     image: lavviImage,
     imageAlt: 'LavviStore e-commerce website preview',
     link: 'https://www.lavvistore.com/',
@@ -371,9 +371,9 @@ export const PROJECTS: Project[] = [
     slug: 'axels',
     title: 'AXELS',
     description:
-      'A self-directed build exploring skills/learning platform UX and performance — built to sharpen our own process, not for a paying client.',
+      'A practice jewellery store we built on our own time to learn catalogues, product pages and checkout end to end. Not a client project.',
     image: axelsImage,
-    imageAlt: 'AXELS sample skills platform UI',
+    imageAlt: 'AXELS practice jewellery store home page',
     link: 'https://axels-beta.vercel.app/',
     websiteUrl: 'https://axels-beta.vercel.app/',
     tag: 'Sample Project — Not a Client Engagement',
@@ -401,7 +401,7 @@ export const INDEPENDENT_PROJECTS: Project[] = [
     isIndependent: true,
     caseStudy: true,
     image: mnrdcImage,
-    imageAlt: PH('MICRONANO R&D', 'listing / hero image alt'),
+    imageAlt: 'Micro-Nano Research & Development Center website with resource booking',
     link: PH('MICRONANO R&D', 'link'),
     websiteUrl: PH('MICRONANO R&D', 'website URL'),
     year: PH('MICRONANO R&D', 'year'),
