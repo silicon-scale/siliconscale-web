@@ -44,7 +44,7 @@ function Browser({ url, children }: { url: string; children: ReactNode }) {
   )
 }
 
-function StoreVisual() {
+export function StoreVisual() {
   return (
     <div className="sv-scene sv-scene--store">
       <Browser url="siribridalbangles.in">
@@ -69,7 +69,7 @@ function StoreVisual() {
   )
 }
 
-function PlatformVisual() {
+export function PlatformVisual() {
   return (
     <div className="sv-scene sv-scene--platform">
       <Browser url="workmitra.in">
@@ -97,7 +97,7 @@ function PlatformVisual() {
   )
 }
 
-function AgentVisual() {
+export function AgentVisual() {
   const nodes = [
     { k: 'in', title: 'WhatsApp', note: '“Is the gold set in stock?”' },
     { k: 'ai', title: 'AI agent', note: 'Checks stock, replies, sends UPI link' },
@@ -127,7 +127,7 @@ function AgentVisual() {
   )
 }
 
-function CareVisual() {
+export function CareVisual() {
   const tools = ['Shopify', 'Razorpay', 'WhatsApp', 'Google Sheets', 'Zapier', 'Shiprocket']
   return (
     <div className="sv-scene sv-scene--care">
