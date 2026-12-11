@@ -1,4 +1,5 @@
-import { useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import emailjs from '@emailjs/browser'
 
 import { trackEvent } from '@/utils/analytics'
@@ -118,8 +119,32 @@ function Chips({
   )
 }
 
-export function HomeContact() {
+const PLAN_NAMES: Record<string, string> = { care: 'Care (₹2,999/month)', growth: 'Growth (₹5,499/month)', partner: 'Partner (₹7,499/month)' }
+const SERVICE_TYPES: Record<string, string> = {
+  'shopify-headless': 'Shopify store',
+  development: 'Custom platform',
+  'ai-agents': 'AI agent',
+  integrations: 'Integrations',
+  care: 'Something else',
+}
+
+export function HomeContact({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' }) {
   const [form, setForm] = useState<ContactForm>(INITIAL)
+  const [params] = useSearchParams()
+  const Heading = headingAs
+
+  // Links like /contact?plan=growth or /contact?service=ai-agents pre-fill the form.
+  useEffect(() => {
+    const plan = params.get('plan')
+    const service = params.get('service')
+    if (!plan && !service) return
+    setForm((f) => ({
+      ...f,
+      projectType: f.projectType || (service && SERVICE_TYPES[service]) || (plan ? 'Something else' : ''),
+      description:
+        f.description || (plan && PLAN_NAMES[plan] ? `I'm interested in the ${PLAN_NAMES[plan]} care plan for my store.` : ''),
+    }))
+  }, [params])
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -187,9 +212,9 @@ export function HomeContact() {
           {/* ------------------------------------------------ left: pitch */}
           <div className="hc-left">
             <p className="hm-kicker">Let’s talk</p>
-            <h2 id="hc-heading" className="hc-title">
+            <Heading id="hc-heading" className="hc-title">
               Ready to <span className="hc-dim">build</span> something that <span className="hm-mark">sells?</span>
-            </h2>
+            </Heading>
             <p className="hc-lede">
               Tell us what you sell and where it’s stuck. We’ll come back with how we’d build it, a
               timeline and a price.
@@ -221,16 +246,16 @@ export function HomeContact() {
 
             <dl className="hc-stats">
               <div>
-                <dt>Sold on stores we built</dt>
-                <dd>₹18L+</dd>
+                <dt>Plaam’s store costs a month</dt>
+                <dd>₹5.3K</dd>
               </div>
               <div>
-                <dt>Orders placed</dt>
-                <dd>1,800+</dd>
+                <dt>Plaam sells in an average month</dt>
+                <dd>₹1.8L+</dd>
               </div>
               <div>
-                <dt>Brands live</dt>
-                <dd>5</dd>
+                <dt>To hear back from us</dt>
+                <dd>24h</dd>
               </div>
             </dl>
 

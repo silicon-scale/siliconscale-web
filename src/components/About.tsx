@@ -10,7 +10,6 @@ import type { ResponsivePicture } from '@/types/images'
 import rdcShot from '@/assets/project-images/rdc.webp?responsive'
 import axelsShot from '@/assets/project-images/axels.webp?responsive'
 import mnrdcShot from '@/assets/project-images/mnrdc.webp?responsive'
-import ddenShot from '@/assets/project-images/dden.webp?responsive'
 import plaamShot from '@/assets/case-studies/plaam/2.webp?responsive'
 import siriShot from '@/assets/hero/siri-desktop-full.webp?responsive'
 import workmitraShot from '@/assets/project-images/workmitra.webp?responsive'
@@ -69,6 +68,23 @@ function Trio() {
   )
 }
 
+function Early() {
+  const items: { src: ResponsivePicture; url: string }[] = [
+    { src: rdcShot, url: 'Parul University R&D Cell' },
+    { src: mnrdcShot, url: 'Lab booking system' },
+    { src: axelsShot, url: 'AXELS, practice store' },
+  ]
+  return (
+    <div className="ab-trio ab-early">
+      {items.map((it, i) => (
+        <div key={it.url} className="ab-trio-item" style={{ '--i': i } as CSSProperties}>
+          <Shot src={it.src} url={it.url} alt="" />
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function Next() {
   return (
     <div className="ab-next">
@@ -82,51 +98,16 @@ function Next() {
 
 const CHAPTERS: Chapter[] = [
   {
-    when: '2023',
-    title: 'It started at university.',
+    when: 'Before 2026',
+    title: 'Learning by building.',
     body: (
       <>
-        Our first real website was for Parul University’s Research &amp; Development Cell. Real
-        researchers, real deadlines, and the first lesson that stuck: people only care whether it
-        works for them.
+        Before SiliconScale Tech had a name, we built for people who needed things to work: a website for Parul
+        University’s R&amp;D Cell, a lab booking system, a practice jewellery store to learn checkout end to end. The
+        lesson that stuck: people only care whether it works for them.
       </>
     ),
-    visual: <Shot src={rdcShot} url="Parul University R&D Cell" alt="Parul University Research & Development Cell website" />,
-  },
-  {
-    when: '2024',
-    title: 'Practising commerce on our own time.',
-    body: (
-      <>
-        Before anyone paid us to build a store, we built one anyway. AXELS was a practice jewellery
-        store, made to learn catalogues, product pages and checkout end to end.
-      </>
-    ),
-    visual: <Shot src={axelsShot} url="AXELS, practice project" alt="AXELS practice jewellery store" />,
-  },
-  {
-    when: 'Next',
-    title: 'A system a lab could run on.',
-    body: (
-      <>
-        For the Micro-Nano Research &amp; Development Center we built a resource booking platform
-        with an admin panel, so researchers could book equipment without the back-and-forth. Our
-        first taste of building a tool a team depends on every day.
-      </>
-    ),
-    visual: <Shot src={mnrdcShot} url="Micro-Nano R&D Center" alt="Micro-Nano Research & Development Center booking platform" />,
-  },
-  {
-    when: 'Then',
-    title: 'From an idea to a platform.',
-    body: (
-      <>
-        DDEN came to us as an idea: a place where fashion designers show their work and get
-        discovered. We turned it into a platform with portfolios, profiles and discovery, built
-        from nothing.
-      </>
-    ),
-    visual: <Shot src={ddenShot} url="dden.in" alt="DDEN platform for fashion designers" />,
+    visual: <Early />,
   },
   {
     when: 'May 2026',
@@ -144,8 +125,8 @@ const CHAPTERS: Chapter[] = [
     title: 'Proof, in orders.',
     body: (
       <>
-        Lavvi launched in August. WorkMitra started taking home-service bookings in Kakinada. Siri
-        Bridal Bangles went live in December. Across the stores we built, customers have bought
+        Lavvi launched in August. WorkMitra now has 100+ customers using it every day in Kakinada.
+        Siri Bridal Bangles went live in December. Across the stores we built, customers have bought
         more than ₹18 lakh worth of products.
       </>
     ),
@@ -281,7 +262,7 @@ export default function About() {
           <div className="ab-story-head">
             <p className="hm-kicker">Our story</p>
             <h2 id="ab-story-heading" className="hm-h2 mt-5">
-              Seven chapters, all shipped.
+              Four chapters, all shipped.
             </h2>
           </div>
           <div className="ab-story-grid">

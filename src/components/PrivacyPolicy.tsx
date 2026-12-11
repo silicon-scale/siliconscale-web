@@ -25,7 +25,7 @@ export default function PrivacyPolicy() {
               <strong>Company name</strong>: SiliconScale Tech.
             </li>
             <li>
-              <strong>Address</strong>: Hyderabad, India
+              <strong>Address</strong>: Nellore, Andhra Pradesh, India
             </li>
             <li>
               <strong>Email</strong>: contact@siliconscale.dev
@@ -39,6 +39,7 @@ export default function PrivacyPolicy() {
           <ul>
             <li>Name</li>
             <li>Email address</li>
+            <li>Phone number</li>
             <li>Company name</li>
             <li>Role / title (if provided)</li>
             <li>Project details and requirements</li>
@@ -290,7 +291,7 @@ export default function PrivacyPolicy() {
               <strong>SiliconScale Tech.</strong>
             </li>
             <li>
-              <strong>Address</strong>: Hyderabad, India
+              <strong>Address</strong>: Nellore, Andhra Pradesh, India
             </li>
             <li>
               <strong>Email</strong>: contact@siliconscale.dev

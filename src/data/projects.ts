@@ -240,6 +240,7 @@ export const PROJECTS: Project[] = [
     statOverlay: { value: '16.96%', label: 'Conversion Rate' },
     caseStudy: true,
     introHeadline: 'From WhatsApp Orders to a Storefront That Never Sleeps',
+    heroImage: plaam2,
     introBody: [
       "PLAAM started as a small business selling jewellery-making and craft materials — silk threads, kundans, clip stones, and everything in between — with every order coming through WhatsApp. As the customer base grew, so did the messages, and PLAAM's team simply couldn't keep up. Replies were delayed, orders were missed, and there was no real way to browse the full catalog without asking.",
       "They needed a proper online store, but as a small business, a fully custom-built platform with its own servers, databases, and ongoing infrastructure costs wasn't realistic — or necessary.",

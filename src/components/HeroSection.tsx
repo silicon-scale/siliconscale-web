@@ -374,10 +374,10 @@ function HeroScene({ shown, motion }: { shown: boolean; motion: boolean }) {
       </Layer>
 
       <Layer className="hs-card hs-sales" depth={32} order={5}>
-        <small>Sold on stores we built</small>
-        <b>₹18L+</b>
+        <small>Plaam sells every month</small>
+        <b>₹1.8L+</b>
         <Sparkline />
-        <small className="hs-sales-foot">Since May 2026</small>
+        <small className="hs-sales-foot">on ₹5.3K a month to run</small>
       </Layer>
     </div>
   )

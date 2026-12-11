@@ -123,38 +123,54 @@ function ProgressCard({ run, loop }: { run: boolean; loop: boolean }) {
   )
 }
 
-function ConversionCard({ run }: { run: boolean }) {
-  const plaam = useCount(16.96, run, 1500, 2)
-  const lavvi = useCount(13.99, run, 1500, 2)
-  const bars = [
-    { name: 'Plaam', value: plaam, w: 16.96, ours: true },
-    { name: 'Lavvi', value: lavvi, w: 13.99, ours: true },
-    { name: 'Typical store', value: '1–3', w: 2.5, ours: false },
-  ]
+/*
+ * Plaam's running cost against its average month of sales.
+ * Sales: ₹12.8L+ from launch (10 May 2026) to 8 Dec 2026, about 7 months.
+ * Costs: Shopify plan ₹2,300 + our Care plan ₹2,999 a month.
+ */
+const ROI = { shopify: 2300, care: 2999, monthlySales: 183000 } as const
+
+function RoiCard({ run }: { run: boolean }) {
+  const cost = ROI.shopify + ROI.care
+  const multiple = Math.floor(ROI.monthlySales / cost)
+  const sales = useCount(ROI.monthlySales / 1000, run, 1600, 0)
+  const x = useCount(multiple, run, 1600, 0)
+  const costShare = (cost / ROI.monthlySales) * 100
   return (
-    <article className="hb-card hb-conv">
+    <article className="hb-card hb-conv hb-roi">
       <header className="hb-head">
-        <p className="hb-eyebrow">Conversion rate</p>
-        <h3 className="hb-title">Stores that turn visits into orders</h3>
+        <p className="hb-eyebrow">Plaam, an average month</p>
+        <h3 className="hb-title">
+          ₹1 in, about <span className="hb-roi-x">₹{x}</span> back in sales.
+        </h3>
       </header>
-      <ul className="hb-bars">
-        {bars.map((b) => (
-          <li key={b.name}>
-            <span className="hb-bar-label">
-              {b.name}
-              <b>{b.value}%</b>
-            </span>
-            <span className="hb-bar-track">
-              <span
-                className="hb-bar-fill"
-                data-ours={b.ours}
-                style={{ '--w': `${(b.w / 18) * 100}%` } as CSSProperties}
-              />
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p className="hb-foot">From each store's Shopify analytics since launch.</p>
+      <div className="hb-roi-rows">
+        <div className="hb-roi-row">
+          <span className="hb-roi-label">
+            Runs the store
+            <b>₹{cost.toLocaleString('en-IN')}</b>
+          </span>
+          <span className="hb-roi-track">
+            <span className="hb-roi-fill hb-roi-fill--cost" style={{ '--w': `${Math.max(costShare, 2.5)}%` } as CSSProperties} />
+          </span>
+          <span className="hb-roi-split">
+            Shopify ₹{ROI.shopify.toLocaleString('en-IN')} + our Care plan ₹{ROI.care.toLocaleString('en-IN')}
+          </span>
+        </div>
+        <div className="hb-roi-row">
+          <span className="hb-roi-label">
+            Sells
+            <b>₹{Number(sales) >= 100 ? `${(Number(sales) / 100).toFixed(1)}L` : `${sales}K`}+</b>
+          </span>
+          <span className="hb-roi-track">
+            <span className="hb-roi-fill" style={{ '--w': '100%' } as CSSProperties} />
+          </span>
+        </div>
+      </div>
+      <p className="hb-foot">
+        Average monthly sales from launch to 8 Dec 2026, from Shopify. Sales, not profit; product and shipping costs
+        are the store’s own.
+      </p>
     </article>
   )
 }
@@ -278,20 +294,9 @@ function WholeThingCard() {
             <img key={src} src={src} alt="" width={36} height={36} loading="lazy" decoding="async" />
           ))}
         </div>
-        <dl className="hb-proof-stats">
-          <div>
-            <dt>Sold on stores we built</dt>
-            <dd>₹18L+</dd>
-          </div>
-          <div>
-            <dt>Orders placed</dt>
-            <dd>1,800+</dd>
-          </div>
-          <div>
-            <dt>Brands live</dt>
-            <dd>5</dd>
-          </div>
-        </dl>
+        <p className="hb-proof-line">
+          Plaam, Lavvi, Siri Bridal Bangles, WorkMitra and DDEN run on what we built.
+        </p>
       </div>
       <div className="hb-whole-copy">
         <h3 className="hb-title hb-title--xl">We build the whole thing.</h3>
@@ -344,7 +349,7 @@ export function HomeBento() {
             <ProgressCard run={run} loop={loop} />
           </div>
           <div className="hb-c">
-            <ConversionCard run={run} />
+            <RoiCard run={run} />
           </div>
           <div className="hb-d">
             <SearchCard />

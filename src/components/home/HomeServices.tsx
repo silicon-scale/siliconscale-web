@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 
 import { OptimizedImage } from '@/components/OptimizedImage'
 import { FOCUS_RING } from '@/lib/focus'
+import { linkProps } from '@/lib/anchor'
 import { trackEvent } from '@/utils/analytics'
 import siriStore from '@/assets/hero/siri-desktop-full.webp?responsive'
 import workmitraShot from '@/assets/project-images/workmitra.webp?responsive'
@@ -180,7 +181,7 @@ const SERVICES: Service[] = [
     body: 'Agents connected to your store, WhatsApp and CRM that handle the repetitive work and hand over to a person when it matters.',
     bestFor: 'Stores taking orders on WhatsApp and Instagram',
     includes: ['WhatsApp agents', 'Order workflows', 'Lead follow-ups', 'CRM automation', 'Invoices'],
-    proof: { text: 'Watch one take an order in the chat at the top of this page' },
+    proof: { text: 'Try the live demo just below', href: '#agent-demo' },
     Visual: AgentVisual,
   },
   {
@@ -295,7 +296,7 @@ export function HomeServices() {
                         {!s.proof.href && !s.proof.to ? (
                           <span className="sv-proof sv-proof--plain">{s.proof.text}</span>
                         ) : s.proof.href ? (
-                          <a href={s.proof.href} target="_blank" rel="noopener noreferrer" className={`sv-proof ${FOCUS_RING}`}>
+                          <a {...linkProps(s.proof.href)} className={`sv-proof ${FOCUS_RING}`}>
                             {s.proof.text}
                             <ArrowIcon />
                           </a>

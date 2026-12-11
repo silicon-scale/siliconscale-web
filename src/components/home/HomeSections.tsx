@@ -9,10 +9,8 @@ import type { ResponsivePicture } from '@/types/images'
 
 import plaamShot from '@/assets/case-studies/plaam/2.webp?responsive'
 import lavviShot from '@/assets/project-images/lavvi.webp?responsive'
-import ddenShot from '@/assets/project-images/dden.webp?responsive'
 import plaamLogo from '@/assets/clients/plaam.webp'
 import lavviLogo from '@/assets/clients/lavvi.webp'
-import ddenLogo from '@/assets/clients/dden.webp'
 import siriLogo from '@/assets/clients/siri.webp'
 import workmitraLogo from '@/assets/clients/workmitra.webp'
 import workmitraShot from '@/assets/project-images/workmitra.webp?responsive'
@@ -23,6 +21,7 @@ import { HomeServices } from './HomeServices'
 import { HomeContact } from './HomeContact'
 import { HomeProcess } from './HomeProcess'
 import { HomeNumbers } from './HomeNumbers'
+import { AgentDemo } from './AgentDemo'
 import './home.css'
 
 /* ------------------------------------------------------------------ data */
@@ -31,7 +30,6 @@ const CLIENTS = [
   { name: 'Plaam', what: 'Craft & jewellery store', logo: plaamLogo },
   { name: 'Lavvi', what: 'Craft & jewellery store', logo: lavviLogo },
   { name: 'Siri Bridal Bangles', what: 'Bridal bangles store', logo: siriLogo },
-  { name: 'DDEN', what: 'Platform for fashion designers', logo: ddenLogo },
   { name: 'WorkMitra', what: 'Home services platform', logo: workmitraLogo },
 ] as const
 
@@ -80,22 +78,16 @@ const WORK: WorkItem[] = [
     video: { src: '/videos/siri-bridal-bangles.mp4', poster: '/videos/siri-bridal-bangles-poster.jpg' },
   },
   {
-    name: 'DDEN',
-    kind: 'Where fashion designers show work and get hired',
-    tags: ['Platform', 'Three portals'],
-    shot: ddenShot,
-    to: '/work/dden',
-  },
-  {
     name: 'WorkMitra',
     kind: 'Home services you can book in minutes, in Kakinada',
     tags: ['Platform', 'Bookings & payments'],
+    stats: [{ value: '100+', label: 'customers every day' }],
     shot: workmitraShot,
     href: 'https://www.workmitra.in/',
   },
 ]
 
-/** Maintenance plans. Prices are placeholders until confirmed by the founder. */
+/** Maintenance plans (prices confirmed Dec 2026). */
 const PLANS = [
   {
     id: 'care',
@@ -103,24 +95,24 @@ const PLANS = [
     line: 'Keep it running, secure and backed up.',
     best: 'Stores that just need to stay fast and safe after launch.',
     price: '₹2,999',
-    items: ['Hosting, uptime checks and daily backups', 'Security and dependency updates', 'Up to 2 small content edits a month'],
+    items: ['Hosting, uptime checks and daily backups', 'Security and app updates', 'Small content edits'],
   },
   {
     id: 'growth',
     name: 'Growth',
     line: 'Keep it running and keep it improving.',
     best: 'Live stores adding products, offers and pages every month.',
-    price: '₹6,999',
-    items: ['Everything in Care', '8 hours of changes every month', 'Speed and SEO upkeep', 'Monthly sales and traffic report'],
+    price: '₹5,499',
+    items: ['Everything in Care', 'New pages, offers and banners each month', 'Speed and SEO upkeep', 'Monthly sales and traffic report'],
     featured: true,
   },
   {
     id: 'partner',
     name: 'Partner',
-    line: 'A dev team on retainer.',
+    line: 'A dev team on call.',
     best: 'Businesses where the site is the business.',
-    price: '₹14,999',
-    items: ['Everything in Growth', 'About 20 hours a month for new features', 'Priority fixes', 'Quarterly roadmap with the founders'],
+    price: '₹7,499',
+    items: ['Everything in Growth', 'New features every month', 'Priority fixes', 'Monthly call with the founders'],
   },
 ] as const
 
@@ -340,7 +332,6 @@ function Plans() {
                 </div>
                 <p className="mt-1 text-sm" style={{ color: featured ? '#A9B4C2' : '#4B5563' }}>{p.line}</p>
                 <p className="mt-6">
-                  <span className="text-sm" style={{ color: featured ? '#A9B4C2' : '#6B7583' }}>from </span>
                   <span className="hm-price">{p.price}</span>
                   <span className="text-sm" style={{ color: featured ? '#A9B4C2' : '#6B7583' }}>/month</span>
                 </p>
@@ -400,6 +391,7 @@ function HomeSectionsComponent() {
       <HomeBento />
       <Capabilities />
       <HomeServices />
+      <AgentDemo />
       <Work />
       <HomeNumbers />
       <HomeProcess />

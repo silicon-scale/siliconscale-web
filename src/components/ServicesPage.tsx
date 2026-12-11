@@ -4,9 +4,11 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { Link, useLocation } from 'react-router-dom'
 
 import { FOCUS_RING } from '@/lib/focus'
+import { linkProps } from '@/lib/anchor'
 import { trackEvent } from '@/utils/analytics'
 import { CtaButton } from '@/components/home/CtaButton'
 import { AgentVisual, CareVisual, PlatformVisual, StoreVisual } from '@/components/home/HomeServices'
+import { AgentDemo } from '@/components/home/AgentDemo'
 import '@/components/home/home.css'
 
 /*
@@ -109,11 +111,9 @@ const SERVICES: Service[] = [
       'Logins and roles',
       'Notifications',
     ],
-    bestFor: 'Service businesses, marketplaces, labs and teams running on spreadsheets.',
+    bestFor: 'Service businesses, marketplaces and teams running on spreadsheets.',
     proof: [
-      { label: 'WorkMitra', value: 'Home-service bookings in Kakinada', href: 'https://www.workmitra.in/' },
-      { label: 'Micro-Nano R&D Center', value: 'Lab equipment booking with admin panel' },
-      { label: 'DDEN', value: 'Portfolio platform for designers', to: '/work/dden' },
+      { label: 'WorkMitra', value: 'Used by 100+ customers every day', href: 'https://www.workmitra.in/' },
     ],
     ask: 'Ask about a platform',
     Visual: PlatformVisual,
@@ -133,7 +133,7 @@ const SERVICES: Service[] = [
       'Invoices and reminders',
     ],
     bestFor: 'Stores and service businesses that answer the same questions all day.',
-    proof: [{ label: 'See one work', value: 'Watch the chat on our home page take an order', to: '/' }],
+    proof: [{ label: 'Try it', value: 'Chat with a demo agent further down this page', href: '#agent-demo' }],
     ask: 'Ask about an agent',
     Visual: AgentVisual,
   },
@@ -171,7 +171,10 @@ const SERVICES: Service[] = [
       'A monthly report',
     ],
     bestFor: 'Any live store or platform that cannot afford to break quietly.',
-    proof: [{ label: 'Care plans', value: 'From ₹2,999 a month', to: '/#hm-plans' }],
+    proof: [
+      { label: 'Care plans', value: '₹2,999, ₹5,499 or ₹7,499 a month', to: '/#hm-plans' },
+      { label: 'Plaam', value: '₹5.3K a month to run, ₹1.8L+ a month in sales' },
+    ],
     ask: 'Ask about a care plan',
     Visual: ReportVisual,
   },
@@ -354,7 +357,7 @@ function Chapter({ s, i }: { s: Service; i: number }) {
                           {inner}
                         </Link>
                       ) : pr.href ? (
-                        <a href={pr.href} target="_blank" rel="noopener noreferrer" className={`sp-proof-a ${FOCUS_RING}`}>
+                        <a {...linkProps(pr.href)} className={`sp-proof-a ${FOCUS_RING}`}>
                           {inner}
                         </a>
                       ) : (
@@ -470,14 +473,18 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <ServiceIndex />
+      <div>
+        <ServiceIndex />
 
-      {/* ------------------------------------------------------ chapters */}
-      <div className="hm-shell sp-chapters">
-        {SERVICES.map((s, i) => (
-          <Chapter key={s.id} s={s} i={i} />
-        ))}
+        {/* ------------------------------------------------------ chapters */}
+        <div className="hm-shell sp-chapters">
+          {SERVICES.map((s, i) => (
+            <Chapter key={s.id} s={s} i={i} />
+          ))}
+        </div>
       </div>
+
+      <AgentDemo />
 
       {/* ----------------------------------------------------- standards */}
       <section className="hm-section" aria-labelledby="sp-std">

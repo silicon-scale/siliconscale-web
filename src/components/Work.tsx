@@ -20,6 +20,10 @@ import '@/components/home/home.css'
 
 /** Only stores whose numbers come from Shopify analytics show stats. */
 const VERIFIED_STATS = new Set(['plaam', 'lavvi'])
+/** Figures confirmed by the founder for projects without Shopify analytics. */
+const EXTRA_STATS: Record<string, { value: string; label: string }[]> = {
+  workmitra: [{ value: '100+', label: 'Customers using it every day' }],
+}
 const isPlaceholder = (v?: string) => !v || v.startsWith('PLACEHOLDER')
 const host = (url?: string) => (url && !isPlaceholder(url) ? url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : '')
 
@@ -161,7 +165,7 @@ function SiriPhone({ p }: { p: Project }) {
 
 function ClientCard({ p, i }: { p: Project; i: number }) {
   const [ref, on] = useInView<HTMLLIElement>()
-  const results = VERIFIED_STATS.has(p.id) ? realResults(p, 3) : []
+  const results = VERIFIED_STATS.has(p.id) ? realResults(p, 3) : EXTRA_STATS[p.id] ?? []
   const caseStudy = projectHasCaseStudy(p)
   const url = host(p.websiteUrl)
   const year = isPlaceholder(p.year) ? '' : p.year
@@ -225,36 +229,26 @@ function ClientCard({ p, i }: { p: Project; i: number }) {
 function EarlierRow({ p }: { p: Project }) {
   const caseStudy = projectHasCaseStudy(p)
   const url = host(p.websiteUrl)
-  const year = isPlaceholder(p.year) ? '' : p.year
-  const label = p.isSample ? 'Practice project' : p.tag
+  const label = p.isSample ? 'Practice store' : p.tag
+  const title = p.title === 'RDC' ? 'Parul University R&D Cell' : p.title
   const inner = (
     <>
-      <span className="wk-row-thumb">
-        <Shot src={p.image} alt="" sizes="160px" />
-      </span>
-      <span className="wk-row-main">
-        <span className="wk-row-meta">
-          <span>{label}</span>
-          {year ? <span>{year}</span> : null}
-        </span>
-        <span className="wk-row-title">{p.title === 'RDC' ? 'Parul University R&D Cell' : p.title}</span>
-        <span className="wk-row-desc">{p.description}</span>
-      </span>
-      <span className="wk-row-go">{caseStudy ? 'Case study' : url ? 'Visit site' : ''}</span>
+      <span className="wk-also-name">{title}</span>
+      <span className="wk-also-kind">{label}</span>
     </>
   )
   return (
     <li>
       {caseStudy ? (
-        <Link to={`/work/${p.slug}`} className={`wk-row ${FOCUS_RING}`}>
+        <Link to={`/work/${p.slug}`} className={`wk-also-item ${FOCUS_RING}`}>
           {inner}
         </Link>
       ) : url ? (
-        <a href={p.websiteUrl} target="_blank" rel="noopener noreferrer" className={`wk-row ${FOCUS_RING}`}>
+        <a href={p.websiteUrl} target="_blank" rel="noopener noreferrer" className={`wk-also-item ${FOCUS_RING}`}>
           {inner}
         </a>
       ) : (
-        <div className="wk-row">{inner}</div>
+        <span className="wk-also-item">{inner}</span>
       )}
     </li>
   )
@@ -264,9 +258,10 @@ function EarlierRow({ p }: { p: Project }) {
 
 function WorkListing() {
   const featured = PROJECTS.find((p) => p.id === 'plaam')!
-  const ORDER = ['lavvi', 'siri-bridal-bangles', 'workmitra', 'dden']
+  const ORDER = ['lavvi', 'siri-bridal-bangles', 'workmitra']
   const clients = ORDER.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean) as Project[]
   const earlier = [
+    ...PROJECTS.filter((p) => p.id === 'dden'),
     ...INDEPENDENT_PROJECTS,
     ...PROJECTS.filter((p) => p.isSample),
   ]
@@ -327,21 +322,16 @@ function WorkListing() {
       {/* ------------------------------------------------------ earlier */}
       <section className="hm-section !pt-0" aria-labelledby="wk-earlier">
         <div className="hm-shell">
-          <div className="wk-head">
-            <p className="hm-kicker">Earlier work</p>
-            <h2 id="wk-earlier" className="hm-h2 mt-5">
-              Where we learned the craft.
+          <div className="wk-also">
+            <h2 id="wk-earlier" className="wk-also-title">
+              Also built
             </h2>
-            <p className="hm-lede mt-4">
-              University systems and practice builds from before SiliconScale Tech. Practice work is labelled as
-              practice.
-            </p>
+            <ul className="wk-also-list">
+              {earlier.map((p) => (
+                <EarlierRow key={p.id} p={p} />
+              ))}
+            </ul>
           </div>
-          <ul className="wk-rows">
-            {earlier.map((p) => (
-              <EarlierRow key={p.id} p={p} />
-            ))}
-          </ul>
         </div>
       </section>
 
