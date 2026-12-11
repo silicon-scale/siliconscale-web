@@ -3997,102 +3997,55 @@ a.wk-also-item:hover { box-shadow: inset 0 0 0 1px #4a6890; }
 .hm-quote-logo { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 99px; object-fit: cover; box-shadow: 0 0 0 1px rgba(11, 18, 32, 0.08); }
 
 /* =====================================================================
- * In their words — every client at a glance
+ * In their words — a quiet list of key lines
  * ===================================================================== */
-.vc { --vc-ease: cubic-bezier(0.22, 1, 0.36, 1); }
-.vc-head { display: grid; gap: 1.25rem; margin-bottom: 2.5rem; }
-@media (min-width: 900px) { .vc-head { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); align-items: end; gap: 3rem; } }
+.vc { --vc-ease: cubic-bezier(0.22, 1, 0.36, 1); --vc-ink: #0b1220; --vc-deep: #4a6890; }
+.vc-head { display: grid; gap: 1.25rem; margin-bottom: 3rem; }
+@media (min-width: 900px) { .vc-head { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); align-items: end; gap: 3rem; margin-bottom: 4rem; } }
 .vc-head-note { font-size: 0.95rem; line-height: 1.6; color: #4b5563; }
 
-.vc-wall {
-  position: relative; display: grid; gap: 0.75rem; padding: 0.75rem;
-  border-radius: 1.75rem; overflow: hidden; isolation: isolate;
+.vc-list { border-bottom: 1px solid rgba(11, 18, 32, 0.1); }
+.vc-row {
+  position: relative; display: grid; gap: 1.5rem; padding: 2.25rem 0 2.5rem;
 }
-.vc-wall::before {
-  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(40% 50% at 18% 0%, rgba(143, 171, 212, 0.14), transparent 70%),
-    radial-gradient(35% 45% at 95% 100%, rgba(143, 171, 212, 0.1), transparent 70%);
+.vc-row::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: rgba(11, 18, 32, 0.1); transform-origin: left;
 }
-@media (min-width: 768px) {
-  .vc-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 1rem; gap: 1rem; border-radius: 2rem; }
-  .vc-card:first-child { grid-column: span 2; }
-}
-@media (min-width: 1100px) {
-  .vc-wall { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .vc-card { grid-column: span 4; }
-  .vc-card:nth-child(-n + 2) { grid-column: span 6; }
+@media (min-width: 900px) {
+  .vc-row { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4rem; padding: 2.75rem 0 3rem; }
 }
 
-.vc-card {
-  position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden;
-  padding: 1.5rem 1.5rem 0; border-radius: 1.25rem;
-  background: rgba(255, 255, 255, 0.025); border: 1px solid var(--night-line);
-  transition: border-color 0.4s var(--vc-ease), background-color 0.4s var(--vc-ease);
+.vc-line {
+  max-width: 20ch; text-indent: -0.42em;
+  font-size: clamp(1.55rem, 1rem + 2.2vw, 2.6rem); line-height: 1.12; letter-spacing: -0.03em; font-weight: 600;
+  color: var(--vc-ink); text-wrap: balance;
+  transition: color 0.35s var(--vc-ease);
 }
-@media (min-width: 768px) { .vc-card { padding: 1.75rem 1.75rem 0; } }
-.vc-card::before {
-  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
-  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 0%), rgba(143, 171, 212, 0.13), transparent 65%);
-  transition: opacity 0.4s var(--vc-ease);
-}
-.vc-card:hover { border-color: rgba(143, 171, 212, 0.32); background-color: rgba(255, 255, 255, 0.035); }
-.vc-card:hover::before { opacity: 1; }
+.vc-row:hover .vc-line { color: var(--vc-deep); }
+.vc-full p { max-width: 52ch; font-size: 0.95rem; line-height: 1.65; color: #5b6472; text-wrap: pretty; }
 
-.vc-by { display: flex; align-items: center; gap: 0.75rem; }
-.vc-by img { width: 2.5rem; height: 2.5rem; border-radius: 99px; object-fit: cover; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); }
-.vc-by b { display: block; font-size: 0.95rem; font-weight: 600; color: #fff; }
-.vc-by small { display: block; margin-top: 0.1rem; font-size: 0.8rem; color: rgba(231, 236, 243, 0.55); }
+@media (min-width: 900px) { .vc-side { padding-top: 0.55rem; } }
+.vc-by { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+.vc-who { margin-right: auto; }
+.vc-by img { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 99px; object-fit: cover; box-shadow: 0 0 0 1px rgba(11, 18, 32, 0.08); }
+.vc-by b { display: block; font-size: 0.95rem; font-weight: 600; color: var(--vc-ink); }
+.vc-by small { display: block; margin-top: 0.15rem; font-size: 0.85rem; color: #5b6472; }
+.vc-link {
+  display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 4px;
+  font-size: 0.85rem; font-weight: 500; color: var(--vc-ink);
+  text-decoration: underline; text-decoration-color: rgba(11, 18, 32, 0.25); text-underline-offset: 0.25em;
+  transition: color 0.25s, text-decoration-color 0.25s;
+}
+.vc-link:hover { color: var(--vc-deep); text-decoration-color: currentColor; }
 
-.vc-q { margin: 1.5rem 0 1.75rem; }
-.vc-q p {
-  font-size: 1.12rem; line-height: 1.5; letter-spacing: -0.01em; font-weight: 500;
-  color: rgba(231, 236, 243, 0.5); text-wrap: pretty;
-}
-@media (min-width: 1100px) {
-  .vc-card:nth-child(-n + 2) .vc-q p { font-size: 1.4rem; line-height: 1.42; }
-}
-.vc-mark {
-  color: inherit; padding: 0.04em 0.18em; margin: 0 -0.06em; border-radius: 0.22em;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
-  background: linear-gradient(#8fabd4, #8fabd4) no-repeat 0 0 / 0% 100%;
-  transition: background-size 0.9s var(--vc-ease), color 0.5s var(--vc-ease);
-  transition-delay: calc(0.25s + var(--i) * 0.32s);
-}
-.vc-wall[data-lit='true'] .vc-mark { background-size: 100% 100%; color: #0b1220; }
-
-/* the live site, peeking up from the bottom of each card */
-.vc-peek {
-  position: relative; display: block; margin-top: auto; height: 8.5rem;
-  border-radius: 0.8rem 0.8rem 0 0; overflow: hidden; background: #fff;
-  box-shadow: 0 -12px 40px -18px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
-  transform: translateY(0.9rem); transition: transform 0.55s var(--vc-ease);
-}
-@media (min-width: 1100px) { .vc-card:nth-child(-n + 2) .vc-peek { height: 10.5rem; } }
-.vc-card:hover .vc-peek, .vc-peek:focus-visible { transform: translateY(0); }
-.vc-bar { position: relative; z-index: 1; display: flex; align-items: center; gap: 0.3rem; height: 1.6rem; padding: 0 0.65rem; background: #eef1f5; border-bottom: 1px solid #e1e6ed; }
-.vc-bar i { width: 0.42rem; height: 0.42rem; border-radius: 99px; background: #cfd6df; }
-.vc-bar span { margin: 0 auto; padding: 0.05rem 0.7rem; border-radius: 99px; background: #fff; font-size: 0.66rem; color: #4b5563; transform: translateX(-0.6rem); }
-.vc-shot { position: absolute; inset: 1.6rem 0 0; overflow: hidden; }
-.vc-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.8s var(--vc-ease); }
-.vc-card:hover .vc-shot img { transform: scale(1.035); }
-.vc-open-label {
-  position: absolute; right: 0.75rem; bottom: 1.6rem; z-index: 2; display: inline-flex; align-items: center; gap: 0.35rem;
-  padding: 0.4rem 0.75rem; border-radius: 99px; background: #0b1220; color: #fff; font-size: 0.75rem; font-weight: 600;
-  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.5);
-}
-@media (hover: hover) {
-  .vc-open-label { opacity: 0; transform: translateY(0.4rem); transition: opacity 0.35s var(--vc-ease), transform 0.35s var(--vc-ease); }
-  .vc-card:hover .vc-open-label, .vc-peek:focus-visible .vc-open-label { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .vc-mark, .vc-peek, .vc-shot img, .vc-open-label { transition: none; }
-}
-/* short quotes leave room, so the live site fills it instead of empty space */
-@media (min-width: 768px) { .vc-peek { height: auto; flex: 1 0 8.5rem; min-height: 8.5rem; } }
-@media (min-width: 1100px) { .vc-card:nth-child(-n + 2) .vc-peek { height: auto; min-height: 10.5rem; } }
-@media (max-width: 767px) {
-  .vc-card { padding: 1.25rem 1.25rem 0; }
-  .vc-q { margin: 1.1rem 0 1.4rem; }
-  .vc-q p { font-size: 1.02rem; }
-  .vc-peek { height: 6.5rem; }
+/* one reveal: rules draw in and the lines settle, one client after another */
+@media (prefers-reduced-motion: no-preference) {
+  .vc-list[data-shown='false'] .vc-row::before { transform: scaleX(0); }
+  .vc-list[data-shown='false'] .vc-line, .vc-list[data-shown='false'] .vc-side { opacity: 0; transform: translateY(0.75rem); }
+  .vc-row::before { transition: transform 1.1s var(--vc-ease) calc(var(--i) * 0.12s); }
+  .vc-line, .vc-side {
+    transition: color 0.35s var(--vc-ease) 0s, opacity 0.8s var(--vc-ease) calc(0.15s + var(--i) * 0.12s),
+      transform 0.8s var(--vc-ease) calc(0.15s + var(--i) * 0.12s);
+  }
 }
