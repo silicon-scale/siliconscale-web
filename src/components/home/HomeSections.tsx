@@ -22,6 +22,7 @@ import { HomeBento } from './HomeBento'
 import { HomeServices } from './HomeServices'
 import { HomeContact } from './HomeContact'
 import { HomeProcess } from './HomeProcess'
+import { HomeNumbers } from './HomeNumbers'
 import './home.css'
 
 /* ------------------------------------------------------------------ data */
@@ -400,6 +401,7 @@ function HomeSectionsComponent() {
       <Capabilities />
       <HomeServices />
       <Work />
+      <HomeNumbers />
       <HomeProcess />
       <Plans />
       <Voices />
