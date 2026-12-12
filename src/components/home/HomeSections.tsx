@@ -1,4 +1,4 @@
-import { memo, type ReactNode } from 'react'
+import { memo, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 
@@ -303,19 +303,62 @@ function Work() {
   )
 }
 
+/* Plaam's own numbers: what the plan costs them against what the store sells. */
+const PLAAM_PLAN = { cost: 2999, sales: 170000 } as const
+
+function PlaamExample() {
+  const share = (PLAAM_PLAN.cost / PLAAM_PLAN.sales) * 100
+  return (
+    <figure className="po">
+      <figcaption className="po-who">
+        <img src={plaamLogo} alt="" width={48} height={48} loading="lazy" />
+        <span>
+          <b>Plaam, on the Care plan</b>
+          <small>Handmade jewellery-making materials, plaam.in</small>
+        </span>
+      </figcaption>
+      <div className="po-bars">
+        <div className="po-bar">
+          <p>
+            <span>Hosting and infrastructure</span>
+            <b>₹2,999<small>/month</small></b>
+          </p>
+          <span className="po-track">
+            <span className="po-fill po-fill--cost" style={{ '--w': `${share}%` } as CSSProperties} />
+          </span>
+        </div>
+        <div className="po-bar">
+          <p>
+            <span>Sales the store brings in</span>
+            <b>₹1.7L+<small>/month</small></b>
+          </p>
+          <span className="po-track">
+            <span className="po-fill po-fill--sales" style={{ '--w': '100%' } as CSSProperties} />
+          </span>
+        </div>
+      </div>
+      <Link to="/work/plaam" className={`po-link ${FOCUS_RING}`}>
+        See how Plaam’s store was built
+        <ArrowUpRight size={14} aria-hidden />
+      </Link>
+    </figure>
+  )
+}
+
 function Plans() {
   return (
     <section aria-labelledby="hm-plans" className="hm-section !pt-0">
       <div className="hm-shell">
         <div className="mx-auto mb-10 max-w-[44rem] text-center md:mb-14">
-          <p className="hm-kicker justify-center">After launch</p>
+          <p className="hm-kicker justify-center">Store Ops</p>
           <h2 id="hm-plans" className="hm-h2 mt-5">
-            Care plans that keep your store <span className="hm-mark">selling.</span>
+            We keep it running. You keep <span className="hm-mark">selling.</span>
           </h2>
           <p className="hm-lede mx-auto mt-5">
             Pick a plan once your site is live, or ask us to take over one you already have.
           </p>
         </div>
+        <PlaamExample />
         <div className="hm-plans">
           {PLANS.map((p) => {
             const featured = 'featured' in p && p.featured
@@ -341,7 +384,7 @@ function Plans() {
                   onClick={() => trackEvent('cta_click', { location: `plan_${p.id}` })}
                   className={`hm-btn mt-8 w-full ${featured ? 'hm-btn--blue' : 'hm-btn--ghost'} ${FOCUS_RING}`}
                 >
-                  Choose {p.name}
+                  Ask about {p.name}
                 </Link>
               </div>
             )

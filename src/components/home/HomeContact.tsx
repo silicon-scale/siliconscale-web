@@ -142,7 +142,7 @@ export function HomeContact({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' }) {
       ...f,
       projectType: f.projectType || (service && SERVICE_TYPES[service]) || (plan ? 'Something else' : ''),
       description:
-        f.description || (plan && PLAN_NAMES[plan] ? `I'm interested in the ${PLAN_NAMES[plan]} care plan for my store.` : ''),
+        f.description || (plan && PLAN_NAMES[plan] ? `I'm interested in the ${PLAN_NAMES[plan]} Store Ops plan for my store.` : ''),
     }))
   }, [params])
   const [submitting, setSubmitting] = useState(false)

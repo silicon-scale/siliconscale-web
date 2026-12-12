@@ -80,12 +80,13 @@ function FooterComponent() {
       <div className="ft-inner">
         <div className="ft-top">
           <div className="ft-brand">
-            <Link to="/" className={`inline-flex ${FOCUS_RING}`} aria-label="SiliconScale Tech home">
-              <img src={lockup} alt="SiliconScale Tech" width={220} height={34} className="h-8 w-auto" loading="lazy" />
-            </Link>
+            <p className="ft-studio">
+              <span aria-hidden />
+              Commerce engineering studio
+            </p>
             <p className="ft-tagline">We don’t build websites. We build what businesses run on.</p>
+            <p className="ft-partner">A registered Shopify Partner, creating, developing and managing stores.</p>
             <ul className="ft-creds">
-              <li>Shopify Partner</li>
               <li>MSME (Udyam) registered</li>
             </ul>
             <div className="ft-socials">

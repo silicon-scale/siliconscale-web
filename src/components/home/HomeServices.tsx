@@ -191,7 +191,7 @@ const SERVICES: Service[] = [
     body: 'We connect payments, shipping, sheets and messaging, then host, monitor and keep improving the site every month.',
     bestFor: 'Any live site that can’t afford downtime',
     includes: ['Payments and shipping', 'APIs and webhooks', 'Hosting and backups', 'Monthly improvements'],
-    proof: { text: 'Care plans from ₹2,999 a month', to: '/#hm-plans' },
+    proof: { text: 'Store Ops plans from ₹2,999 a month', to: '/#hm-plans' },
     Visual: CareVisual,
   },
 ]

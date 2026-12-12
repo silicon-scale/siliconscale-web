@@ -432,7 +432,7 @@ function HeroSectionComponent() {
         {/* ---------------------------------------------------------- copy */}
         <div className="relative z-10 flex flex-col lg:self-center">
           <p className="hm-kicker hr-fade" style={{ '--hd': '0s' } as CSSProperties}>
-            Shopify Partner studio
+            Commerce engineering studio
           </p>
 
           <h1 className="hm-display mt-6" aria-label="We build software that sells.">

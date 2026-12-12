@@ -26,11 +26,12 @@ const UPDATES = [
   { title: 'Checkout tested', meta: 'UPI, cards and COD', when: 'Fri' },
 ] as const
 
-const CARE = [
-  { label: 'Deploy', note: 'Every change goes live safely' },
-  { label: 'Monitor', note: 'We hear about issues first' },
-  { label: 'Back up', note: 'Daily, restorable' },
-  { label: 'Improve', note: 'Monthly speed and SEO upkeep' },
+/* What keeps circling a live store. Rings from the inside out. */
+const ORBITS = [
+  { ring: 2, label: 'Backups', at: 0 },
+  { ring: 2, label: 'Deploys', at: 180 },
+  { ring: 3, label: 'Monitoring', at: 90 },
+  { ring: 3, label: 'Speed & SEO', at: 270 },
 ] as const
 
 function useInView<T extends Element>(threshold = 0.25) {
@@ -215,31 +216,42 @@ function SearchCard() {
 }
 
 function CareCard({ loop }: { loop: boolean }) {
-  const [step, setStep] = useState(0)
-  useEffect(() => {
-    if (!loop) return
-    const t = window.setInterval(() => setStep((s) => (s + 1) % CARE.length), 1800)
-    return () => window.clearInterval(t)
-  }, [loop])
   return (
-    <article className="hb-card hb-care">
-      <header className="hb-head">
+    <article className="hb-card hb-care" data-run={loop}>
+      <div className="hb-care-inner">
+      <header className="hb-head hb-care-head">
         <p className="hb-status">
           <span className="hb-status-dot" />
           All systems normal
         </p>
         <h3 className="hb-title">It doesn't stop at launch.</h3>
-        <p className="hb-sub">Hosting, deployment and maintenance on every plan.</p>
+        <p className="hb-sub">
+          Hosting, deployment and maintenance on every plan. Backups, safe deploys, monitoring and monthly speed and SEO
+          work keep circling your store after it goes live.
+        </p>
       </header>
-      <ol className="hb-care-steps">
-        {CARE.map((c, i) => (
-          <li key={c.label} data-active={i === step}>
-            <span className="hb-care-tile" />
-            <b>{c.label}</b>
-            <small>{c.note}</small>
-          </li>
+      <div className="hb-orbit" aria-hidden>
+        {[1, 2, 3].map((r) => (
+          <span key={r} className={`hb-orbit-ring hb-orbit-ring--${r}`}>
+            {ORBITS.filter((o) => o.ring === r).map((o) => (
+              <span key={o.label} className="hb-orbit-sat" style={{ '--at': `${o.at}deg` } as CSSProperties}>
+                <span className="hb-orbit-pill">
+                  <i />
+                  {o.label}
+                </span>
+              </span>
+            ))}
+          </span>
         ))}
-      </ol>
+        <span className="hb-orbit-ping" />
+        <span className="hb-orbit-ping hb-orbit-ping--2" />
+        <span className="hb-orbit-core">
+          <img src={markWhite} alt="" width={22} height={22} />
+          <b>Your store</b>
+          <small>Live</small>
+        </span>
+      </div>
+      </div>
     </article>
   )
 }

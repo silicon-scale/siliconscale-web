@@ -172,10 +172,10 @@ const SERVICES: Service[] = [
     ],
     bestFor: 'Any live store or platform that cannot afford to break quietly.',
     proof: [
-      { label: 'Care plans', value: '₹2,999, ₹5,499 or ₹7,499 a month', to: '/#hm-plans' },
+      { label: 'Store Ops plans', value: '₹2,999, ₹5,499 or ₹7,499 a month', to: '/#hm-plans' },
       { label: 'Plaam', value: '₹5.3K a month to run, ₹1.8L+ a month in sales' },
     ],
-    ask: 'Ask about a care plan',
+    ask: 'Ask about a Store Ops plan',
     Visual: ReportVisual,
   },
 ]
@@ -209,7 +209,7 @@ const PROBLEMS: { q: string; id: ServiceId; why: string }[] = [
   {
     q: 'Our site is live, but nobody looks after it',
     id: 'care',
-    why: 'A care plan covers backups, updates, monitoring and fixes, with a report every month.',
+    why: 'A Store Ops plan covers backups, updates, monitoring and fixes, with a report every month.',
   },
 ]
 
