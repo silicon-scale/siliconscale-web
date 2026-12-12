@@ -7,6 +7,7 @@ import { Link, useLocation } from 'react-router-dom'
 import logo from '../assets/siliconscale-lockup.svg'
 import logoLight from '../assets/siliconscale-lockup-light.svg'
 import { CtaButton } from './home/CtaButton'
+import { useLenis } from '@/providers/LenisProvider'
 import { useReveal } from '../context/RevealContext'
 import { trackEvent } from '@/utils/analytics'
 import { useScrollThreshold } from '@/hooks/useScrollThreshold'
@@ -15,10 +16,7 @@ import { brandGoldAlpha } from '@/lib/brand'
 import { FOCUS_RING } from '@/lib/focus'
 import { NAVBAR_BLUR_RADIUS_PX, setNavbarDebug } from '@/utils/perfDebug'
 
-const MOBILE_MENU_EASE = [0.16, 1, 0.3, 1] as const
-const MOBILE_LINK_DURATION = 0.45
-const MOBILE_LINK_STAGGER_S = 0.07
-const MOBILE_LINK_OFFSET_Y = 26
+const MENU_EASE = [0.22, 1, 0.36, 1] as const
 
 const MOBILE_MENU_SOCIALS = [
   {
@@ -100,6 +98,7 @@ export function Navbar() {
   const menuId = useId()
   const toggleRef = useRef<HTMLButtonElement>(null)
   const menuPanelRef = useRef<HTMLDivElement>(null)
+  const lenis = useLenis()
 
   const navLinks = [
     { name: 'Team', path: '/team' },
@@ -111,7 +110,6 @@ export function Navbar() {
 
   const mobileNavLinks = [{ name: 'Home', path: '/' }, ...navLinks]
 
-  const mobileMenuCta = { name: 'Book Call', path: '/contact' }
 
   const closeMobileMenu = useCallback(() => {
     setIsMobileMenuOpen(false)
@@ -185,10 +183,11 @@ export function Navbar() {
 
     for (const el of background) el.setAttribute('inert', '')
 
+    lenis?.stop()
     const lockRaf = requestAnimationFrame(lockOverflow)
     const focusTimer = window.setTimeout(() => {
       menuPanelRef.current?.querySelector<HTMLElement>('.mobile-menu-close')?.focus({ preventScroll: true })
-    }, prefersReducedMotion ? 16 : 80)
+    }, prefersReducedMotion ? 16 : 120)
 
     document.addEventListener('keydown', onKeyDown)
 
@@ -198,43 +197,13 @@ export function Navbar() {
       document.removeEventListener('keydown', onKeyDown)
       document.body.style.overflow = prevOverflow
       for (const el of background) el.removeAttribute('inert')
+      lenis?.start()
       toggleRef.current?.focus({ preventScroll: true })
     }
-  }, [isMobileMenuOpen, closeMobileMenu, prefersReducedMotion])
+  }, [isMobileMenuOpen, closeMobileMenu, prefersReducedMotion, lenis])
 
   const bookCallClassName =
     `inline-flex items-center justify-center border border-white/20 text-white px-5 py-2 text-xs lg:px-8 lg:py-3 lg:text-sm rounded-button uppercase tracking-[0.18em] lg:tracking-[0.25em] transition-all duration-300 hover:bg-gradient-to-r hover:from-brand-gold hover:to-brand-gold/80 hover:text-black ${FOCUS_RING}`
-
-  const mobileMenuLinkMotion = prefersReducedMotion
-    ? {
-        initial: { opacity: 0 },
-        animate: { opacity: 1 },
-        exit: { opacity: 0 },
-        transition: { duration: 0.2 },
-      }
-    : {
-        initial: { opacity: 0, y: MOBILE_LINK_OFFSET_Y },
-        animate: { opacity: 1, y: 0 },
-        exit: { opacity: 0, y: 10 },
-        transition: {
-          duration: MOBILE_LINK_DURATION,
-          ease: MOBILE_MENU_EASE,
-        },
-      }
-
-  const mobileMenuShellMotion = prefersReducedMotion
-    ? {
-        initial: { opacity: 0 },
-        animate: { opacity: 1 },
-        exit: { opacity: 0 },
-        transition: { duration: 0.2 },
-      }
-    : {
-        initial: { opacity: 0 },
-        animate: { opacity: 1 },
-        exit: { opacity: 0 },
-        transition: { duration: 0.18, ease: MOBILE_MENU_EASE },
-      }
 
   const navRevealClass = [
     'nav-reveal',
@@ -379,307 +348,117 @@ export function Navbar() {
         {isMobileMenuOpen ? (
           <motion.div
             key="mobile-menu"
-            ref={menuPanelRef}
             id={menuId}
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
-            className="mobile-menu fixed inset-0 z-[250] grid bg-[#0a0a0a] text-white"
-            style={{ height: '100dvh', willChange: 'opacity', gridTemplateRows: 'auto 1fr auto' }}
-            {...mobileMenuShellMotion}
+            className="mm"
+            initial="closed"
+            animate="open"
+            exit="closed"
           >
-            <style>{`
-              .mobile-menu {
-                font-family: 'Sora', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-                padding-inline: clamp(1.25rem, 5vw, 1.75rem);
+            <motion.div
+              className="mm-scrim"
+              aria-hidden
+              onClick={closeMobileMenu}
+              variants={{
+                closed: { opacity: 0, transition: { duration: 0.25, ease: 'easeOut' } },
+                open: { opacity: 1, transition: { duration: prefersReducedMotion ? 0.15 : 0.35, ease: 'easeOut' } },
+              }}
+            />
+            <motion.div
+              ref={menuPanelRef}
+              className="mm-panel"
+              variants={
+                prefersReducedMotion
+                  ? { closed: { opacity: 0, transition: { duration: 0.15 } }, open: { opacity: 1, transition: { duration: 0.15 } } }
+                  : {
+                      closed: { x: '100%', transition: { duration: 0.38, ease: [0.4, 0, 0.6, 1] } },
+                      open: { x: 0, transition: { duration: 0.55, ease: MENU_EASE } },
+                    }
               }
-              .mobile-menu-top {
-                display: flex;
-                align-items: center;
-                padding-top: max(1rem, env(safe-area-inset-top));
-                padding-bottom: 0.5rem;
-              }
-              .mobile-menu-close {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                width: 2.75rem;
-                height: 2.75rem;
-                margin-left: -0.35rem;
-                border-radius: 999px;
-                background: rgba(255,255,255,0.06);
-                color: rgba(255,255,255,0.88);
-                border: none;
-                cursor: pointer;
-                transition: background 0.2s ease, color 0.2s ease;
-                flex-shrink: 0;
-              }
-              .mobile-menu-close:hover {
-                background: rgba(255,255,255,0.1);
-                color: #fff;
-              }
-              .mobile-menu-close:focus-visible {
-                outline: 2px solid var(--focus-ring);
-                outline-offset: 3px;
-              }
-              .mobile-menu-main {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                min-height: 0;
-                width: 100%;
-                padding-block: clamp(1rem, 3vh, 2rem);
-              }
-              .mobile-menu-nav {
-                display: flex;
-                flex-direction: column;
-                align-items: stretch;
-                gap: clamp(0.35rem, 1.5vh, 0.65rem);
-                width: 100%;
-                max-width: 22rem;
-              }
-              .mobile-menu-link-item {
-                display: flex;
-                justify-content: center;
-                width: 100%;
-              }
-              .mobile-menu-link-row {
-                display: flex;
-                align-items: center;
-                gap: 0.85rem;
-                padding-block: 0.2rem;
-                text-decoration: none;
-                color: inherit;
-              }
-              .mobile-menu-index {
-                font-family: 'DM Mono', monospace;
-                font-size: 0.68rem;
-                font-weight: 700;
-                letter-spacing: 0.12em;
-                line-height: 1;
-                color: var(--text-subtle);
-                font-variant-numeric: tabular-nums;
-                width: 1.35rem;
-                flex-shrink: 0;
-                text-align: right;
-                user-select: none;
-              }
-              .mobile-menu-link-text {
-                position: relative;
-                display: block;
-                font-family: 'Sora', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-                font-size: clamp(2rem, 7vw, 2.65rem);
-                font-weight: 900;
-                letter-spacing: -0.025em;
-                line-height: 1;
-                color: #fff;
-                transition: color 0.2s ease;
-              }
-              .mobile-menu-link-text::after {
-                content: '';
-                position: absolute;
-                left: 0;
-                bottom: -0.12em;
-                width: 0;
-                height: 1px;
-                background: #47C2FF;
-                transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-              }
-              .mobile-menu-link-row:hover .mobile-menu-link-text,
-              .mobile-menu-link-row:focus-visible .mobile-menu-link-text {
-                color: rgba(255,255,255,0.88);
-              }
-              .mobile-menu-link-row:hover .mobile-menu-link-text::after,
-              .mobile-menu-link-row:focus-visible .mobile-menu-link-text::after {
-                width: 100%;
-              }
-              .mobile-menu-link-row:focus-visible {
-                outline: none;
-              }
-              .mobile-menu-link-row:focus-visible .mobile-menu-link-text {
-                outline: 2px solid var(--focus-ring);
-                outline-offset: 4px;
-                border-radius: 2px;
-              }
-              .mobile-menu-cta-wrap {
-                display: flex;
-                justify-content: center;
-                width: 100%;
-                max-width: 22rem;
-                margin-top: clamp(1.75rem, 5vh, 2.75rem);
-                padding-top: clamp(1.35rem, 3.5vh, 2rem);
-                border-top: 1px solid rgba(255,255,255,0.08);
-              }
-              .mobile-menu-cta {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                min-width: 11rem;
-                padding: 0.9rem 1.85rem;
-                border-radius: 8px;
-                background: #47C2FF;
-                color: #0a0a0a;
-                font-family: 'Sora', system-ui, sans-serif;
-                font-size: 0.72rem;
-                font-weight: 700;
-                letter-spacing: 0.18em;
-                text-transform: uppercase;
-                text-decoration: none;
-                transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-                box-shadow: 0 0 0 rgba(71, 194, 255, 0);
-              }
-              .mobile-menu-cta:hover {
-                background: #5eccff;
-                box-shadow: 0 0 28px rgba(71, 194, 255, 0.28);
-              }
-              .mobile-menu-cta:focus-visible {
-                outline: 2px solid var(--focus-ring);
-                outline-offset: 3px;
-              }
-              .mobile-menu-footer {
-                display: flex;
-                justify-content: center;
-                padding-top: clamp(1rem, 3vh, 1.5rem);
-                padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
-              }
-              .mobile-menu-socials {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                flex-wrap: wrap;
-                gap: clamp(1.25rem, 5vw, 2rem);
-              }
-              .mobile-menu-social {
-                display: inline-flex;
-                align-items: center;
-                gap: 0.4rem;
-                font-family: 'DM Mono', monospace;
-                font-size: 0.68rem;
-                letter-spacing: 0.16em;
-                text-transform: uppercase;
-                color: rgba(255,255,255,0.42);
-                text-decoration: none;
-                transition: color 0.2s ease;
-              }
-              .mobile-menu-social:hover {
-                color: rgba(255,255,255,0.78);
-              }
-              .mobile-menu-social:focus-visible {
-                outline: 2px solid var(--focus-ring);
-                outline-offset: 3px;
-                border-radius: 4px;
-              }
-              .mobile-menu-social svg {
-                width: 0.95rem;
-                height: 0.95rem;
-                opacity: 0.75;
-              }
-            `}</style>
+            >
+              <div className="mm-top">
+                <Link to="/" onClick={closeMobileMenu} className={`mm-logo ${FOCUS_RING}`} aria-label="SiliconScale Tech home">
+                  <img src={logoLight} alt="" width={160} height={25} />
+                </Link>
+                <button type="button" className={`mm-close mobile-menu-close ${FOCUS_RING}`} onClick={closeMobileMenu} aria-label="Close navigation menu">
+                  <X size={20} strokeWidth={1.8} aria-hidden />
+                </button>
+              </div>
 
-            <div className="mobile-menu-top">
-              <button
-                type="button"
-                className="mobile-menu-close"
-                onClick={closeMobileMenu}
-                aria-label="Close navigation menu"
-              >
-                <X size={22} strokeWidth={1.75} aria-hidden />
-              </button>
-            </div>
-
-            <div className="mobile-menu-main">
-              <nav className="mobile-menu-nav" aria-label="Mobile">
-                {mobileNavLinks.map((link, index) => (
-                  <motion.div
-                    key={link.path}
-                    className="mobile-menu-link-item"
-                    initial={mobileMenuLinkMotion.initial}
-                    animate={mobileMenuLinkMotion.animate}
-                    exit={mobileMenuLinkMotion.exit}
-                    transition={{
-                      ...mobileMenuLinkMotion.transition,
-                      delay: prefersReducedMotion ? 0 : index * MOBILE_LINK_STAGGER_S,
-                    }}
-                    style={{ willChange: prefersReducedMotion ? 'opacity' : 'transform, opacity' }}
-                  >
-                    <Link
-                      to={link.path}
-                      onClick={() => {
-                        trackEvent('nav_click', { destination: link.path.replace('/', '') || 'home' })
-                        closeMobileMenu()
-                      }}
-                      className="mobile-menu-link-row"
-                    >
-                      <span className="mobile-menu-index" aria-hidden>
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <span className="mobile-menu-link-text">{link.name}</span>
-                    </Link>
-                  </motion.div>
-                ))}
-
-                <motion.div
-                  className="mobile-menu-cta-wrap"
-                  initial={mobileMenuLinkMotion.initial}
-                  animate={mobileMenuLinkMotion.animate}
-                  exit={mobileMenuLinkMotion.exit}
-                  transition={{
-                    ...mobileMenuLinkMotion.transition,
-                    delay: prefersReducedMotion
-                      ? 0
-                      : mobileNavLinks.length * MOBILE_LINK_STAGGER_S,
-                  }}
-                  style={{ willChange: prefersReducedMotion ? 'opacity' : 'transform, opacity' }}
-                >
-                  <Link
-                    to={mobileMenuCta.path}
-                    onClick={() => {
-                      trackEvent('nav_click', { destination: 'contact' })
-                      closeMobileMenu()
-                    }}
-                    className="mobile-menu-cta"
-                  >
-                    {mobileMenuCta.name}
-                  </Link>
-                </motion.div>
+              <nav className="mm-nav" aria-label="Mobile">
+                <ul>
+                  {mobileNavLinks.map((link, index) => {
+                    const current = link.path === '/' ? pathname === '/' : pathname.startsWith(link.path)
+                    return (
+                      <motion.li
+                        key={link.path}
+                        variants={{
+                          closed: { opacity: 0, x: prefersReducedMotion ? 0 : 28, transition: { duration: 0.15 } },
+                          open: {
+                            opacity: 1,
+                            x: 0,
+                            transition: { duration: 0.5, ease: MENU_EASE, delay: prefersReducedMotion ? 0 : 0.12 + index * 0.045 },
+                          },
+                        }}
+                      >
+                        <Link
+                          to={link.path}
+                          aria-current={current ? 'page' : undefined}
+                          onClick={() => {
+                            trackEvent('nav_click', { destination: link.path.replace('/', '') || 'home' })
+                            closeMobileMenu()
+                          }}
+                          className={`mm-link ${FOCUS_RING}`}
+                        >
+                          <span className="mm-tile" aria-hidden />
+                          {link.name}
+                        </Link>
+                      </motion.li>
+                    )
+                  })}
+                </ul>
               </nav>
-            </div>
 
-            <div className="mobile-menu-footer">
               <motion.div
-                className="mobile-menu-socials"
-                initial={mobileMenuLinkMotion.initial}
-                animate={mobileMenuLinkMotion.animate}
-                exit={mobileMenuLinkMotion.exit}
-                transition={{
-                  ...mobileMenuLinkMotion.transition,
-                  delay: prefersReducedMotion
-                    ? 0
-                    : (mobileNavLinks.length + 1) * MOBILE_LINK_STAGGER_S + 0.04,
+                className="mm-foot"
+                variants={{
+                  closed: { opacity: 0, y: prefersReducedMotion ? 0 : 12, transition: { duration: 0.15 } },
+                  open: { opacity: 1, y: 0, transition: { duration: 0.5, ease: MENU_EASE, delay: prefersReducedMotion ? 0 : 0.4 } },
                 }}
-                style={{ willChange: prefersReducedMotion ? 'opacity' : 'transform, opacity' }}
               >
-              {MOBILE_MENU_SOCIALS.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="mobile-menu-social"
-                  aria-label={social.ariaLabel}
-                  onClick={closeMobileMenu}
+                <CtaButton
+                  to="/contact"
+                  size="md"
+                  className="mm-cta"
+                  onClick={() => {
+                    trackEvent('nav_click', { destination: 'contact' })
+                    closeMobileMenu()
+                  }}
                 >
-                  {social.name === 'Instagram' ? (
-                    <Instagram aria-hidden />
-                  ) : (
-                    <Linkedin aria-hidden />
-                  )}
-                  <span>{social.abbr}</span>
+                  Grow your business
+                </CtaButton>
+                <a href="mailto:contact@siliconscale.dev" className={`mm-mail ${FOCUS_RING}`} onClick={closeMobileMenu}>
+                  contact@siliconscale.dev
                 </a>
-              ))}
+                <div className="mm-socials">
+                  {MOBILE_MENU_SOCIALS.map((social) => (
+                    <a
+                      key={social.name}
+                      href={social.href}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className={`mm-social ${FOCUS_RING}`}
+                      aria-label={social.ariaLabel}
+                      onClick={closeMobileMenu}
+                    >
+                      {social.name === 'Instagram' ? <Instagram aria-hidden /> : <Linkedin aria-hidden />}
+                    </a>
+                  ))}
+                </div>
               </motion.div>
-            </div>
+            </motion.div>
           </motion.div>
         ) : null}
       </AnimatePresence>
