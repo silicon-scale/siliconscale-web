@@ -26,13 +26,8 @@ const UPDATES = [
   { title: 'Checkout tested', meta: 'UPI, cards and COD', when: 'Fri' },
 ] as const
 
-/* What keeps circling a live store. Rings from the inside out. */
-const ORBITS = [
-  { ring: 2, label: 'Backups', at: 0 },
-  { ring: 2, label: 'Deploys', at: 180 },
-  { ring: 3, label: 'Monitoring', at: 90 },
-  { ring: 3, label: 'Speed & SEO', at: 270 },
-] as const
+/* What keeps happening to a store after it goes live (all part of the plans). */
+const AFTER_LAUNCH = ['Daily backup', 'Safe deploy', 'Uptime check', 'Security update', 'Speed and SEO'] as const
 
 function useInView<T extends Element>(threshold = 0.25) {
   const ref = useRef<T>(null)
@@ -216,41 +211,34 @@ function SearchCard() {
 }
 
 function CareCard({ loop }: { loop: boolean }) {
+  const events = [...AFTER_LAUNCH, ...AFTER_LAUNCH]
   return (
     <article className="hb-card hb-care" data-run={loop}>
-      <div className="hb-care-inner">
-      <header className="hb-head hb-care-head">
+      <header className="hb-head">
         <p className="hb-status">
           <span className="hb-status-dot" />
           All systems normal
         </p>
         <h3 className="hb-title">It doesn't stop at launch.</h3>
-        <p className="hb-sub">
-          Hosting, deployment and maintenance on every plan. Backups, safe deploys, monitoring and monthly speed and SEO
-          work keep circling your store after it goes live.
-        </p>
+        <p className="hb-sub">Hosting, deployment and maintenance on every plan.</p>
       </header>
-      <div className="hb-orbit" aria-hidden>
-        {[1, 2, 3].map((r) => (
-          <span key={r} className={`hb-orbit-ring hb-orbit-ring--${r}`}>
-            {ORBITS.filter((o) => o.ring === r).map((o) => (
-              <span key={o.label} className="hb-orbit-sat" style={{ '--at': `${o.at}deg` } as CSSProperties}>
-                <span className="hb-orbit-pill">
-                  <i />
-                  {o.label}
-                </span>
+      <div className="hb-flow" aria-hidden>
+        <span className="hb-flow-launch">
+          <span className="hb-flow-flag">
+            <img src={markWhite} alt="" width={16} height={16} />
+          </span>
+          Launch
+        </span>
+        <span className="hb-flow-track">
+          <span className="hb-flow-pulse" />
+          <span className="hb-flow-strip">
+            {events.map((e, i) => (
+              <span key={i} className="hb-flow-ev">
+                <span className="hb-flow-pill">{e}</span>
               </span>
             ))}
           </span>
-        ))}
-        <span className="hb-orbit-ping" />
-        <span className="hb-orbit-ping hb-orbit-ping--2" />
-        <span className="hb-orbit-core">
-          <img src={markWhite} alt="" width={22} height={22} />
-          <b>Your store</b>
-          <small>Live</small>
         </span>
-      </div>
       </div>
     </article>
   )
