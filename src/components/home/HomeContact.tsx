@@ -195,6 +195,7 @@ export function HomeContact({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' }) {
       )
       localStorage.setItem(key, String(now))
       trackEvent('contact_form_submit', { form: 'home_contact' })
+      trackEvent('generate_lead', { form: 'home_contact', service: form.projectType || 'unspecified', budget: form.budget || 'unspecified' })
       setSubmitted(true)
       setForm(INITIAL)
     } catch (err) {

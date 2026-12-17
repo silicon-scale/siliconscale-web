@@ -11,28 +11,22 @@ import {
   resolveStaticPageSeo,
 } from "./lib/server/route-meta.js"
 import { getSiteUrl } from "./lib/server/site.js"
+import {
+  NOT_FOUND_CONTENT,
+  injectPrerender,
+  prerenderedFor,
+  renderBlogIndex,
+  renderBlogPost,
+} from "./lib/server/prerender.js"
 
 /**
  * Only run on document routes we care about for SEO.
  * Exclude assets, API, sitemap, robots — those must hit filesystem/rewrites.
  */
 export const config = {
-  matcher: [
-    "/",
-    "/about",
-    "/services",
-    "/work",
-    "/work/:slug*",
-    "/blog",
-    "/blog/:slug*",
-    "/contact",
-    "/team",
-    "/tool-stack",
-    "/privacy",
-    "/terms",
-    "/admin",
-    "/admin/:path*",
-  ],
+  // Every document path. Files (anything with a dot), the API and build
+  // assets go straight to the filesystem.
+  matcher: ["/((?!api/|assets/|_vercel/|.*\\.).*)"],
 }
 
 function getDatabaseUrl(): string | null {
@@ -83,6 +77,23 @@ async function fetchPublishedSeo(slug: string): Promise<BlogSeoFields | null> {
   }
 }
 
+async function fetchPublishedList(): Promise<{ slug: string; title: string; excerpt: string }[] | null> {
+  const databaseUrl = getDatabaseUrl()
+  if (!databaseUrl) return null
+  const sql = neon(databaseUrl)
+  const rows = await sql`
+    SELECT slug, title, excerpt
+    FROM posts
+    WHERE status = 'published'
+    ORDER BY published_at DESC NULLS LAST
+    LIMIT 100
+  `
+  return rows.map((r) => {
+    const row = r as Record<string, unknown>
+    return { slug: String(row.slug), title: String(row.title), excerpt: String(row.excerpt ?? "") }
+  })
+}
+
 /**
  * Load the SPA shell. Prefer a direct /index.html fetch; if that fails in
  * production, fall back to rewrite so /blog etc. never become NOT_FOUND
@@ -109,14 +120,35 @@ function spaFallback(request: Request): Response {
   return rewrite(new URL("/index.html", request.url))
 }
 
-function htmlResponse(html: string): Response {
+function htmlResponse(html: string, status = 200): Response {
   return new Response(html, {
-    status: 200,
+    status,
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+      ...(status === 404 ? { "X-Robots-Tag": "noindex" } : {}),
     },
   })
+}
+
+/** A real 404 for paths no page answers; React still shows its not-found page. */
+async function notFound(request: Request): Promise<Response> {
+  const shell = await loadShellHtml(request)
+  if (!shell) return spaFallback(request)
+  const html = injectPrerender(
+    injectPageSeoHtml(
+      shell,
+      {
+        title: "Page not found — SiliconScale",
+        description: "This page doesn't exist on siliconscale.dev.",
+        canonicalPath: "/",
+        noindex: true,
+      },
+      getSiteUrl(),
+    ),
+    NOT_FOUND_CONTENT,
+  ).replace(/<link rel="canonical"[^>]*>\s*/, "")
+  return htmlResponse(html, 404)
 }
 
 export default async function middleware(request: Request): Promise<Response> {
@@ -153,12 +185,13 @@ export default async function middleware(request: Request): Promise<Response> {
     const blogMatch = pathname.match(/^\/blog\/([^/]+)$/)
     if (blogMatch) {
       const slug = decodeURIComponent(blogMatch[1])
-      if (!slug || slug.includes(".")) return spaFallback(request)
+      if (!slug || slug.includes(".")) return notFound(request)
+      if (!getDatabaseUrl()) return spaFallback(request)
       const post = await fetchPublishedSeo(slug)
-      if (!post) return spaFallback(request)
+      if (!post) return notFound(request)
       const shell = await loadShellHtml(request)
       if (!shell) return spaFallback(request)
-      return htmlResponse(injectBlogSeoHtml(shell, post))
+      return htmlResponse(injectPrerender(injectBlogSeoHtml(shell, post), renderBlogPost(post)))
     }
 
     // Case study
@@ -166,10 +199,10 @@ export default async function middleware(request: Request): Promise<Response> {
     if (workMatch) {
       const slug = decodeURIComponent(workMatch[1])
       const meta = resolveCaseStudySeo(slug)
-      if (!meta) return spaFallback(request)
+      if (!meta) return notFound(request)
       const shell = await loadShellHtml(request)
       if (!shell) return spaFallback(request)
-      return htmlResponse(injectPageSeoHtml(shell, meta, getSiteUrl()))
+      return htmlResponse(injectPrerender(injectPageSeoHtml(shell, meta, getSiteUrl()), prerenderedFor(pathname)))
     }
 
     // Static marketing routes (including /blog listing and /)
@@ -177,10 +210,15 @@ export default async function middleware(request: Request): Promise<Response> {
     if (staticMeta) {
       const shell = await loadShellHtml(request)
       if (!shell) return spaFallback(request)
-      return htmlResponse(injectPageSeoHtml(shell, staticMeta, getSiteUrl()))
+      let content = prerenderedFor(pathname)
+      if (pathname === "/blog") {
+        const posts = await fetchPublishedList().catch(() => null)
+        if (posts) content = renderBlogIndex(posts)
+      }
+      return htmlResponse(injectPrerender(injectPageSeoHtml(shell, staticMeta, getSiteUrl()), content))
     }
 
-    return spaFallback(request)
+    return notFound(request)
   } catch (error) {
     console.error("[middleware] SEO injection failed", error)
     return spaFallback(request)

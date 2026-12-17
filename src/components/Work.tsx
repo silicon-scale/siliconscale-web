@@ -112,10 +112,10 @@ function Featured({ p }: { p: Project }) {
       </div>
       <div className="wk-feat-visual" aria-hidden>
         <Browser url={host(p.websiteUrl)} className="wk-feat-browser">
-          <Shot src={plaamCatalogue} alt="" sizes="(max-width: 1023px) 90vw, 46vw" />
+          <Shot src={plaamCatalogue} alt="Plaam headless Shopify store catalogue page" sizes="(max-width: 1023px) 90vw, 46vw" />
         </Browser>
         <div className="wk-feat-product">
-          <Shot src={plaamProduct} alt="" sizes="(max-width: 1023px) 50vw, 22vw" />
+          <Shot src={plaamProduct} alt="Plaam product page on mobile" sizes="(max-width: 1023px) 50vw, 22vw" />
         </div>
         <div className="wk-feat-chip wk-feat-chip--conv">
           <b>16.96%</b>

@@ -49,7 +49,7 @@ export function StoreVisual() {
   return (
     <div className="sv-scene sv-scene--store">
       <Browser url="siribridalbangles.in">
-        <OptimizedImage src={siriStore} alt="" fill loading="lazy" decoding="async" sizes="(max-width: 1023px) 90vw, 40vw" />
+        <OptimizedImage src={siriStore} alt="Siri Bridal Bangles headless Shopify store built by SiliconScale" fill loading="lazy" decoding="async" sizes="(max-width: 1023px) 90vw, 40vw" />
       </Browser>
       <div className="sv-float sv-toast" style={{ '--d': '0.2s' } as CSSProperties}>
         <span className="sv-thumb" />
@@ -74,7 +74,7 @@ export function PlatformVisual() {
   return (
     <div className="sv-scene sv-scene--platform">
       <Browser url="workmitra.in">
-        <OptimizedImage src={workmitraShot} alt="" fill loading="lazy" decoding="async" sizes="(max-width: 1023px) 90vw, 40vw" />
+        <OptimizedImage src={workmitraShot} alt="WorkMitra home services booking platform built by SiliconScale" fill loading="lazy" decoding="async" sizes="(max-width: 1023px) 90vw, 40vw" />
       </Browser>
       <div className="sv-float sv-booking" style={{ '--d': '0.25s' } as CSSProperties}>
         <span className="sv-cal">

@@ -63,9 +63,12 @@ function useReducedMotion() {
 
 /** Counts up to `to` once `run` turns true. */
 function useCount(to: number, run: boolean, ms = 1400, decimals = 0) {
-  const [v, setV] = useState(0)
+  // Start at the final value so the HTML (and search engines) carry the real
+  // number; the count-up only plays once the card is on screen.
+  const [v, setV] = useState(to)
   useEffect(() => {
     if (!run) return
+    setV(0)
     let raf = 0
     const t0 = performance.now()
     const tick = (now: number) => {

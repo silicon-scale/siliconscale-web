@@ -130,7 +130,7 @@ function injectJsonLdBlocks(html: string, blocks: Record<string, unknown>[]): st
   let next = stripInjectedJsonLd(html)
   // Also strip legacy Article-only injection without id
   next = next.replace(
-    /<script type="application\/ld\+json">[\s\S]*?"@type"\s*:\s*"(Article|BlogPosting|Organization|WebSite|BreadcrumbList|Person|ProfilePage)"[\s\S]*?<\/script>\s*/gi,
+    /<script type="application\/ld\+json">[\s\S]*?"@type"\s*:\s*"(Article|BlogPosting|Organization|ProfessionalService|WebSite|BreadcrumbList|Person|ProfilePage)"[\s\S]*?<\/script>\s*/gi,
     "",
   )
   return next.replace(/<\/head>/i, `    ${scripts}\n  </head>`)
@@ -162,7 +162,7 @@ export function injectPageSeoHtml(html: string, meta: PageSeoMeta, siteUrl = get
   next = upsertMetaByProperty(next, "og:image", image)
   next = upsertMetaByProperty(next, "og:image:width", "1200")
   next = upsertMetaByProperty(next, "og:image:height", "630")
-  next = upsertMetaByProperty(next, "og:site_name", "SiliconScale")
+  next = upsertMetaByProperty(next, "og:site_name", "SiliconScale Tech")
 
   next = upsertMetaByName(next, "twitter:card", "summary_large_image")
   next = upsertMetaByName(next, "twitter:title", meta.title)
@@ -197,12 +197,14 @@ export function injectBlogSeoHtml(html: string, post: BlogSeoFields): string {
     dateModified: seo.modified,
     author: {
       "@type": "Organization",
-      name: "SiliconScale",
+      "@id": `${seo.siteUrl}/#organization`,
+      name: "SiliconScale Tech",
       url: seo.siteUrl,
     },
     publisher: {
       "@type": "Organization",
-      name: "SiliconScale",
+      "@id": `${seo.siteUrl}/#organization`,
+      name: "SiliconScale Tech",
       url: seo.siteUrl,
       logo: {
         "@type": "ImageObject",

@@ -121,7 +121,7 @@ function Canvas({ stage }: { stage: number }) {
 
           {/* 2 · design wipes over the wireframe */}
           <div className="hp-layer hp-design" data-on={on(2)}>
-            <OptimizedImage src={siriStore} alt="" fill loading="lazy" decoding="async" sizes="(max-width: 1023px) 92vw, 52vw" />
+            <OptimizedImage src={siriStore} alt="Finished Siri Bridal Bangles storefront design" fill loading="lazy" decoding="async" sizes="(max-width: 1023px) 92vw, 52vw" />
           </div>
 
           {/* 3 · build: code editor + checks */}

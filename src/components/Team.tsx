@@ -97,7 +97,7 @@ function PersonCard({ p, index }: { p: Person; index: number }) {
       <div className="tm-portrait" aria-hidden>
         <span className="tm-tile tm-tile--big" />
         <span className="tm-tile tm-tile--small" />
-        <img src={p.photo} alt="" width={900} height={1100} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+        <img src={p.photo} alt={`${p.name}, ${p.role}`} width={900} height={1100} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
         <span className="tm-shine" />
       </div>
       <div className="tm-info">

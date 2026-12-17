@@ -1,35 +1,36 @@
 # SiliconScale Tech
 
-> SiliconScale Tech is a software development agency specializing in AI solutions, custom web applications, Shopify development, and scalable backend systems for startups and growing businesses.
+> SiliconScale Tech is a commerce engineering studio and registered Shopify Partner based in Nellore, Andhra Pradesh, India. It builds headless Shopify stores, custom web platforms and AI agents (including WhatsApp ordering agents) for D2C brands and growing businesses in India and abroad, and runs them after launch through Store Ops care plans.
+
+Key facts:
+- Founder-led: Pavan Sohith (Founder & CEO) and Mani Jhaneswar (Co-Founder) work on every project directly.
+- MSME (Udyam) registered micro enterprise, India.
+- Live client stores include Plaam (plaam.in), Lavvi (lavvistore.com) and Siri Bridal Bangles (siribridalbangles.in); platforms include WorkMitra (workmitra.in).
+- Plaam: about 17% of store visitors buy (16.96% conversion), and the store sells ₹1.8 lakh+ a month on average, run on Shopify plus a ₹2,999 Store Ops care plan.
 
 ## Services
 
-- [Custom Software Development](https://siliconscale.dev/services): Internal tools, dashboards, customer platforms, and automation replacing manual workflows.
-- [AI Solutions](https://siliconscale.dev/services): AI agents and automation that handle repetitive business tasks.
-- [Shopify Development](https://siliconscale.dev/services): Headless Shopify storefronts with custom frontends, checkout, and migrations.
-- [API Development](https://siliconscale.dev/services): Backend APIs and integrations connecting business systems and third-party services.
+- [Headless Shopify stores](https://siliconscale.dev/services#shopify-headless): Custom React storefronts on Shopify's checkout, inventory and payments, with UPI and COD.
+- [Custom platforms](https://siliconscale.dev/services#development): Booking systems, marketplaces, admin dashboards and internal tools.
+- [AI agents](https://siliconscale.dev/services#ai-agents): Sales and support agents, including WhatsApp agents that take orders and payment links.
+- [Integrations](https://siliconscale.dev/services#integrations): Razorpay, UPI, CRMs, shipping and other business systems.
+- [Store Ops care plans](https://siliconscale.dev/services#care): Hosting, deployment, maintenance and improvements after launch.
 
-## Portfolio
+## Work
 
-- [Our Work](https://siliconscale.dev/work): Case studies with measurable outcomes across fashion-tech, e-commerce, and research platforms.
-
-## Blog
-
-- [Engineering Articles](https://siliconscale.dev/blog): Practical notes on systems, Shopify builds, and AI agents.
+- [Case studies](https://siliconscale.dev/work): Plaam, DDEN and other stores and platforms with results.
+- [Plaam case study](https://siliconscale.dev/work/plaam): From WhatsApp orders to a headless Shopify store for craft and jewellery-making materials.
 
 ## Company
 
-- Founder & CEO: Pavan Sohith (Ratakonda Venkata Pavan Sohith) — [Team](https://siliconscale.dev/team)
-- Registered as SiliconScale Tech (Udyam MSME, micro enterprise), Nellore, Andhra Pradesh, India.
-
-- [About](https://siliconscale.dev/about): Mission, principles, and how the remote India-based team works.
-- [Contact](https://siliconscale.dev/contact): Project inquiry form with budget, timeline, and scope details.
-
-## Sitemap
-
-- [XML Sitemap](https://siliconscale.dev/sitemap.xml): Complete machine-readable index of all pages and blog posts.
+- [About](https://siliconscale.dev/about): How the studio started and how it works.
+- [Team](https://siliconscale.dev/team): Pavan Sohith (Founder & CEO) and Mani Jhaneswar (Co-Founder).
+- [Contact](https://siliconscale.dev/contact): Project enquiries. Email contact@siliconscale.dev.
+- [Blog](https://siliconscale.dev/blog): Notes on Shopify builds, commerce and AI agents.
 
 ## Optional
 
-- [Privacy Policy](https://siliconscale.dev/privacy): How user data is collected, used, and protected.
-- [Terms of Service](https://siliconscale.dev/terms): Legal terms governing use of the website and services.
+- [XML sitemap](https://siliconscale.dev/sitemap.xml)
+- [Privacy policy](https://siliconscale.dev/privacy)
+- [Cookie policy](https://siliconscale.dev/cookies)
+- [Terms of service](https://siliconscale.dev/terms)

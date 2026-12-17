@@ -7,7 +7,7 @@ export default function PrivacyPolicy() {
     <LegalShell
       title="Privacy Policy"
       headingId="privacy-heading"
-      lastUpdated="16 March 2026"
+      lastUpdated="18 December 2026"
     >
           <p>
             This Privacy Policy explains how <strong>SiliconScale Tech.</strong> (“SiliconScale Tech.”,
@@ -116,20 +116,12 @@ export default function PrivacyPolicy() {
           <p>We do <strong>not</strong> sell your personal data.</p>
 
           <h2>3. Cookies and Similar Technologies</h2>
-          <p>We may use cookies and similar technologies to:</p>
-          <ul>
-            <li>Remember your preferences (e.g., language)</li>
-            <li>Understand how visitors use our website</li>
-            <li>Improve performance and user experience</li>
-            <li>Support security features</li>
-          </ul>
           <p>
-            You can control cookies via your browser settings. Disabling some cookies may
-            affect website functionality.
-          </p>
-          <p>
-            Where required by law, we will request your consent for non-essential cookies
-            (such as certain analytics or marketing cookies).
+            We use essential browser storage to keep the site working and to remember your cookie choice. Analytics
+            cookies from Google Analytics 4 and Microsoft Clarity are used only if you accept them in our cookie
+            banner; until then they are not loaded. You can change your choice at any time with "Cookie settings" at
+            the bottom of every page. Details of each cookie, its purpose and how long it lasts are in our{' '}
+            <a href="/cookies">Cookie Policy</a>.
           </p>
 
           <h2>4. Third-Party Tools and Service Providers</h2>
@@ -139,7 +131,9 @@ export default function PrivacyPolicy() {
           </p>
           <ul>
             <li>
-              <strong>Analytics providers</strong> (e.g., Google Analytics or similar tools) for understanding aggregate usage and performance.
+              <strong>Analytics providers</strong>: Google (Google Analytics 4) and Microsoft (Microsoft Clarity), only
+              if you consent to analytics cookies, to understand aggregate use of the website. Clarity's session
+              replays mask what you type into forms.
             </li>
             <li>
               <strong>Payment providers</strong> for handling payments for our services.
@@ -148,7 +142,7 @@ export default function PrivacyPolicy() {
             </li>
             <li>
               <strong>Hosting, infrastructure, and email providers</strong> for hosting
-              our website, storing project files, and sending emails.
+              our website (Vercel), storing project files, and delivering contact-form messages to us (EmailJS).
             </li>
           </ul>
           <p>
@@ -227,7 +221,12 @@ export default function PrivacyPolicy() {
           </p>
 
           <h2>9. Your Rights</h2>
-          <p>Depending on your location, you may have some or all of these rights:</p>
+          <p>
+            Depending on your location, you may have some or all of these rights. In India, the Digital Personal
+            Data Protection Act, 2023 gives you rights to information about, correction and erasure of your
+            personal data, to nominate someone to exercise them, and to have grievances addressed; in the EU and
+            UK, the GDPR applies.
+          </p>
           <ul>
             <li>
               <strong>Access</strong>: Request a copy of your personal data we hold.

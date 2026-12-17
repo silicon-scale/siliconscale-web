@@ -24,30 +24,30 @@ export interface PageSeoMeta {
 export const STATIC_ROUTE_SEO: Record<string, Omit<PageSeoMeta, "canonicalPath"> & { path: string }> = {
   "/": {
     path: "/",
-    title: "SiliconScale — Systems, Shopify & AI Agents",
+    title: "SiliconScale Tech | Headless Shopify, Platforms & AI Agents",
     description:
-      "SiliconScale builds custom software, headless Shopify stores, and AI agents that cut busywork and drive revenue. Based in India, shipping worldwide.",
+      "Commerce engineering studio and registered Shopify Partner in India. Headless Shopify stores, custom platforms and AI agents built to sell.",
     ogType: "website",
   },
   "/about": {
     path: "/about",
-    title: "About SiliconScale — How We Build",
+    title: "About SiliconScale Tech — Commerce Engineering Studio",
     description:
-      "We design, build, and grow systems with founders and operators — no account-manager theater, just the people shipping your product.",
+      "A registered Shopify Partner from Nellore, India. Founders work directly with the people building their stores, platforms and AI agents.",
     ogType: "website",
   },
   "/services": {
     path: "/services",
-    title: "Services — Custom Systems & Shopify",
+    title: "Shopify & Headless Commerce Development | SiliconScale",
     description:
-      "From headless Shopify and custom backends to AI agents — SiliconScale ships production systems that scale with your business.",
+      "Headless Shopify stores, Shopify builds, custom web platforms and WhatsApp AI agents for D2C brands in India and abroad. Our live stores convert 14–17%.",
     ogType: "website",
   },
   "/work": {
     path: "/work",
-    title: "Work — Results You Can Measure",
+    title: "Shopify & Commerce Case Studies | SiliconScale",
     description:
-      "Case studies from fashion-tech platforms, craft commerce, and research booking systems — outcomes SiliconScale shipped for real teams.",
+      "Live stores and platforms we built: Plaam (₹12.8 lakh+ sold, about 17% of visitors buy), Lavvi, Siri Bridal Bangles and WorkMitra.",
     ogType: "website",
   },
   "/blog": {
@@ -84,6 +84,12 @@ export const STATIC_ROUTE_SEO: Record<string, Omit<PageSeoMeta, "canonicalPath">
     description: "How SiliconScale collects, uses, and protects information when you use our website and services.",
     ogType: "website",
   },
+  "/cookies": {
+    path: "/cookies",
+    title: "Cookie Policy — SiliconScale",
+    description: "Which cookies siliconscale.dev uses, why, and how to change your choice. Analytics load only after you accept.",
+    ogType: "website",
+  },
   "/terms": {
     path: "/terms",
     title: "Terms of Service — SiliconScale",
@@ -104,7 +110,7 @@ export const CASE_STUDY_SEO: Record<
     headline: "DDEN — Fashion-Tech Platform",
   },
   plaam: {
-    title: "PLAAM Case Study — SiliconScale",
+    title: "Plaam: Headless Shopify Case Study | SiliconScale",
     description:
       "From WhatsApp orders to a headless Shopify storefront — PLAAM’s craft & jewellery catalog, built for how customers actually shop.",
     headline: "PLAAM — Craft & Jewellery Store",
@@ -120,7 +126,7 @@ export const CASE_STUDY_SEO: Record<
 export const CASE_STUDY_SLUGS = Object.keys(CASE_STUDY_SEO)
 
 /** Stable lastmod for static marketing URLs (YYYY-MM-DD). Bump when content materially changes. */
-export const STATIC_SITEMAP_LASTMOD = "2026-12-10"
+export const STATIC_SITEMAP_LASTMOD = "2026-12-18"
 
 /** Founder profile — keep in sync with src/components/Team.tsx and index.html. */
 export const FOUNDER = {
@@ -184,15 +190,20 @@ export function founderProfilePageJsonLd(siteUrl = getSiteUrl()) {
 export function organizationJsonLd(siteUrl = getSiteUrl()) {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "ProfessionalService",
     "@id": organizationId(siteUrl),
-    name: "SiliconScale",
+    name: "SiliconScale Tech",
     legalName: "SiliconScale Tech",
-    alternateName: ["SiliconScale Tech", "Silicon Scale"],
-    url: siteUrl,
+    alternateName: ["SiliconScale", "Silicon Scale"],
+    description:
+      "Commerce engineering studio and registered Shopify Partner in Nellore, India, building headless Shopify stores, custom web platforms and AI agents for D2C brands.",
+    slogan: "We build software that sells.",
+    url: `${siteUrl}/`,
     logo: `${siteUrl}/android-chrome-512x512.png`,
+    image: `${siteUrl}/og-image.png`,
     email: "contact@siliconscale.dev",
     foundingDate: "2026-05-29",
+    priceRange: "₹₹",
     founder: {
       "@type": "Person",
       "@id": founderId(siteUrl),
@@ -206,9 +217,25 @@ export function organizationJsonLd(siteUrl = getSiteUrl()) {
       postalCode: "524004",
       addressCountry: "IN",
     },
+    areaServed: [
+      { "@type": "Country", name: "India" },
+      { "@type": "Place", name: "Worldwide" },
+    ],
+    knowsAbout: [
+      "Shopify development",
+      "Headless Shopify",
+      "Shopify Storefront API",
+      "E-commerce conversion optimisation",
+      "Custom web application development",
+      "AI agents",
+      "WhatsApp automation",
+      "Razorpay integration",
+    ],
     sameAs: [
       "https://www.instagram.com/siliconscale",
       "https://www.linkedin.com/company/siliconscale",
+      "https://www.facebook.com/siliconscale",
+      "https://x.com/siliconscale",
     ],
   }
 }
@@ -217,9 +244,52 @@ export function websiteJsonLd(siteUrl = getSiteUrl()) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "SiliconScale",
-    url: siteUrl,
-    publisher: { "@type": "Organization", name: "SiliconScale", url: siteUrl },
+    "@id": `${siteUrl}/#website`,
+    name: "SiliconScale Tech",
+    alternateName: "SiliconScale",
+    url: `${siteUrl}/`,
+    inLanguage: "en-IN",
+    publisher: { "@id": organizationId(siteUrl) },
+  }
+}
+
+/** The services the studio offers, for the /services page. */
+export function servicesJsonLd(siteUrl = getSiteUrl()) {
+  const provider = { "@id": organizationId(siteUrl) }
+  const areaServed = [
+    { "@type": "Country", name: "India" },
+    { "@type": "Place", name: "Worldwide" },
+  ]
+  const services: [string, string, string, string][] = [
+    ["shopify-headless", "Headless Shopify store development", "Headless Shopify development",
+      "Custom React storefronts on Shopify's checkout, inventory and payments, with UPI and COD, designed around the brand's products."],
+    ["development", "Custom web platform development", "Custom software development",
+      "Booking systems, marketplaces, admin dashboards and internal tools built and hosted end to end."],
+    ["ai-agents", "AI agents and WhatsApp automation", "AI agent development",
+      "Sales and support agents, including WhatsApp agents that answer product questions, take orders and send payment links."],
+    ["integrations", "Payment and business system integrations", "Systems integration",
+      "Razorpay and UPI payments, CRMs, shipping and other business systems connected to the store."],
+    ["care", "Store Ops care plans", "Website maintenance",
+      "Hosting, deployment, maintenance and steady improvements after launch, on a monthly plan."],
+  ]
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "SiliconScale Tech services",
+    itemListElement: services.map(([id, name, serviceType, description], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Service",
+        "@id": `${siteUrl}/services#${id}`,
+        name,
+        serviceType,
+        description,
+        url: `${siteUrl}/services#${id}`,
+        provider,
+        areaServed,
+      },
+    })),
   }
 }
 
@@ -261,7 +331,19 @@ function staticPageJsonLd(
   if (path === "/") {
     return [organizationJsonLd(siteUrl), websiteJsonLd(siteUrl), founderPersonJsonLd(siteUrl)]
   }
-  const breadcrumbName = path === "/team" ? "Team" : entry.title.split(" — ")[0] || entry.title
+  const BREADCRUMB_NAMES: Record<string, string> = {
+    "/about": "About",
+    "/services": "Services",
+    "/work": "Work",
+    "/blog": "Blog",
+    "/contact": "Contact",
+    "/team": "Team",
+    "/tool-stack": "Tool stack",
+    "/privacy": "Privacy policy",
+    "/cookies": "Cookie policy",
+    "/terms": "Terms of service",
+  }
+  const breadcrumbName = BREADCRUMB_NAMES[path] ?? (entry.title.split(/ [—|] /)[0] || entry.title)
   const blocks: Record<string, unknown>[] = [
     breadcrumbJsonLd(
       [
@@ -276,6 +358,9 @@ function staticPageJsonLd(
   }
   if (path === "/about") {
     blocks.push(organizationJsonLd(siteUrl), founderPersonJsonLd(siteUrl))
+  }
+  if (path === "/services") {
+    blocks.push(servicesJsonLd(siteUrl), organizationJsonLd(siteUrl))
   }
   return blocks
 }

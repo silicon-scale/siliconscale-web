@@ -6,7 +6,8 @@ import { HeroSection } from "./components/HeroSection"
 import { Footer } from "./components/Footer"
 import { IntroLoader } from "./components/IntroLoader"
 import { RevealProvider, useReveal } from "./context/RevealContext"
-import { trackPageView } from "./utils/analytics"
+import { installLeadClickTracking, trackPageView } from "./utils/analytics"
+import { ConsentBanner } from "./components/ConsentBanner"
 import { syncDocumentSeoForPath } from "./lib/document-seo"
 import { PerfDebugOverlay } from "./components/PerfDebugOverlay"
 import { LenisProvider, useLenis } from "./providers/LenisProvider"
@@ -20,6 +21,7 @@ const WorkCaseStudy = lazy(() => import("./components/WorkCaseStudy"))
 const Team = lazy(() => import("./components/Team"))
 const Contact = lazy(() => import("./components/Contact"))
 const PrivacyPolicy = lazy(() => import("./components/PrivacyPolicy"))
+const CookiePolicy = lazy(() => import("./components/CookiePolicy"))
 const TermsOfService = lazy(() => import("./components/TermsOfService"))
 const ServicesPage = lazy(() => import("./components/ServicesPage"))
 const ToolStack = lazy(() => import("./components/ToolStack"))
@@ -116,6 +118,8 @@ function AppContent() {
     syncDocumentSeoForPath(location.pathname)
   }, [location.pathname])
 
+  useEffect(() => installLeadClickTracking(), [])
+
   useEffect(() => {
     if (!import.meta.env.PROD) return
     const idle = (window as any).requestIdleCallback as
@@ -198,6 +202,14 @@ function AppContent() {
                 element={
                   <LazyRoute>
                     <PrivacyPolicy />
+                  </LazyRoute>
+                }
+              />
+              <Route
+                path="/cookies"
+                element={
+                  <LazyRoute>
+                    <CookiePolicy />
                   </LazyRoute>
                 }
               />
@@ -287,6 +299,7 @@ function AppContent() {
       </main>
 
       {!admin ? <DeferredFooter /> : null}
+      {!admin ? <ConsentBanner /> : null}
       <PerfDebugOverlay />
     </div>
   )

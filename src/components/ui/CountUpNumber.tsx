@@ -132,7 +132,8 @@ export function CountUpNumber({
     }
 
     if (!animate) {
-      el.textContent = formatStatNumber(0, parsed)
+      // Not on screen yet: keep the real figure in the DOM for crawlers.
+      el.textContent = parsed.finalText
       el.classList.remove('count-up-settled')
       return
     }

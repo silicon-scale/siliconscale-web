@@ -104,9 +104,11 @@ function useInView<T extends Element>() {
 }
 
 function CountUp({ r, run }: { r: Receipt; run: boolean }) {
-  const [n, setN] = useState(0)
+  // Final value in the HTML for crawlers; the count-up plays when in view.
+  const [n, setN] = useState(r.to)
   useEffect(() => {
     if (!run) return
+    setN(0)
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setN(r.to)
       return

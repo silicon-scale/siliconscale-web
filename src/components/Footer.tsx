@@ -6,6 +6,7 @@ import { Instagram, Linkedin, Facebook, X as XIcon, Mail } from 'lucide-react'
 
 import { useSectionInView } from '@/hooks/useSectionInView'
 import { FOCUS_RING } from '@/lib/focus'
+import { openConsentSettings } from '@/lib/consent'
 import lockup from '@/assets/siliconscale-lockup.svg'
 import { MARK_TILES, WORD_SILICONSCALE, WORD_TECH } from '@/components/brand/lockupPaths'
 import '@/components/home/home.css'
@@ -55,6 +56,7 @@ const COLUMNS: { title: string; links: { to: string; label: string; muted?: bool
     title: 'Legal',
     links: [
       { to: '/privacy', label: 'Privacy policy' },
+      { to: '/cookies', label: 'Cookie policy' },
       { to: '/terms', label: 'Terms of service' },
       { to: '/admin', label: 'Admin', muted: true },
     ],
@@ -122,6 +124,13 @@ function FooterComponent() {
                       </FooterLink>
                     </li>
                   ))}
+                  {c.title === 'Legal' ? (
+                    <li>
+                      <button type="button" onClick={openConsentSettings} className={`ft-link ${FOCUS_RING}`}>
+                        <span>Cookie settings</span>
+                      </button>
+                    </li>
+                  ) : null}
                 </ul>
               </div>
             ))}

@@ -330,6 +330,7 @@ const FinalCTA = ({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' }) => {
       )
       localStorage.setItem(key, String(now))
       trackEvent('contact_form_submit', { form: 'final_cta' })
+      trackEvent('generate_lead', { form: 'final_cta', service: form.projectType || 'unspecified', budget: form.budget || 'unspecified' })
       setSubmitted(true)
       setForm(INITIAL)
       setDetailsOpen(false)

@@ -57,7 +57,7 @@ function Trio() {
     <div className="ab-trio">
       {items.map((it, i) => (
         <div key={it.url} className="ab-trio-item" style={{ '--i': i } as CSSProperties}>
-          <Shot src={it.src} url={it.url} alt="" />
+          <Shot src={it.src} url={it.url} alt={`Screenshot of ${it.url}`} />
         </div>
       ))}
       <div className="ab-trio-stat">
@@ -78,7 +78,7 @@ function Early() {
     <div className="ab-trio ab-early">
       {items.map((it, i) => (
         <div key={it.url} className="ab-trio-item" style={{ '--i': i } as CSSProperties}>
-          <Shot src={it.src} url={it.url} alt="" />
+          <Shot src={it.src} url={it.url} alt={`Screenshot of ${it.url}`} />
         </div>
       ))}
     </div>
@@ -307,10 +307,10 @@ export default function About() {
           <div className="ab-people">
             <div className="ab-people-faces" aria-hidden>
               <span data-tone="blue">
-                <img src={pavanCut} alt="" width={900} height={1100} loading="lazy" />
+                <img src={pavanCut} alt="Pavan Sohith, Founder and CEO of SiliconScale Tech" width={900} height={1100} loading="lazy" />
               </span>
               <span data-tone="ink">
-                <img src={maniCut} alt="" width={900} height={1100} loading="lazy" />
+                <img src={maniCut} alt="Mani Jhaneswar, Co-Founder of SiliconScale Tech" width={900} height={1100} loading="lazy" />
               </span>
             </div>
             <div>
