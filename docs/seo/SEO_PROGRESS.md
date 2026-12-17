@@ -28,7 +28,11 @@ Last updated: 18 December 2026.
 - [x] Microsoft Clarity project `zuo4dl1b1e`; `VITE_CLARITY_ID` set in Vercel
 - [x] Keyword Planner ranges for India and US/UK/UAE/Australia added to KEYWORD_RESEARCH.md
 
+- [x] Social profiles aligned (18 Dec): new logo on Google, Instagram, X and LinkedIn; LinkedIn overview rewritten with verified proof points and 16 specialties; X renamed SiliconScale Tech with bio, location and website; Instagram bio rewritten. Same descriptor and credential line everywhere, matching the site's schema `sameAs`.
+
 ### Pending
+- [ ] Google account display name "Silicon Scale" → "SiliconScale Tech" (Google asked for a sign-in check)
+- [ ] Google Business Profile for Nellore (needs verification by Pavan)
 - [ ] GA4: star the four lead events as key events once they appear under Recent events (within 24 hours)
 - [ ] GA4 internal-traffic filter (optional)
 
