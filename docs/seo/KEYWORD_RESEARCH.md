@@ -9,10 +9,10 @@ Researched on 18 December 2026 for India (nationwide), Andhra Pradesh and Telang
 | Google Search Console (`sc-domain:siliconscale.dev`) | Our real queries, impressions, positions | **Verified.** 597 impressions since March 2026, all branded or irrelevant |
 | Google autocomplete (gl=in and gl=us) | Phrases people actually type, in order of popularity | **Verified as demand exists**; gives no volumes |
 | Live Google results (gl=in), 18 Dec 2026 | Who ranks, page types, SERP features | **Verified snapshot**; results move daily |
-| Google Keyword Planner | Monthly volume ranges, competition, top-of-page bid ranges | **Blocked.** The Google Ads account (796-857-9674) exists, but Keyword Planner opens only after a payments profile is added |
+| Google Keyword Planner (account 796-857-9674) | Monthly volume ranges, competition, top-of-page bid ranges | **Verified, pulled 18 Dec 2026** for Dec 2025–Nov 2026. India, and intl = US + UK + UAE + Australia combined. Ranges only (Google shows exact figures only to accounts running campaigns) |
 | Ahrefs or Semrush | Difficulty scores, backlink data | Not used (paid; not approved) |
 
-No volume, difficulty or CPC figure in this file is invented. Where a column says **KP**, the number is pending Keyword Planner. "Demand" is a relative signal from autocomplete (the phrase is suggested, and how high), not a volume. "Difficulty" is a judgement from the live results: who ranks, how strong those domains are, and whether the page type is one we can produce.
+No volume, difficulty or CPC figure in this file is invented. Volumes are Keyword Planner ranges; "too low to report" means Keyword Planner returned no figure. Bids are India top-of-page ranges, a proxy for how commercial a term is. "Demand" is a relative signal from autocomplete (the phrase is suggested, and how high), not a volume. "Difficulty" is a judgement from the live results: who ranks, how strong those domains are, and whether the page type is one we can produce.
 
 ## What the data says
 
@@ -32,49 +32,49 @@ Intent: C = commercial investigation, T = transactional (hire or buy), I = infor
 
 | Keyword | Market | Intent | Demand | Difficulty | Volume / CPC | Priority | Page |
 |---|---|---|---|---|---|---|---|
-| shopify website development cost in india | IN | C | Top suggestion | Medium: small agencies rank | KP | **1** | Guide: Shopify store cost in India |
-| shopify development cost / shopify store development cost | IN, US | C | Suggested | Medium | KP | **1** | Same guide (one page, avoid cannibalising) |
-| headless shopify development | IN, intl | C/T | Suggested | Medium | KP | **1** | /services/headless-shopify |
-| headless shopify agency / development services | IN, intl | T | Suggested | Medium-high | KP | **1** | /services/headless-shopify |
-| headless shopify examples | intl | I | Suggested | Medium | KP | 2 | Article with Plaam and Lavvi as worked examples |
-| shopify hydrogen vs liquid / is shopify headless | intl | I | Suggested | Medium | KP | 2 | Article: when headless is worth it |
-| shopify development company in india | IN | C/T | Suggested | **High**: Clutch, listicles | KP | 3 | /services/shopify-development + directory listings |
-| shopify agency india | IN | C/T | Suggested | High | KP | 3 | /services/shopify-development |
-| shopify website development company in [city] | IN | T | Delhi, Mumbai, Chennai, Gurgaon, Noida | High per city | KP | 3 | No city pages until we have local proof |
-| shopify developer hyderabad / shopify store developers hyderabad | Telangana | T | Suggested | Medium: Upwork, local firms | KP | 2 | /services/shopify-development (mention Hyderabad, AP) + Google Business Profile |
-| shopify store development services | IN | T | Suggested | Medium | KP | 2 | /services/shopify-development |
-| shopify conversion rate optimization services | IN, intl | T | Suggested | Medium | KP | 2 | /services/shopify-development section + case studies (14–17% conversion) |
-| shopify vs woocommerce / shopify vs shopdeck / shopify vs own website | IN | I/C | Suggested | Medium | KP | 2 | Comparison article for Indian D2C |
-| shopify maintenance / store management services | IN | T | (Shopify directory category "Ongoing website management") | Low-medium | KP | **1** | /store-ops (Store Ops plans) |
-| ecommerce website development cost in india | IN | C | Top suggestion | High | KP | 3 | Linked from the Shopify cost guide |
-| offshore shopify developers | US | T | Suggested | Medium | KP | 2 | /services/shopify-development (working with brands abroad) |
+| shopify website development cost in india | IN | C | Top suggestion | Medium: small agencies rank | IN 100–1K (bid ₹23–101) · intl 10–100 | **1** | Guide: Shopify store cost in India |
+| shopify development cost / shopify store development cost | IN, US | C | Suggested | Medium | IN 10–100 each · intl 10–100 each | **1** | Same guide (one page, avoid cannibalising) |
+| headless shopify development | IN, intl | C/T | Suggested | Medium | IN 10–100 · intl 10–100 | **1** | /services/headless-shopify |
+| headless shopify agency / development services | IN, intl | T | Suggested | Medium-high | agency: IN 10–100, intl 10–100; services: too low to report | **1** | /services/headless-shopify |
+| headless shopify examples | intl | I | Suggested | Medium | IN 10–100 · intl 10–100 | 2 | Article with Plaam and Lavvi as worked examples |
+| shopify hydrogen vs liquid / is shopify headless | intl | I | Suggested | Medium | IN 10–100 each · intl 10–100 each | 2 | Article: when headless is worth it |
+| shopify development company in india | IN | C/T | Suggested | **High**: Clutch, listicles | IN 100–1K (bid ₹38–247) · intl 10–100 | 3 | /services/shopify-development + directory listings |
+| shopify agency india | IN | C/T | Suggested | High | IN 100–1K (bid ₹45–246) · intl 10–100 | 3 | /services/shopify-development |
+| shopify website development company in [city] | IN | T | Delhi, Mumbai, Chennai, Gurgaon, Noida | High per city | Delhi: IN 10–100; Mumbai: too low | 3 | No city pages until we have local proof |
+| shopify developer hyderabad / shopify store developers hyderabad | Telangana | T | Suggested | Medium: Upwork, local firms | too low to report (both) | 2 | /services/shopify-development (mention Hyderabad, AP) + Google Business Profile |
+| shopify store development services | IN | T | Suggested | Medium | IN 100–1K (bid ₹34–246) · intl 100–1K | 2 | /services/shopify-development |
+| shopify conversion rate optimization services | IN, intl | T | Suggested | Medium | IN 10–100 · intl 10–100 | 2 | /services/shopify-development section + case studies (14–17% conversion) |
+| shopify vs woocommerce / shopify vs shopdeck / shopify vs own website | IN | I/C | Suggested | Medium | vs woocommerce: IN 100–1K, intl 100–1K; vs shopdeck: IN 10–100 | 2 | Comparison article for Indian D2C |
+| shopify maintenance / store management services | IN | T | (Shopify directory category "Ongoing website management") | Low-medium | maintenance services: IN 100–1K (bid ₹377–2,166, the highest here); management: IN 10–100 | **1** | /store-ops (Store Ops plans) |
+| ecommerce website development cost in india | IN | C | Top suggestion | High | IN 100–1K (bid ₹17–98) · intl 10–100 | 3 | Linked from the Shopify cost guide |
+| offshore shopify developers | US | T | Suggested | Medium | IN 10–100 · intl 10–100 | 2 | /services/shopify-development (working with brands abroad) |
 
 ### Custom platforms and web development
 
 | Keyword | Market | Intent | Demand | Difficulty | Volume / CPC | Priority | Page |
 |---|---|---|---|---|---|---|---|
-| custom web application development | IN, intl | T | Seed | High | KP | 3 | /services/custom-platforms |
-| website development company in nellore | AP | T | Only suggestion for "website developers in nellore" | **Low** | KP | **1** | Google Business Profile + About/Contact location copy |
-| website development company in vijayawada / website design company in vijayawada | AP | T | Suggested | Low | KP | 2 | Same, plus a mention on the custom platforms page |
-| booking platform development / home services app development | IN | T | (WorkMitra fit) | Medium | KP | 2 | /services/custom-platforms with the WorkMitra case study |
+| custom web application development | IN, intl | T | Seed | High | IN 100–1K (bid ₹42–256) · intl 100–1K | 3 | /services/custom-platforms |
+| website development company in nellore | AP | T | Only suggestion for "website developers in nellore" | **Low** | too low to report | **1** | Google Business Profile + About/Contact location copy |
+| website development company in vijayawada / website design company in vijayawada | AP | T | Suggested | Low | development: too low; design: IN 100–1K (bid ₹17–115) | 2 | Same, plus a mention on the custom platforms page |
+| booking platform development / home services app development | IN | T | (WorkMitra fit) | Medium | booking: too low; home services app: IN 100–1K | 2 | /services/custom-platforms with the WorkMitra case study |
 
 ### AI agents and automation
 
 | Keyword | Market | Intent | Demand | Difficulty | Volume / CPC | Priority | Page |
 |---|---|---|---|---|---|---|---|
-| ai automation agency in india | IN | C/T | Suggested | Medium | KP | **1** | /services/ai-agents |
-| whatsapp automation for business in india | IN | C/T | Suggested | Medium | KP | **1** | /services/ai-agents (WhatsApp agent section, live demo on home) |
-| whatsapp automation for small business | IN | I/C | Suggested | Medium | KP | 2 | Article: what a WhatsApp order agent does for a D2C store |
-| shopify ai agent / shopify ai agentic commerce | intl | I/C | Suggested | Medium | KP | 2 | Article + /services/ai-agents |
-| ai agent development company in india | IN | T | Suggested | **High**: IT firms, listicles | KP | 3 | /services/ai-agents |
-| business process automation / ai integration services | IN, intl | T | Seed | High | KP | 3 | /services/ai-agents |
+| ai automation agency in india | IN | C/T | Suggested | Medium | IN 100–1K (bid ₹30–109) · intl 10–100 | **1** | /services/ai-agents |
+| whatsapp automation for business in india | IN | C/T | Suggested | Medium | too low as phrased; "whatsapp automation for business" IN 100–1K, "whatsapp automation" IN 1K–10K | **1** | /services/ai-agents (WhatsApp agent section, live demo on home) |
+| whatsapp automation for small business | IN | I/C | Suggested | Medium | too low as phrased; "whatsapp business automation" IN 100–1K | 2 | Article: what a WhatsApp order agent does for a D2C store |
+| shopify ai agent / shopify ai agentic commerce | intl | I/C | Suggested | Medium | IN 10–100 (bid ₹38–156) · intl 100–1K | 2 | Article + /services/ai-agents |
+| ai agent development company in india | IN | T | Suggested | **High**: IT firms, listicles | IN 100–1K (bid ₹43–362) · intl 10–100 | 3 | /services/ai-agents |
+| business process automation / ai integration services | IN, intl | T | Seed | High | BPA: IN 100–1K, intl 1K–10K; AI integration: IN 100–1K, intl 100–1K | 3 | /services/ai-agents |
 
 ### UI/UX design
 
 | Keyword | Market | Intent | Demand | Difficulty | Volume / CPC | Priority | Page |
 |---|---|---|---|---|---|---|---|
-| e-commerce ui ux design | IN, intl | C | Seed | Medium | KP | 3 | Section of /services/headless-shopify, not its own page |
-| ui ux design agency / website design company | IN | T | Seed | High | KP | 3 | Not targeted: design is part of every build, not a standalone service we sell |
+| e-commerce ui ux design | IN, intl | C | Seed | Medium | IN 10–100 · intl 10–100 | 3 | Section of /services/headless-shopify, not its own page |
+| ui ux design agency / website design company | IN | T | Seed | High | not pulled (not targeted) | 3 | Not targeted: design is part of every build, not a standalone service we sell |
 
 ### Brand and people (protect first)
 
@@ -91,7 +91,16 @@ Intent: C = commercial investigation, T = transactional (hire or buy), I = infor
 - **"Website developer" and "website development company" without a niche qualifier**: very high competition, mostly low-budget buyers, poor fit for a commerce engineering studio.
 - **Mass "[service] in [city]" programmatic pages**: not until each page can carry real local proof.
 
+## What Keyword Planner changed (18 Dec 2026)
+
+- **The broad phrases carry the volume, not the long tails.** In India "shopify developer" (1K–10K), "shopify website development" (1K–10K), "shopify build website" (1K–10K) and "whatsapp automation" (1K–10K) dwarf the "in india" variants (100–1K). Target pages should use the broad phrase in the H1 and title and the India phrase in the body and FAQ.
+- **New India terms worth adding** (all 100–1K): shopify experts, shopify web developer, shopify website developer, shopify website design company, shopify website cost, shopify website prices, build shopify store, freelance shopify developer, whatsapp automation for business, whatsapp business automation.
+- **Store Ops has the most commercial term on the list.** "shopify maintenance services" (IN 100–1K) has a top-of-page bid of ₹377–2,166, about ten times anything else here. That supports a dedicated /store-ops page early.
+- **"Headless shopify" is a small niche** (10–100 in India and abroad). It stays a positioning term and a service page, not a traffic source.
+- **Local AP/Telangana terms are below Keyword Planner's threshold**, except "website design company in vijayawada" (100–1K). Local visibility comes from Google Business Profile, not pages.
+- **"silicon scale" gets 100–1K searches a month in India**, mostly people looking for the semiconductor term. Brand searches should use "SiliconScale Tech".
+
 ## Next data steps
 
-1. Add a payments profile in Google Ads (no charge without campaigns), then pull Keyword Planner ranges for every row marked KP, for India, Andhra Pradesh plus Telangana, US, UK, UAE and Australia. Replace "KP" with the range and note the date.
+1. Keyword Planner: pull Andhra Pradesh + Telangana separately once there is a local page to plan for, and refresh this file every quarter.
 2. Re-check Search Console monthly for new non-brand queries and promote them into this map.

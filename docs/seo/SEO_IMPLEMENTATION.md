@@ -54,10 +54,6 @@ See `ANALYTICS_SETUP.md`. GA4 previously loaded for every visitor without consen
 - No new runtime dependencies (`marked` and `puppeteer` were already in the project).
 - CLS: PageSpeed reported 0.14 on mobile, but a local trace shows ~0. Re-test with PageSpeed Insights after launch before changing anything.
 
-## Waiting on you
+## Account setup done 18 December 2026
 
-1. Vercel: make `siliconscale.dev` the primary domain and redirect `www` to it (308). All canonicals already point to the bare domain.
-2. Search Console: resubmit the sitemap and request indexing for /, /services, /work and /work/plaam.
-3. GA4 key events, GA4 ↔ Search Console link, data retention (see ANALYTICS_SETUP.md).
-4. Clarity project and `VITE_CLARITY_ID`.
-5. Google Ads payments profile (account 796-857-9674) to unlock Keyword Planner volumes. There's no charge without a campaign.
+Vercel primary domain and 308s, Search Console sitemap and indexing requests, GA4 retention and Search Console link, Clarity project and env var, Keyword Planner volumes. Still open: starring the four lead events as GA4 key events once GA4 lists them (within 24 hours of the first hits).

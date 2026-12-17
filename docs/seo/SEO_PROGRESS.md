@@ -26,11 +26,11 @@ Last updated: 18 December 2026.
 - [x] Search Console: new sitemap submitted; indexing requested for /, /services, /work, /work/plaam
 - [x] GA4: 14-month retention, linked to Search Console
 - [x] Microsoft Clarity project `zuo4dl1b1e`; `VITE_CLARITY_ID` set in Vercel
+- [x] Keyword Planner ranges for India and US/UK/UAE/Australia added to KEYWORD_RESEARCH.md
 
 ### Pending
 - [ ] GA4: star the four lead events as key events once they appear under Recent events (within 24 hours)
 - [ ] GA4 internal-traffic filter (optional)
-- [ ] Keyword Planner volumes (payments profile now added)
 
 ### Next (from the roadmap, starting about 4 January 2027)
 - [ ] `/services/headless-shopify` and `/services/shopify-development` pages
