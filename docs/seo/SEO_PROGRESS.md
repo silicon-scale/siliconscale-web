@@ -33,6 +33,8 @@ Last updated: 18 December 2026.
 - [x] Google account display name is now SiliconScale Tech; LinkedIn page button is "Visit website" (UTM-tagged); X birth date already private
 - [x] Google Business Profile created (18 Dec): SiliconScale Tech, Web Designer + Software company + E-commerce service, service areas Nellore / Andhra Pradesh / Telangana, address hidden, phone, UTM-tagged website, description, opening date May 2026. Not public until verified.
 
+- [x] Google Ads search campaign "Search | Shopify development | India" (18–28 Dec, ₹500 total, max ₹30 CPC, Search network only, India, 17 Shopify-hiring keywords, 27 negatives, lands on /services). Paid traffic: report it separately from organic.
+
 ### Pending
 - [ ] Google Business Profile: verify (mailing address + Google's video/postcard step), then add the logo and opening hours
 - [ ] GA4: star the four lead events as key events once they appear under Recent events (within 24 hours)
