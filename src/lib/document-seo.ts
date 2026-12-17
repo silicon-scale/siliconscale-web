@@ -80,7 +80,7 @@ function applyPageMeta(meta: PageSeoMeta): void {
   upsertMeta("property", "og:image", image)
   upsertMeta("property", "og:image:width", "1200")
   upsertMeta("property", "og:image:height", "630")
-  upsertMeta("property", "og:site_name", "SiliconScale")
+  upsertMeta("property", "og:site_name", "SiliconScale Tech")
 
   upsertMeta("name", "twitter:card", "summary_large_image")
   upsertMeta("name", "twitter:title", meta.title)
