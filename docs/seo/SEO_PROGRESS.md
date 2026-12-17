@@ -20,16 +20,17 @@ Last updated: 18 December 2026.
 - [x] Counter values in HTML, content image alt text, llms.txt
 - [x] Analytics setup and implementation docs
 
-### Needs your approval
-- [ ] Merge `seo/foundation` to main (production deploy)
-- [ ] Vercel: siliconscale.dev primary, www → 308
-- [ ] Search Console: resubmit sitemap, request indexing
-- [ ] GA4: mark key events, link Search Console, 14-month retention, internal traffic filter
-- [ ] Microsoft Clarity: create project, set `VITE_CLARITY_ID`
+### Done on 18 December 2026 (live)
+- [x] `seo/foundation` merged to main and deployed; live checks pass (server HTML on every page, blog from the database, 404 on unknown URLs, banner shows)
+- [x] Vercel: siliconscale.dev is primary; www and http redirect with 308
+- [x] Search Console: new sitemap submitted; indexing requested for /, /services, /work, /work/plaam
+- [x] GA4: 14-month retention, linked to Search Console
+- [x] Microsoft Clarity project `zuo4dl1b1e`; `VITE_CLARITY_ID` set in Vercel
 
-### Blocked
-- [ ] Keyword volumes: Google Ads payments profile needed (you must add it yourself)
-- [ ] Verifying the Vercel preview in a browser: preview links need a Vercel login, and Chrome isn't signed in to Vercel. The middleware was tested locally instead; blog rendering needs the live database and is checked after merge.
+### Pending
+- [ ] GA4: star the four lead events as key events once they appear under Recent events (within 24 hours)
+- [ ] GA4 internal-traffic filter (optional)
+- [ ] Keyword Planner volumes (payments profile now added)
 
 ### Next (from the roadmap, starting about 4 January 2027)
 - [ ] `/services/headless-shopify` and `/services/shopify-development` pages

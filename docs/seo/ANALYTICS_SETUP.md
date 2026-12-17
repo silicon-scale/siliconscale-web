@@ -7,7 +7,7 @@ Last updated: 18 December 2026. Branch `seo/foundation`.
 | Tool | ID | Loads when | Purpose |
 |---|---|---|---|
 | Google Analytics 4 | `G-4HEME52XWZ` | Only after the visitor accepts analytics | Traffic, sources, pages, events, conversions |
-| Microsoft Clarity | `VITE_CLARITY_ID` (not created yet) | Only after consent, and only once the env var is set | Heatmaps, session replays, rage clicks |
+| Microsoft Clarity | `zuo4dl1b1e` (project "SiliconScale Tech website", siliconscale@gmail.com; Vercel env `VITE_CLARITY_ID`) | Only after consent | Heatmaps, session replays, rage clicks |
 | Google Search Console | Domain property, siliconscale@gmail.com | Not a script | Search queries, indexing, sitemaps |
 
 Both scripts load only on `siliconscale.dev` / `www.siliconscale.dev` production builds. Previews and localhost never send data.
@@ -38,14 +38,15 @@ Tested on a simulated production host (18 Dec 2026): first visit sends nothing; 
 
 `link_location` is the nearest `data-track-zone`, else `header`/`footer`/`nav`, else the section's id. No names, emails, phone numbers or message text are ever sent.
 
-## Account steps still to do (each needs your OK)
+## Account setup (18 December 2026)
 
-1. **GA4 → Admin → Events → mark as key event:** `generate_lead`, `whatsapp_click`, `email_click`, `phone_click`. They only appear in the list after each fires once in production.
-2. **GA4 → Admin → Product links → Search Console:** link the siliconscale.dev property so Search Console queries show in GA4.
-3. **GA4 → Admin → Data retention:** raise event data retention from 2 to 14 months (free).
-4. **GA4 → Admin → Data filters:** add an internal-traffic filter for your own IP so your visits don't count.
-5. **Microsoft Clarity:** create a free project for siliconscale.dev at clarity.microsoft.com, turn on *Cookie consent required*, copy the project ID, then add `VITE_CLARITY_ID` to Vercel (Production) and redeploy.
-6. **Search Console:** after the domain change, resubmit `https://siliconscale.dev/sitemap.xml`.
+- [x] GA4 event data retention raised from 2 to 14 months.
+- [x] GA4 linked to Search Console (sc-domain:siliconscale.dev ↔ Silicon Scale web stream).
+- [x] One test hit of each lead event sent from the live site (parameters `setup_test`) so GA4 lists them. Ignore that one lead on 18 Dec in reports.
+- [ ] Mark `generate_lead`, `whatsapp_click`, `email_click`, `phone_click` as key events: Admin → Events → Recent events → star. GA4 lists new events there up to 24 hours after they first arrive.
+- [ ] Internal-traffic filter for your own IP (optional; needs your IP address).
+- [x] Microsoft Clarity project created; `VITE_CLARITY_ID` set in Vercel (Production).
+- [x] Search Console: `https://siliconscale.dev/sitemap.xml` submitted; indexing requested for /, /services, /work, /work/plaam.
 
 ## Custom dimensions (optional, after a month of data)
 
