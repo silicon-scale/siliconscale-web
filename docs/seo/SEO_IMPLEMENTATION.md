@@ -50,7 +50,7 @@ See `ANALYTICS_SETUP.md`. GA4 previously loaded for every visitor without consen
 
 ## Not changed, deliberately
 
-- No visual design changes besides the cookie banner (bottom-right on desktop, full-width bottom sheet on mobile, Sora, brand colours, equal-size Accept and Reject).
+- No visual design changes besides the cookie banner (bottom-right on desktop, full-width bottom sheet on mobile, Sora, brand colours, equal-size "Accept all" and "Necessary only").
 - No new runtime dependencies (`marked` and `puppeteer` were already in the project).
 - CLS: PageSpeed reported 0.14 on mobile, but a local trace shows ~0. Re-test with PageSpeed Insights after launch before changing anything.
 

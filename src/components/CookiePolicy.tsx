@@ -13,8 +13,9 @@ export default function CookiePolicy() {
 
       <h2>1. Our approach</h2>
       <p>
-        Analytics cookies are off until you accept them. When you first visit, a banner asks whether you allow
-        analytics; you can accept, reject or choose in Settings, and rejecting is as easy as accepting. Until you
+        Analytics cookies are off until you accept them. When you first visit, a banner offers <strong>Accept all</strong>{' '}
+        or <strong>Necessary only</strong>, with Settings to choose each category; choosing necessary only is as easy as
+        accepting. Until you
         accept, Google Analytics and Microsoft Clarity are not loaded and set no cookies. We use Google Consent Mode
         so Google's tags follow your choice.
       </p>

@@ -15,7 +15,7 @@ Both scripts load only on `siliconscale.dev` / `www.siliconscale.dev` production
 ## Consent (Google Consent Mode v2, basic mode)
 
 1. `index.html` sets the consent defaults before anything else: `analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization` = denied; `functionality_storage`, `security_storage` = granted.
-2. No Google or Microsoft script is fetched until the visitor clicks **Accept analytics** (or turns Analytics on in Settings).
+2. No Google or Microsoft script is fetched until the visitor clicks **Accept all** (or turns Analytics on in Settings).
 3. On accept, `loadAnalytics()` in `src/lib/consent.ts` updates consent to granted, injects `gtag.js`, sends one `page_view`, and loads Clarity with `clarity('consent')`.
 4. The choice is stored in localStorage `ss-consent` as `{v: 1, analytics, at}`. Returning visitors who accepted get GA4 configured in the inline head script, before the first page view.
 5. **Withdraw**: footer → *Cookie settings* → turn Analytics off → Save. Consent goes to denied, `_ga*`, `_clck`, `_clsk` cookies are deleted and the page reloads without the scripts.
@@ -23,7 +23,7 @@ Both scripts load only on `siliconscale.dev` / `www.siliconscale.dev` production
 
 Basic mode means visitors who decline send nothing at all, so GA4 will show fewer sessions than before (the old tag ran for everyone). Expect the drop when this goes live; it is not lost traffic.
 
-Tested on a simulated production host (18 Dec 2026): first visit sends nothing; Reject sends nothing; Accept loads gtag.js and sends exactly one page_view; return visit loads it again with one page_view; withdrawing clears cookies.
+Tested on a simulated production host (18 Dec 2026): first visit sends nothing; "Necessary only" sends nothing; "Accept all" loads gtag.js and sends exactly one page_view; return visit loads it again with one page_view; withdrawing clears cookies.
 
 ## Events
 

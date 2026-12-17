@@ -6,7 +6,7 @@ import { hasAnalyticsConsent, onConsentUiRequest, readConsent, saveConsent } fro
 import './home/home.css'
 
 /**
- * Cookie banner. Accept and Reject carry equal weight (no dark patterns);
+ * Cookie banner. Accept all and Necessary only carry equal weight (no dark patterns);
  * Settings shows the one optional category. Shown on the first visit and
  * whenever the footer's "Cookie settings" asks for it.
  */
@@ -54,8 +54,8 @@ export function ConsentBanner() {
         Cookies on siliconscale.dev
       </p>
       <p className="cb-text">
-        We'd like to use analytics cookies (Google Analytics and Microsoft Clarity) to see which pages help and what to
-        improve. They load only if you accept. <Link to="/cookies" className={`cb-link ${FOCUS_RING}`}>Cookie policy</Link>
+        Necessary cookies keep the site working. With your OK we'd also use analytics cookies (Google Analytics and
+        Microsoft Clarity) to see which pages help and what to improve. <Link to="/cookies" className={`cb-link ${FOCUS_RING}`}>Cookie policy</Link>
       </p>
 
       {detail && (
@@ -94,16 +94,16 @@ export function ConsentBanner() {
               Save choices
             </button>
             <button type="button" className={`cb-btn ${FOCUS_RING}`} onClick={() => decide(false)}>
-              Reject all
+              Necessary only
             </button>
           </>
         ) : (
           <>
             <button type="button" className={`cb-btn cb-btn--ink ${FOCUS_RING}`} onClick={() => decide(true)}>
-              Accept analytics
+              Accept all
             </button>
             <button type="button" className={`cb-btn ${FOCUS_RING}`} onClick={() => decide(false)}>
-              Reject
+              Necessary only
             </button>
             <button type="button" className={`cb-more ${FOCUS_RING}`} onClick={() => setDetail(true)}>
               Settings
