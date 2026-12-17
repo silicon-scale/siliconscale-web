@@ -30,9 +30,11 @@ Last updated: 18 December 2026.
 
 - [x] Social profiles aligned (18 Dec): new logo on Google, Instagram, X and LinkedIn; LinkedIn overview rewritten with verified proof points and 16 specialties; X renamed SiliconScale Tech with bio, location and website; Instagram bio rewritten. Same descriptor and credential line everywhere, matching the site's schema `sameAs`.
 
+- [x] Google account display name is now SiliconScale Tech; LinkedIn page button is "Visit website" (UTM-tagged); X birth date already private
+- [x] Google Business Profile created (18 Dec): SiliconScale Tech, Web Designer + Software company + E-commerce service, service areas Nellore / Andhra Pradesh / Telangana, address hidden, phone, UTM-tagged website, description, opening date May 2026. Not public until verified.
+
 ### Pending
-- [ ] Google account display name "Silicon Scale" → "SiliconScale Tech" (Google asked for a sign-in check)
-- [ ] Google Business Profile for Nellore (needs verification by Pavan)
+- [ ] Google Business Profile: verify (mailing address + Google's video/postcard step), then add the logo and opening hours
 - [ ] GA4: star the four lead events as key events once they appear under Recent events (within 24 hours)
 - [ ] GA4 internal-traffic filter (optional)
 
