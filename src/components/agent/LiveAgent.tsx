@@ -51,15 +51,16 @@ function newSession(): string {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
 }
 
-function storedSession(): string {
+/** The visitor's chat for this tab, and whether it was already going. */
+function storedSession(): { sid: string; existing: boolean } {
   try {
     const s = sessionStorage.getItem(SESSION_KEY)
-    if (s && /^[a-f0-9]{32}$/.test(s)) return s
+    if (s && /^[a-f0-9]{32}$/.test(s)) return { sid: s, existing: true }
     const fresh = newSession()
     sessionStorage.setItem(SESSION_KEY, fresh)
-    return fresh
+    return { sid: fresh, existing: false }
   } catch {
-    return newSession()
+    return { sid: newSession(), existing: false }
   }
 }
 
@@ -153,12 +154,14 @@ export function LiveAgent({ id = 'live-agent' }: { id?: string }) {
   }, [])
 
   const start = useCallback(
-    (sid: string) => {
+    (sid: string, existing: boolean) => {
       last.current = 0
       setMsgs([])
       setSteps([])
       setSession(sid)
-      // Pick up a chat that was going before a reload.
+      // Pick up a chat that was going before a reload or on another page.
+      // A new visitor has nothing to fetch, so the server isn't called.
+      if (!existing) return
       fetch(`${API}/webchat/${STORE}?session=${sid}&after=0`)
         .then((r) => (r.ok ? r.json() : { items: [] }))
         .then((d: { items?: Item[] }) => absorb(d.items ?? []))
@@ -167,7 +170,10 @@ export function LiveAgent({ id = 'live-agent' }: { id?: string }) {
     [absorb],
   )
 
-  useEffect(() => start(storedSession()), [start])
+  useEffect(() => {
+    const { sid, existing } = storedSession()
+    start(sid, existing)
+  }, [start])
 
   const reset = () => {
     const sid = newSession()
@@ -176,7 +182,7 @@ export function LiveAgent({ id = 'live-agent' }: { id?: string }) {
     } catch {
       // Private mode: the chat just won't survive a reload.
     }
-    start(sid)
+    start(sid, false)
     setDraft('')
     trackEvent('agent_live_reset')
   }
