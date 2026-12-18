@@ -107,10 +107,18 @@ async function loadShellHtml(request: Request): Promise<string | null> {
         accept: "text/html",
         // Hint for platforms that skip middleware on subrequests
         "x-middleware-subrequest": "true",
+        // Protected preview deployments need the visitor's Vercel sign-in
+        // cookie, or this fetch returns Vercel's login page instead of ours.
+        ...(request.headers.get("cookie")
+          ? { cookie: request.headers.get("cookie") as string }
+          : {}),
       },
     })
     if (!htmlResponse.ok) return null
-    return await htmlResponse.text()
+    const html = await htmlResponse.text()
+    // Anything that isn't our app shell (a login or error page) falls back
+    // to a plain rewrite, which always serves the real index.html.
+    return html.includes('id="root"') ? html : null
   } catch {
     return null
   }
