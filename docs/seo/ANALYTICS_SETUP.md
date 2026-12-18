@@ -30,11 +30,11 @@ Tested on a simulated production host (18 Dec 2026): first visit sends nothing; 
 | Event | Fires when | Parameters | Key event? |
 |---|---|---|---|
 | `page_view` | Each route change (SPA) | `page_location`, `page_path`, `page_title` | No |
-| `generate_lead` | Home contact form or final CTA form sent successfully | `form`, `service`, `budget` | **Yes (to mark)** |
+| `generate_lead` | Home contact form or final CTA form sent successfully | `form`, `service`, `budget` | **Yes** |
 | `contact_form_submit` | Same moment (kept for continuity with old reports) | `form` | No |
-| `whatsapp_click` | Any link to wa.me / whatsapp.com | `link_location`, `page_path`, `link_url` | **Yes (to mark)** |
-| `email_click` | Any `mailto:` link | `link_location`, `page_path` | **Yes (to mark)** |
-| `phone_click` | Any `tel:` link | `link_location`, `page_path` | **Yes (to mark)** |
+| `whatsapp_click` | Any link to wa.me / whatsapp.com | `link_location`, `page_path`, `link_url` | **Yes** |
+| `email_click` | Any `mailto:` link | `link_location`, `page_path` | **Yes** |
+| `phone_click` | Any `tel:` link | `link_location`, `page_path` | **Yes** |
 
 `link_location` is the nearest `data-track-zone`, else `header`/`footer`/`nav`, else the section's id. No names, emails, phone numbers or message text are ever sent.
 
@@ -43,7 +43,7 @@ Tested on a simulated production host (18 Dec 2026): first visit sends nothing; 
 - [x] GA4 event data retention raised from 2 to 14 months.
 - [x] GA4 linked to Search Console (sc-domain:siliconscale.dev ↔ Silicon Scale web stream).
 - [x] One test hit of each lead event sent from the live site (parameters `setup_test`) so GA4 lists them. Ignore that one lead on 18 Dec in reports.
-- [ ] Mark `generate_lead`, `whatsapp_click`, `email_click`, `phone_click` as key events: Admin → Events → Recent events → star. GA4 lists new events there up to 24 hours after they first arrive.
+- [x] `generate_lead`, `whatsapp_click`, `email_click`, `phone_click` are key events (set 18 Dec 2026 under Admin → Events → Create event → Create with code, no default value, once per event). They show "No stream data detected" until the first real lead or click.
 - [ ] Internal-traffic filter for your own IP (optional; needs your IP address).
 - [x] Microsoft Clarity project created; `VITE_CLARITY_ID` set in Vercel (Production).
 - [x] Search Console: `https://siliconscale.dev/sitemap.xml` submitted; indexing requested for /, /services, /work, /work/plaam.

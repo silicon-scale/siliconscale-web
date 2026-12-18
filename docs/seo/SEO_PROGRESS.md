@@ -37,7 +37,7 @@ Last updated: 18 December 2026.
 
 ### Pending
 - [ ] Google Business Profile: verify (mailing address + Google's video/postcard step), then add the logo and opening hours
-- [ ] GA4: star the four lead events as key events once they appear under Recent events (within 24 hours)
+- [x] GA4: generate_lead, whatsapp_click, email_click and phone_click set as key events (18 Dec 2026, no default value, counted once per event). None had fired yet, so they were created by name; web stream URL changed to https://siliconscale.dev
 - [ ] GA4 internal-traffic filter (optional)
 
 ### Next (from the roadmap, starting about 4 January 2027)
