@@ -25,6 +25,7 @@ const CookiePolicy = lazy(() => import("./components/CookiePolicy"))
 const TermsOfService = lazy(() => import("./components/TermsOfService"))
 const ServicesPage = lazy(() => import("./components/ServicesPage"))
 const ToolStack = lazy(() => import("./components/ToolStack"))
+const WhatsAppAgentPage = lazy(() => import("./components/agent/WhatsAppAgentPage"))
 const NotFound = lazy(() => import("./pages/NotFound"))
 const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"))
 const AdminPosts = lazy(() => import("./pages/admin/AdminPosts"))
@@ -226,6 +227,14 @@ function AppContent() {
                 element={
                   <LazyRoute>
                     <ServicesPage />
+                  </LazyRoute>
+                }
+              />
+              <Route
+                path="/whatsapp-agent"
+                element={
+                  <LazyRoute>
+                    <WhatsAppAgentPage />
                   </LazyRoute>
                 }
               />

@@ -71,6 +71,13 @@ export const STATIC_ROUTE_SEO: Record<string, Omit<PageSeoMeta, "canonicalPath">
       "Meet Pavan Sohith, Founder & CEO of SiliconScale Tech, and the team that designs, ships, and owns the systems your business runs on.",
     ogType: "website",
   },
+  "/whatsapp-agent": {
+    path: "/whatsapp-agent",
+    title: "WhatsApp Ordering Agent: Live Demo | SiliconScale",
+    description:
+      "Chat with our WhatsApp ordering agent on a demo Shopify store: catalogue, photos, live stock, Razorpay payment and order status, in Telugu too.",
+    ogType: "website",
+  },
   "/tool-stack": {
     path: "/tool-stack",
     title: "Tool Stack — SiliconScale",
@@ -339,6 +346,7 @@ function staticPageJsonLd(
     "/contact": "Contact",
     "/team": "Team",
     "/tool-stack": "Tool stack",
+    "/whatsapp-agent": "WhatsApp agent demo",
     "/privacy": "Privacy policy",
     "/cookies": "Cookie policy",
     "/terms": "Terms of service",

@@ -50,6 +50,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       "/blog": "0.8",
       "/team": "0.6",
       "/tool-stack": "0.5",
+      "/whatsapp-agent": "0.7",
       "/privacy": "0.3",
       "/terms": "0.3",
     }

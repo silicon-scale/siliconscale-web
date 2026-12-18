@@ -438,8 +438,8 @@ export function AgentDemo({ id = 'agent-demo' }: { id?: string }) {
               ) : null}
               <div className="ad-log-foot">
                 <p>Demo store with sample answers. A real agent is connected to your own stock, payments and orders.</p>
-                <CtaButton to="/contact?service=ai-agents" size="sm" primary={false}>
-                  Get an agent like this
+                <CtaButton to="/whatsapp-agent" size="sm" primary={false} onClick={() => trackEvent('cta_click', { location: 'agent_demo_live' })}>
+                  Try the live agent
                 </CtaButton>
               </div>
             </aside>

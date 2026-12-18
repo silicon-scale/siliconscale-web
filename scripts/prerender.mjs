@@ -23,6 +23,7 @@ const ROUTES = [
   "/contact",
   "/team",
   "/tool-stack",
+  "/whatsapp-agent",
   "/privacy",
   "/terms",
   "/cookies",
