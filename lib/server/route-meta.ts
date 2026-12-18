@@ -2,7 +2,7 @@ import { getSiteUrl } from "./site.js"
 
 /** Default Open Graph / Twitter share image (1200×630). */
 export function defaultOgImage(siteUrl = getSiteUrl()): string {
-  return `${siteUrl}/og-image.png`
+  return `${siteUrl}/og/siliconscale.png`
 }
 
 export interface PageSeoMeta {
@@ -21,7 +21,14 @@ export interface PageSeoMeta {
 }
 
 /** Static public routes — titles ≤60, descriptions ≤160. */
-export const STATIC_ROUTE_SEO: Record<string, Omit<PageSeoMeta, "canonicalPath"> & { path: string }> = {
+export const STATIC_ROUTE_SEO: Record<
+  string,
+  Omit<PageSeoMeta, "canonicalPath" | "ogImage"> & {
+    path: string
+    /** Share image for this page, as a path under the site (1200×630). */
+    ogImagePath?: string
+  }
+> = {
   "/": {
     path: "/",
     title: "SiliconScale Tech | Headless Shopify, Platforms & AI Agents",
@@ -77,6 +84,7 @@ export const STATIC_ROUTE_SEO: Record<string, Omit<PageSeoMeta, "canonicalPath">
     description:
       "Chat with our WhatsApp ordering agent on a demo Shopify store: catalogue, photos, live stock, Razorpay payment and order status, in Telugu too.",
     ogType: "website",
+    ogImagePath: "/og/whatsapp-agent.png",
   },
   "/tool-stack": {
     path: "/tool-stack",
@@ -207,7 +215,7 @@ export function organizationJsonLd(siteUrl = getSiteUrl()) {
     slogan: "We build software that sells.",
     url: `${siteUrl}/`,
     logo: `${siteUrl}/android-chrome-512x512.png`,
-    image: `${siteUrl}/og-image.png`,
+    image: defaultOgImage(siteUrl),
     email: "contact@siliconscale.dev",
     foundingDate: "2026-05-29",
     priceRange: "₹₹",
@@ -325,7 +333,7 @@ export function resolveStaticPageSeo(pathname: string, siteUrl = getSiteUrl()): 
     description: entry.description,
     canonicalPath: entry.path,
     ogType: entry.ogType ?? "website",
-    ogImage: defaultOgImage(siteUrl),
+    ogImage: entry.ogImagePath ? `${siteUrl}${entry.ogImagePath}` : defaultOgImage(siteUrl),
     jsonLd: staticPageJsonLd(path, entry, siteUrl),
   }
 }

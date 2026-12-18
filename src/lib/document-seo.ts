@@ -4,7 +4,7 @@ import {
 } from "@/data/seo-routes"
 
 const SITE_URL = "https://siliconscale.dev"
-const DEFAULT_OG = `${SITE_URL}/og-image.png`
+const DEFAULT_OG = `${SITE_URL}/og/siliconscale.png`
 
 type PageSeoMeta = {
   title: string
@@ -141,7 +141,7 @@ export function syncDocumentSeoForPath(pathname: string): void {
       description: staticEntry.description,
       canonicalPath: staticEntry.path,
       ogType: staticEntry.ogType ?? "website",
-      ogImage: DEFAULT_OG,
+      ogImage: staticEntry.ogImagePath ? `${SITE_URL}${staticEntry.ogImagePath}` : DEFAULT_OG,
     })
   }
 }
