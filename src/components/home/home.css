@@ -3475,10 +3475,18 @@ a.sp-proof-a:hover { transform: translateX(4px); box-shadow: 0 0 0 1px #8fabd4; 
 .bp-prose pre { padding: 1.25rem 1.4rem; border-radius: 18px; background: #0b1220; color: #e6ebf2; overflow-x: auto; font-size: 0.88rem; line-height: 1.7; }
 .bp-prose pre code { padding: 0; background: none; color: inherit; }
 .bp-prose img { border-radius: 18px; box-shadow: 0 0 0 1px rgba(11, 18, 32, 0.06); }
+.bp-prose figure { margin-block: 2.4em; }
+.bp-prose figure img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 0 0 1px rgba(11, 18, 32, 0.06), 0 40px 70px -50px rgba(11, 18, 32, 0.45); }
+@media (min-width: 1280px) { .bp-prose figure { margin-inline: -3rem; } }
+.bp-prose figcaption { display: flex; gap: 0.6rem; align-items: baseline; margin-top: 0.9rem; font-size: 0.86rem; line-height: 1.5; color: #6b7583; }
+.bp-prose figcaption::before { content: ''; flex: none; width: 0.6rem; height: 0.42rem; border-radius: 0.1rem; background: #8fabd4; transform: skewX(-14deg) translateY(-0.05rem); }
 .bp-prose hr { border: 0; height: 1px; background: #d9dfe7; margin-block: 2.5em; }
-.bp-prose table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-.bp-prose th, .bp-prose td { padding: 0.6rem 0.75rem; border-bottom: 1px solid #d9dfe7; text-align: left; }
-.bp-prose th { font-weight: 600; color: #0b1220; }
+.bp-prose .bp-table { overflow-x: auto; background: #ffffff; border-radius: 18px; box-shadow: 0 0 0 1px #d9dfe7; }
+.bp-prose table { width: 100%; min-width: 32rem; border-collapse: collapse; font-size: 0.92rem; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.bp-prose th, .bp-prose td { padding: 0.8rem 1rem; border-bottom: 1px solid #e3e8ef; text-align: left; vertical-align: top; }
+.bp-prose th { font-weight: 600; font-size: 0.82rem; color: #4b5563; background: #f4f6f9; }
+.bp-prose tbody tr:last-child td { border-bottom: 0; }
+.bp-prose td strong { color: #0b1220; }
 
 .bp-end { margin-top: 3.5rem; padding: 1.75rem; border-radius: 24px; background: #ffffff; box-shadow: 0 0 0 1px rgba(11, 18, 32, 0.05); }
 .bp-end-mark { display: flex; gap: 0.2rem; }

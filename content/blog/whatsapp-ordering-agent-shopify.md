@@ -1,4 +1,6 @@
 ---
+date: 2026-12-19 09:45
+cover: /blog/whatsapp-ordering-agent-shopify/cover-whatsapp.jpg
 slug: whatsapp-ordering-agent-shopify
 title: How a WhatsApp ordering agent takes an order on Shopify, step by step
 excerpt: Many Indian customers would rather message than browse. Here is how our WhatsApp agent answers them, takes the order, collects payment and records it in Shopify.
@@ -12,6 +14,8 @@ A lot of Indian shoppers would rather send a WhatsApp message than browse a webs
 Plaam, a craft and jewellery store we work with, started exactly there: every order came through WhatsApp, and the team could not keep up. We built them a website. Then we built something for the customers who still want to order in the chat: a WhatsApp agent that answers, takes the order and gets paid, without anyone typing.
 
 Here is what happens in a conversation, step by step.
+
+<figure><img src="/blog/whatsapp-ordering-agent-shopify/agent-flow.webp" alt="Flow diagram: customer messages on WhatsApp, the agent picks the next step, checks Shopify, sends a Razorpay link, and the paid order is created in Shopify. The store team can take over any chat." width="1600" height="815" loading="lazy" decoding="async"><figcaption>Behind one conversation: WhatsApp, Shopify, Razorpay and the order.</figcaption></figure>
 
 ## 1. The customer says hi and gets the catalogue
 

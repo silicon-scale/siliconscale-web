@@ -47,6 +47,7 @@ function renderPost(content: string): { html: string; headings: Heading[] } {
   } catch {
     return { html: '<p>Unable to render this post.</p>', headings }
   }
+  html = html.replace(/<table>/g, '<div class="bp-table"><table>').replace(/<\/table>/g, '</table></div>')
   html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, inner: string) => {
     let id = slugify(inner)
     while (used.has(id)) id += '-2'

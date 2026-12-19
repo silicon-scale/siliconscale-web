@@ -11,6 +11,7 @@ import {
   resolveStaticPageSeo,
 } from "./lib/server/route-meta.js"
 import { getSiteUrl } from "./lib/server/site.js"
+import { STATIC_POSTS, mergePublished, staticPostBySlug } from "./lib/server/static-posts.js"
 import {
   NOT_FOUND_CONTENT,
   injectPrerender,
@@ -39,8 +40,9 @@ function getDatabaseUrl(): string | null {
 }
 
 async function fetchPublishedSeo(slug: string): Promise<BlogSeoFields | null> {
+  const repoPost = staticPostBySlug(slug)
   const databaseUrl = getDatabaseUrl()
-  if (!databaseUrl) return null
+  if (!databaseUrl) return repoPost
 
   const sql = neon(databaseUrl)
   const rows = await sql`
@@ -61,7 +63,7 @@ async function fetchPublishedSeo(slug: string): Promise<BlogSeoFields | null> {
     LIMIT 1
   `
 
-  if (!rows.length) return null
+  if (!rows.length) return repoPost
   const row = rows[0] as Record<string, unknown>
   return {
     slug: String(row.slug),
@@ -78,20 +80,33 @@ async function fetchPublishedSeo(slug: string): Promise<BlogSeoFields | null> {
 }
 
 async function fetchPublishedList(): Promise<{ slug: string; title: string; excerpt: string }[] | null> {
+  const repoPosts = STATIC_POSTS.map((p) => ({ slug: p.slug, title: p.title, excerpt: p.excerpt, published_at: p.published_at }))
   const databaseUrl = getDatabaseUrl()
-  if (!databaseUrl) return null
-  const sql = neon(databaseUrl)
-  const rows = await sql`
-    SELECT slug, title, excerpt
-    FROM posts
-    WHERE status = 'published'
-    ORDER BY published_at DESC NULLS LAST
-    LIMIT 100
-  `
-  return rows.map((r) => {
-    const row = r as Record<string, unknown>
-    return { slug: String(row.slug), title: String(row.title), excerpt: String(row.excerpt ?? "") }
-  })
+  let dbPosts: typeof repoPosts = []
+  if (databaseUrl) {
+    try {
+      const sql = neon(databaseUrl)
+      const rows = await sql`
+        SELECT slug, title, excerpt, published_at
+        FROM posts
+        WHERE status = 'published'
+        ORDER BY published_at DESC NULLS LAST
+        LIMIT 100
+      `
+      dbPosts = rows.map((r) => {
+        const row = r as Record<string, unknown>
+        return {
+          slug: String(row.slug),
+          title: String(row.title),
+          excerpt: String(row.excerpt ?? ""),
+          published_at: row.published_at ? new Date(String(row.published_at)).toISOString() : null,
+        }
+      })
+    } catch (error) {
+      console.error("[middleware] blog list from database failed", error)
+    }
+  }
+  return mergePublished(dbPosts, repoPosts).map(({ slug, title, excerpt }) => ({ slug, title, excerpt }))
 }
 
 /**
@@ -194,8 +209,7 @@ export default async function middleware(request: Request): Promise<Response> {
     if (blogMatch) {
       const slug = decodeURIComponent(blogMatch[1])
       if (!slug || slug.includes(".")) return notFound(request)
-      if (!getDatabaseUrl()) return spaFallback(request)
-      const post = await fetchPublishedSeo(slug)
+      const post = await fetchPublishedSeo(slug).catch(() => staticPostBySlug(slug))
       if (!post) return notFound(request)
       const shell = await loadShellHtml(request)
       if (!shell) return spaFallback(request)

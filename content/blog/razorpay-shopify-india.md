@@ -1,4 +1,6 @@
 ---
+date: 2026-12-19 09:15
+cover: /blog/razorpay-shopify-india/cover-razorpay.jpg
 slug: razorpay-shopify-india
 title: "Razorpay on Shopify in India: fees, setup and checks before launch"
 excerpt: Why Indian Shopify stores need a payment provider like Razorpay, what it costs per order, how to connect it, and the tests we run before a store takes real money.
@@ -22,6 +24,8 @@ Two fees apply to each online payment:
 
 On a ₹1,000 order on Shopify Basic, that is ₹23.60 to Razorpay (including GST) and ₹20 to Shopify: about ₹43.60, before GST on Shopify's fee. Razorpay charges no setup fee and no yearly fee on its standard plan.
 
+<figure><img src="/blog/razorpay-shopify-india/fees-plans.webp" alt="Bar chart of fees on a ₹1,000 online order: ₹43.60 on Shopify Basic, ₹33.60 on Grow and ₹29.60 on Advanced. Razorpay’s ₹23.60 is the same on every plan." width="1600" height="815" loading="lazy" decoding="async"><figcaption>Fees on a ₹1,000 online order by Shopify plan, before GST on Shopify’s fee.</figcaption></figure>
+
 New Razorpay accounts activated from 1 July 2026 get a welcome offer: no platform fee on eligible domestic payments for 90 days or the first ₹5 lakh of sales, whichever comes first. GST still applies. For the full cost of running a store, see [What a Shopify store costs in India in 2026](/blog/shopify-store-cost-india).
 
 ## Connecting Razorpay to Shopify
@@ -40,6 +44,9 @@ Many Indian buyers still choose cash on delivery, especially on a first order. S
 - **A check.** A quick confirmation call or message before shipping COD orders cuts returns.
 
 ## The checks we run before launch
+
+
+<figure><img src="/blog/razorpay-shopify-india/checklist.webp" alt="The six checks before launch: test each payment method, fail one on purpose, check the order in Shopify, refund a test order, read the confirmations, go live with one real order." width="1600" height="684" loading="lazy" decoding="async"><figcaption>The six checks, in order.</figcaption></figure>
 
 1. **A test payment** for each method you will accept: UPI, a card and netbanking, in test mode.
 2. **A failed payment.** Cancel one on purpose and check the customer lands back on the checkout, not a dead end.

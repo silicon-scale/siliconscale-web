@@ -1,4 +1,6 @@
 ---
+date: 2026-12-19 10:00
+cover: /blog/shopify-store-cost-india/cover-cost.jpg
 slug: shopify-store-cost-india
 title: What a Shopify store costs in India in 2026
 excerpt: The four costs behind a Shopify store in India: the plan, payment fees, the build and running it. With the real numbers from a store we run.
@@ -45,6 +47,8 @@ So budget roughly 4.4% of online sales for fees on Basic. Cash on delivery order
 
 **When Grow pays for itself.** Grow costs ₹4,100 a month more than Basic and cuts Shopify's fee from 2% to 1%. One percent of sales covers ₹4,100 once you sell about ₹4.1 lakh a month online. Below that, stay on Basic.
 
+<figure><img src="/blog/shopify-store-cost-india/breakeven.webp" alt="Line chart: monthly Shopify cost on Basic and Grow against online sales. The lines cross at ₹4.1 lakh a month, where both cost ₹9,699." width="1600" height="989" loading="lazy" decoding="async"><figcaption>Basic is cheaper until about ₹4.1 lakh of online sales a month. Above that, Grow costs less.</figcaption></figure>
+
 New Razorpay accounts activated from 1 July 2026 also get a welcome offer: no platform fee on eligible domestic payments for 90 days or the first ₹5 lakh of sales, whichever comes first. GST still applies.
 
 ## 3. The build
@@ -64,6 +68,8 @@ Published starting prices from Indian Shopify agencies run from about ₹50,000 
 A live store needs looking after: backups, app and security updates, fixes, new banners for every sale, and someone watching speed and search. You can do this yourself, hire someone, or pay an agency monthly.
 
 For a real example: Plaam, a craft and jewellery store we built, spends ₹2,999 a month on hosting and infrastructure and sells ₹1.7 lakh+ a month. About 17% of its visitors buy, against 1–3% for a typical online store.
+
+<figure><img src="/blog/shopify-store-cost-india/plaam-run.webp" alt="The Plaam storefront at plaam.in, beside its numbers: ₹2,999 a month to run, ₹1.7 lakh+ a month in sales, about 17% of visitors buy." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Plaam, a headless Shopify store we built and run.</figcaption></figure>
 
 Our own monthly plans, called Store Ops, cost:
 

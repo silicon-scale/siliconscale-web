@@ -66,7 +66,18 @@ export function renderBlogPost(post: {
     : ""
   // Drop raw HTML in the markdown; crawlers only need the text and structure.
   const body = post.content
-    ? String(marked.parse(post.content.replace(/<[^>]*>/g, ""), { async: false }))
+    ? String(
+        marked.parse(
+          post.content
+            // Keep figures as images with captions, then drop any other raw HTML.
+            .replace(
+              /<figure>\s*<img[^>]*?src="([^"]+)"[^>]*?alt="([^"]*)"[^>]*>\s*<figcaption>([\s\S]*?)<\/figcaption>\s*<\/figure>/g,
+              (_m, src: string, alt: string, cap: string) => `![${alt}](${src})\n\n*${cap.replace(/<[^>]*>/g, "")}*`,
+            )
+            .replace(/<[^>]*>/g, ""),
+          { async: false },
+        ),
+      )
     : `<p>${escapeHtml(post.excerpt ?? "")}</p>`
   return `<article><p><a href="/blog">Blog</a></p><h1>${escapeHtml(post.title)}</h1>${date}${body}</article>`
 }

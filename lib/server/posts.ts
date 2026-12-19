@@ -2,6 +2,7 @@ import { getSql } from "./db.js"
 import { computeReadingTimeMinutes } from "./reading-time.js"
 import { normalizeMarkdownContent } from "./normalize-markdown.js"
 import type { Post, PostInput, PostStatus, PostUpdateInput } from "./types.js"
+import { STATIC_POSTS, mergePublished, staticPostBySlug } from "./static-posts.js"
 
 function rowToPost(row: Record<string, unknown>): Post {
   return {
@@ -36,6 +37,21 @@ function normalizeSlug(slug: string): string {
 }
 
 export async function listPosts(status?: PostStatus): Promise<Post[]> {
+  // Public list: database posts plus the posts kept in the repository
+  // (content/blog), which still show if the database is unreachable.
+  if (status === "published") {
+    let dbPosts: Post[] = []
+    try {
+      dbPosts = await listDbPosts("published")
+    } catch (error) {
+      console.error("[posts] database list failed", error)
+    }
+    return mergePublished(dbPosts, STATIC_POSTS)
+  }
+  return listDbPosts(status)
+}
+
+async function listDbPosts(status?: PostStatus): Promise<Post[]> {
   const rows = status
     ? await getSql()`
         SELECT *
@@ -53,14 +69,21 @@ export async function listPosts(status?: PostStatus): Promise<Post[]> {
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
-  const rows = await getSql()`
-    SELECT *
-    FROM posts
-    WHERE slug = ${slug}
-    LIMIT 1
-  `
-  if (!rows.length) return null
-  return rowToPost(rows[0] as Record<string, unknown>)
+  let rows: Record<string, unknown>[] = []
+  try {
+    rows = (await getSql()`
+      SELECT *
+      FROM posts
+      WHERE slug = ${slug}
+      LIMIT 1
+    `) as Record<string, unknown>[]
+  } catch (error) {
+    const repoPost = staticPostBySlug(slug)
+    if (repoPost) return repoPost
+    throw error
+  }
+  if (!rows.length) return staticPostBySlug(slug)
+  return rowToPost(rows[0])
 }
 
 export async function getPostById(id: string): Promise<Post | null> {
