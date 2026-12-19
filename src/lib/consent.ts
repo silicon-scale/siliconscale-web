@@ -11,6 +11,10 @@
 export const CONSENT_KEY = 'ss-consent'
 export const CONSENT_VERSION = 1
 export const GA_ID = 'G-4HEME52XWZ'
+/** Google Ads account tag, used only to count contact-form enquiries from ads. */
+export const ADS_ID = 'AW-18641423657'
+/** Google Ads conversion action "Submit lead form". */
+export const ADS_LEAD_CONVERSION = 'AW-18641423657/TJkFCPay8s4dEKma9rhF'
 const CLARITY_ID = (import.meta.env.VITE_CLARITY_ID as string | undefined)?.trim() || ''
 
 export type ConsentState = {
@@ -87,6 +91,7 @@ export function loadAnalytics() {
   injectScript(`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`)
   win.gtag('js', new Date())
   win.gtag('config', GA_ID, { send_page_view: false })
+  win.gtag('config', ADS_ID)
   // The first page view of the visit (later ones come from the router).
   win.gtag('event', 'page_view', {
     page_location: window.location.href,

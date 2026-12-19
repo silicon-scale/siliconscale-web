@@ -70,7 +70,7 @@ export function ConsentBanner() {
           <li>
             <label htmlFor={`${titleId}-analytics`}>
               <b>Analytics</b>
-              <small>Google Analytics 4 and Microsoft Clarity: pages visited, clicks, scroll and anonymous session replays with form fields masked.</small>
+              <small>Google Analytics 4 and Microsoft Clarity: pages visited, clicks, scroll and anonymous session replays with form fields masked. Google Ads counts sent enquiries.</small>
             </label>
             <button
               id={`${titleId}-analytics`}

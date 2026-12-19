@@ -50,6 +50,11 @@ export default function CookiePolicy() {
           (1 day), and Microsoft's <code>CLID</code> and <code>MUID</code> (1 year). Used for heatmaps and anonymous
           session replays that show where pages confuse people. Text you type into forms is masked.
         </li>
+        <li>
+          <strong>Google Ads conversion counting</strong>, by Google: when you send our contact form, we tell Google
+          Ads that an enquiry happened, so we can see whether our ads bring enquiries. Nothing you type in the form is
+          sent, and ad storage stays off, so it sets no advertising cookies.
+        </li>
       </ul>
       <p>We don't use advertising or social-media tracking cookies.</p>
 

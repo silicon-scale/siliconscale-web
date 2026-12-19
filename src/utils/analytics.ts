@@ -1,4 +1,4 @@
-import { GA_ID, hasAnalyticsConsent } from '@/lib/consent'
+import { ADS_LEAD_CONVERSION, GA_ID, hasAnalyticsConsent } from '@/lib/consent'
 
 declare global {
   interface Window {
@@ -24,6 +24,11 @@ export const trackPageView = (url: string) => {
 export const trackEvent = (eventName: string, params?: Record<string, unknown>) => {
   if (!canSend()) return
   window.gtag!('event', eventName, params ?? {})
+  // A sent contact form also counts as a Google Ads conversion, so the ad
+  // campaign can see which clicks became enquiries. No form details are sent.
+  if (eventName === 'generate_lead') {
+    window.gtag!('event', 'conversion', { send_to: ADS_LEAD_CONVERSION, value: 1.0, currency: 'INR' })
+  }
 }
 
 /** Where on the page a click happened, for lead events: nav, footer, hero, contact, ... */
