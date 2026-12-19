@@ -28,6 +28,8 @@ type Service = {
   bestFor: string
   proof: { label: string; value: string; to?: string; href?: string }[]
   ask: string
+  /** Full page for this service, when one exists. */
+  page?: { to: string; label: string }
   Visual: () => ReactNode
 }
 
@@ -95,6 +97,7 @@ const SERVICES: Service[] = [
       { label: 'Siri Bridal Bangles', value: 'Live, Dec 2026', href: 'https://www.siribridalbangles.in/' },
     ],
     ask: 'Ask about a store',
+    page: { to: '/services/shopify-development', label: 'Shopify development in detail' },
     Visual: StoreVisual,
   },
   {
@@ -135,6 +138,7 @@ const SERVICES: Service[] = [
     bestFor: 'Stores and service businesses that answer the same questions all day.',
     proof: [{ label: 'Try it', value: 'Chat with a demo agent further down this page', href: '#agent-demo' }],
     ask: 'Ask about an agent',
+    page: { to: '/whatsapp-agent', label: 'Try the WhatsApp agent demo' },
     Visual: AgentVisual,
   },
   {
@@ -173,9 +177,10 @@ const SERVICES: Service[] = [
     bestFor: 'Any live store or platform that cannot afford to break quietly.',
     proof: [
       { label: 'Store Ops plans', value: '₹2,999, ₹5,499 or ₹7,499 a month', to: '/#hm-plans' },
-      { label: 'Plaam', value: '₹5.3K a month to run, ₹1.8L+ a month in sales' },
+      { label: 'Plaam', value: '₹2,999 a month on hosting, ₹1.7 lakh+ a month in sales', to: '/work/plaam' },
     ],
     ask: 'Ask about a Store Ops plan',
+    page: { to: '/services/store-ops', label: 'Store Ops plans in detail' },
     Visual: ReportVisual,
   },
 ]
@@ -371,13 +376,20 @@ function Chapter({ s, i }: { s: Service; i: number }) {
           </div>
         </dl>
 
-        <Link
-          to="/contact"
-          className={`hm-link mt-7 inline-block ${FOCUS_RING}`}
-          onClick={() => trackEvent('cta_click', { location: `services_${s.id}` })}
-        >
-          {s.ask}
-        </Link>
+        <div className="mt-7 flex flex-wrap gap-x-7 gap-y-3">
+          <Link
+            to="/contact"
+            className={`hm-link inline-block ${FOCUS_RING}`}
+            onClick={() => trackEvent('cta_click', { location: `services_${s.id}` })}
+          >
+            {s.ask}
+          </Link>
+          {s.page && (
+            <Link to={s.page.to} className={`hm-link inline-block ${FOCUS_RING}`}>
+              {s.page.label}
+            </Link>
+          )}
+        </div>
       </div>
     </section>
   )
@@ -452,7 +464,7 @@ export default function ServicesPage() {
       <section className="sp-hero" aria-labelledby="services-heading">
         <div className="hm-shell sp-hero-grid">
           <div>
-            <p className="hm-kicker tm-in">Services</p>
+            <p className="hm-kicker tm-in">Shopify stores, platforms and AI agents</p>
             <h1 id="services-heading" className="sp-title tm-in" style={{ '--d': '0.08s' } as CSSProperties}>
               Everything your business runs on, built by <span className="hm-mark">one team.</span>
             </h1>

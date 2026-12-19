@@ -1,0 +1,201 @@
+/**
+ * Service landing pages (/services/:slug). One source for the React page,
+ * the edge-rendered title/description and the JSON-LD (Service + FAQPage),
+ * so the copy Google reads and the copy visitors see never drift apart.
+ * Edge-safe: plain data, no imports.
+ */
+
+export type ServiceFaq = { q: string; a: string }
+
+export type ServicePageLink = { label: string; to: string }
+
+export type ServicePage = {
+  slug: string
+  /** Breadcrumb and schema name. */
+  name: string
+  serviceType: string
+  title: string
+  description: string
+  kicker: string
+  h1: string
+  /** Words in the h1 to set on the blue highlight band (must appear in h1). */
+  mark: string
+  lede: string
+  includesHeading: string
+  includes: { title: string; text: string }[]
+  proofHeading: string
+  proof: { value: string; label: string; to?: string; href?: string }[]
+  proofNote?: string
+  plans?: { name: string; price: string; text: string; ask: string }[]
+  stepsHeading?: string
+  steps?: { title: string; text: string }[]
+  faqs: ServiceFaq[]
+  related: ServicePageLink[]
+  cta: { label: string; to: string; location: string }
+}
+
+export const SERVICE_PAGES: Record<string, ServicePage> = {
+  "shopify-development": {
+    slug: "shopify-development",
+    name: "Shopify development",
+    serviceType: "Shopify store development",
+    title: "Shopify Development Company in India | SiliconScale",
+    description:
+      "Registered Shopify Partner in India building Shopify and headless stores with UPI, COD and Razorpay. Our live stores convert 14–17% of visitors.",
+    kicker: "Registered Shopify Partner",
+    h1: "Shopify stores for Indian brands, built to sell.",
+    mark: "built to sell.",
+    lede:
+      "We are a registered Shopify Partner, creating, developing and managing stores. We design and build Shopify and headless Shopify stores with UPI, cash on delivery and Razorpay set up properly, then keep them running after launch.",
+    includesHeading: "What we build",
+    includes: [
+      {
+        title: "New Shopify stores",
+        text: "Design, setup, products, payments, shipping and policies, ready to take orders on launch day.",
+      },
+      {
+        title: "Headless storefronts",
+        text: "A custom React frontend on Shopify's checkout, inventory and admin, for brands that have outgrown a theme.",
+      },
+      {
+        title: "Payments that work in India",
+        text: "Razorpay for UPI, cards and netbanking, plus cash on delivery with the limits and fees you choose.",
+      },
+      {
+        title: "Integrations",
+        text: "Shipping, WhatsApp order updates, reviews, invoices and the tools your team already uses.",
+      },
+      {
+        title: "Speed and search basics",
+        text: "Fast pages on mobile data, clean titles and descriptions, and analytics from day one.",
+      },
+      {
+        title: "Care after launch",
+        text: "Store Ops plans for hosting, backups, updates, fixes and monthly improvements.",
+      },
+    ],
+    proofHeading: "Stores we built, in numbers",
+    proof: [
+      { value: "About 17%", label: "of Plaam's visitors buy. ₹12.8 lakh+ in sales and 1,315 orders since May 2026.", to: "/work/plaam" },
+      { value: "About 14%", label: "of Lavvi's visitors buy. ₹5.3 lakh+ in sales and 491 orders since August 2026.", href: "https://www.lavvistore.com/" },
+      { value: "Live", label: "Siri Bridal Bangles: Shopify storefront live since December 2026, with Razorpay checkout.", href: "https://www.siribridalbangles.in/" },
+    ],
+    proofNote: "Typical online stores convert 1–3% of visitors.",
+    stepsHeading: "How a project runs",
+    steps: [
+      { title: "A call about your store", text: "What you sell, who buys it and what is not working today. We say honestly whether Shopify fits." },
+      { title: "A written scope and a quote", text: "Pages, products, payments, shipping and integrations, listed, so you know exactly what you are paying for." },
+      { title: "A preview every week", text: "You see the store working as it is built, on your phone, not a big reveal at the end." },
+      { title: "Launch and Store Ops", text: "We test payments and orders end to end before launch, then keep the store running on a monthly plan if you want one." },
+    ],
+    faqs: [
+      {
+        q: "How much does a Shopify store cost in India?",
+        a: "Four things add up: the Shopify plan (Basic is ₹1,499 a month on yearly billing, plus GST), payment fees of about 4.4% of online sales on Basic, the build, and upkeep after launch. We quote the build against a written scope. Our guide to Shopify store costs in India breaks down each part.",
+      },
+      {
+        q: "Can customers pay by UPI and cash on delivery?",
+        a: "Yes. Shopify Payments is not available to businesses based in India, so we connect Razorpay for UPI, cards and netbanking, and set up cash on delivery with any order limit or fee you want.",
+      },
+      {
+        q: "Should my store be headless or use a Shopify theme?",
+        a: "A theme is cheaper and faster to launch, and suits small catalogues and stores that rely on many Shopify apps. Headless suits brands whose catalogue or design does not fit a theme, or whose theme has become slow. We will recommend a theme when a theme is enough.",
+      },
+      {
+        q: "Do you only work with businesses in Nellore?",
+        a: "No. We are based in Nellore, Andhra Pradesh, and work with brands across India and abroad. Calls, previews and handover all happen online.",
+      },
+      {
+        q: "Who owns the store and the code?",
+        a: "You do. The Shopify store is in your name, and for headless stores the code lives in your own repository.",
+      },
+      {
+        q: "What happens after launch?",
+        a: "Your team runs orders from the Shopify admin. If you want us to look after the store, Store Ops plans start at ₹2,999 a month for hosting, backups, updates and small edits.",
+      },
+    ],
+    related: [
+      { label: "What a Shopify store costs in India", to: "/blog/shopify-store-cost-india" },
+      { label: "Headless Shopify: when it is worth it", to: "/blog/headless-shopify-when-its-worth-it" },
+      { label: "Razorpay on Shopify: fees and setup", to: "/blog/razorpay-shopify-india" },
+      { label: "Store Ops plans", to: "/services/store-ops" },
+    ],
+    cta: { label: "Ask about a store", to: "/contact", location: "svc_shopify" },
+  },
+  "store-ops": {
+    slug: "store-ops",
+    name: "Store Ops",
+    serviceType: "Shopify store maintenance",
+    title: "Shopify Maintenance and Store Ops Plans | SiliconScale",
+    description:
+      "Monthly Shopify maintenance from ₹2,999: hosting, backups, uptime checks, updates, fixes, new offers, speed and SEO upkeep, and a monthly report.",
+    kicker: "Monthly plans for live stores",
+    h1: "We keep it running. You keep selling.",
+    mark: "You keep selling.",
+    lede:
+      "Store Ops is our monthly plan for live Shopify stores and web platforms. We host, back up, watch and keep improving the store, so you hear about problems from us, not from a customer.",
+    includesHeading: "What every plan covers",
+    includes: [
+      { title: "Hosting and backups", text: "Hosting, uptime checks and daily backups." },
+      { title: "Updates", text: "Security and app updates, applied and checked." },
+      { title: "Small edits", text: "Text, prices, images and policy changes when you need them." },
+      { title: "Fixes", text: "When something breaks, we fix it. On Partner, fixes jump the queue." },
+    ],
+    proofHeading: "What running a store costs, for real",
+    proof: [
+      {
+        value: "₹2,999",
+        label: "a month: what Plaam spends on hosting and infrastructure. It sells ₹1.7 lakh+ a month.",
+        to: "/work/plaam",
+      },
+    ],
+    plans: [
+      {
+        name: "Care",
+        price: "₹2,999 a month",
+        text: "Keep it running, secure and backed up: hosting, uptime checks and daily backups; security and app updates; small content edits.",
+        ask: "Ask about Care",
+      },
+      {
+        name: "Growth",
+        price: "₹5,499 a month",
+        text: "Keep it running and keep it improving: everything in Care, new pages, offers and banners each month, speed and SEO upkeep, and a monthly sales and traffic report.",
+        ask: "Ask about Growth",
+      },
+      {
+        name: "Partner",
+        price: "₹7,499 a month",
+        text: "A dev team on call: everything in Growth, new features every month, priority fixes and a monthly call with the founders.",
+        ask: "Ask about Partner",
+      },
+    ],
+    faqs: [
+      {
+        q: "What does Shopify maintenance include?",
+        a: "Every Store Ops plan includes hosting, uptime checks, daily backups, security and app updates, and small content edits. Growth adds new pages, offers and banners each month, speed and SEO upkeep, and a monthly sales and traffic report. Partner adds new features every month, priority fixes and a monthly call with the founders.",
+      },
+      {
+        q: "How much does Store Ops cost?",
+        a: "Care is ₹2,999 a month, Growth is ₹5,499 a month and Partner is ₹7,499 a month.",
+      },
+      {
+        q: "How do I sign up?",
+        a: "Plans are not bought on the site. Send us a message through the contact form with your store's address, and we will look at it before recommending a plan.",
+      },
+      {
+        q: "Which plan should a new store pick?",
+        a: "Care, if the store mostly needs to stay up and safe. Growth, if you run offers every month and want a monthly sales and traffic report. Partner, if you plan new features and want a developer on call.",
+      },
+    ],
+    related: [
+      { label: "What a Shopify store costs in India", to: "/blog/shopify-store-cost-india" },
+      { label: "Shopify development", to: "/services/shopify-development" },
+      { label: "Plaam case study", to: "/work/plaam" },
+    ],
+    cta: { label: "Ask about a Store Ops plan", to: "/contact", location: "svc_store_ops" },
+  },
+}
+
+export function servicePagePath(slug: string): string {
+  return `/services/${slug}`
+}

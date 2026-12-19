@@ -1,3 +1,4 @@
+import { SERVICE_PAGES } from "./service-pages.js"
 import { getSiteUrl } from "./site.js"
 
 /** Default Open Graph / Twitter share image (1200×630). */
@@ -111,6 +112,15 @@ export const STATIC_ROUTE_SEO: Record<
     description: "Terms that govern use of the SiliconScale website and related services.",
     ogType: "website",
   },
+}
+
+for (const page of Object.values(SERVICE_PAGES)) {
+  STATIC_ROUTE_SEO[`/services/${page.slug}`] = {
+    path: `/services/${page.slug}`,
+    title: page.title,
+    description: page.description,
+    ogType: "website",
+  }
 }
 
 /** Lean SEO fields for case studies (edge-safe — no image imports). */
@@ -359,6 +369,9 @@ function staticPageJsonLd(
     "/cookies": "Cookie policy",
     "/terms": "Terms of service",
   }
+  const serviceMatch = path.match(/^\/services\/([^/]+)$/)
+  const servicePage = serviceMatch ? SERVICE_PAGES[serviceMatch[1]] : undefined
+  if (servicePage) return servicePageJsonLd(servicePage.slug, siteUrl)
   const breadcrumbName = BREADCRUMB_NAMES[path] ?? (entry.title.split(/ [—|] /)[0] || entry.title)
   const blocks: Record<string, unknown>[] = [
     breadcrumbJsonLd(
@@ -402,4 +415,64 @@ export function resolveCaseStudySeo(slug: string, siteUrl = getSiteUrl()): PageS
       ),
     ],
   }
+}
+
+/** Breadcrumbs, the Service and its FAQ for a /services/:slug page. */
+export function servicePageJsonLd(slug: string, siteUrl = getSiteUrl()): Record<string, unknown>[] {
+  const page = SERVICE_PAGES[slug]
+  if (!page) return []
+  const path = `/services/${slug}`
+  const service: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${siteUrl}${path}#service`,
+    name: page.name,
+    serviceType: page.serviceType,
+    description: page.description,
+    url: `${siteUrl}${path}`,
+    provider: { "@id": organizationId(siteUrl) },
+    areaServed: [
+      { "@type": "Country", name: "India" },
+      { "@type": "Place", name: "Worldwide" },
+    ],
+  }
+  if (page.plans?.length) {
+    service.hasOfferCatalog = {
+      "@type": "OfferCatalog",
+      name: `${page.name} plans`,
+      itemListElement: page.plans.map((p) => ({
+        "@type": "Offer",
+        name: p.name,
+        description: p.text,
+        price: p.price.replace(/[^0-9]/g, ""),
+        priceCurrency: "INR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: p.price.replace(/[^0-9]/g, ""),
+          priceCurrency: "INR",
+          unitText: "MONTH",
+        },
+      })),
+    }
+  }
+  return [
+    breadcrumbJsonLd(
+      [
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/services" },
+        { name: page.name, path },
+      ],
+      siteUrl,
+    ),
+    service,
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: page.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ]
 }
