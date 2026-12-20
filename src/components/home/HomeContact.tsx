@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import emailjs from '@emailjs/browser'
 
 import { trackEvent } from '@/utils/analytics'
 import { FOCUS_RING } from '@/lib/focus'
@@ -43,9 +42,6 @@ const BUDGETS = [
 ]
 const TIMELINES = ['< 1 month', '1 – 3 months', '3 – 6 months', '6+ months']
 
-const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || ''
-const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || ''
-const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || ''
 
 function validate(form: ContactForm): string | null {
   const name = form.name.trim()
@@ -173,33 +169,23 @@ export function HomeContact({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' }) {
         setError(problem)
         return
       }
-      if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
-        setError('Failed to send message. Please try again.')
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, website: honeypotRef.current?.value ?? '', page: window.location.pathname + window.location.search }),
+      })
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as { error?: string } | null
+        setError(data?.error || 'Failed to send message. Please try again.')
         return
       }
-      await emailjs.send(
-        SERVICE_ID,
-        TEMPLATE_ID,
-        {
-          name: form.name,
-          email: form.email,
-          phone: form.phone,
-          company: form.company,
-          budget: form.budget,
-          projectType: form.projectType,
-          timeline: form.timeline,
-          description: form.description,
-          time: new Date().toLocaleString(),
-        },
-        PUBLIC_KEY,
-      )
       localStorage.setItem(key, String(now))
       trackEvent('contact_form_submit', { form: 'home_contact' })
       trackEvent('generate_lead', { form: 'home_contact', service: form.projectType || 'unspecified', budget: form.budget || 'unspecified' })
       setSubmitted(true)
       setForm(INITIAL)
     } catch (err) {
-      if (import.meta.env.DEV) console.error('EmailJS error:', err)
+      if (import.meta.env.DEV) console.error('Contact form error:', err)
       setError('Failed to send message. Please try again.')
     } finally {
       setSubmitting(false)
