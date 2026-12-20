@@ -639,7 +639,7 @@ const FinalCTA = ({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' }) => {
                     </h3>
                     <p className="max-w-sm text-white/55">
                       Thank you for reaching out. We&apos;ll review your project details and get
-                      back to you within 24 hours.
+                      back to you within 4–6 hours.
                     </p>
                     </div>
                   </motion.div>

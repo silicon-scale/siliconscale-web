@@ -218,7 +218,7 @@ export function HomeContact({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' }) {
                 <span>01</span>
                 <div>
                   <b>We read your brief</b>
-                  <small>We reply within 24 hours, with questions if we have any.</small>
+                  <small>We reply within 4–6 hours, with questions if we have any.</small>
                 </div>
               </li>
               <li>
@@ -248,7 +248,7 @@ export function HomeContact({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' }) {
               </div>
               <div>
                 <dt>To hear back from us</dt>
-                <dd>24h</dd>
+                <dd>4–6h</dd>
               </div>
             </dl>
 
@@ -275,7 +275,7 @@ export function HomeContact({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' }) {
                 <h3>Message sent</h3>
                 <p>
                   Thank you for reaching out. We’ll review your project details and get back to you
-                  within 24 hours.
+                  within 4–6 hours.
                 </p>
                 <button type="button" className={`hm-btn hm-btn--ghost ${FOCUS_RING}`} onClick={() => setSubmitted(false)}>
                   Send another message
@@ -340,7 +340,7 @@ export function HomeContact({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' }) {
                 ) : null}
 
                 <div className="hc-submit">
-                  <p>We reply within 24 hours. Your details stay with us.</p>
+                  <p>We reply within 4–6 hours. Your details stay with us.</p>
                   <button type="submit" data-primary-cta="" disabled={submitting} className={`hm-cta hm-cta--ink hm-cta--md ${FOCUS_RING}`}>
                     <span className="hm-cta-roll" aria-hidden>
                       <span>{submitting ? 'Sending…' : 'Send message'}</span>

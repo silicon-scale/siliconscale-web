@@ -476,7 +476,7 @@ export default function ServicesPage() {
               <CtaButton to="/contact" onClick={() => trackEvent('cta_click', { location: 'services_hero' })}>
                 Grow your business
               </CtaButton>
-              <p className="sp-hero-note">Shopify Partner, founder-led, reply within 24 hours.</p>
+              <p className="sp-hero-note">Shopify Partner, founder-led, reply within 4–6 hours.</p>
             </div>
           </div>
           <div className="tm-in" style={{ '--d': '0.32s' } as CSSProperties}>

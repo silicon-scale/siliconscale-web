@@ -2,6 +2,7 @@ import type { VercelRequest, VercelResponse } from "@vercel/node"
 import { getSql } from "../lib/server/db.js"
 import { json, methodNotAllowed } from "../lib/server/response.js"
 import { leadEmail } from "../lib/server/lead-email.js"
+import { confirmEmail } from "../lib/server/confirm-email.js"
 
 /**
  * Contact form enquiries.
@@ -10,12 +11,18 @@ import { leadEmail } from "../lib/server/lead-email.js"
  * 2. Emails it to LEADS_TO (default contact@siliconscale.dev) through Resend,
  *    from the siliconscale.dev domain, with Reply-To set to the visitor.
  *
+ * 3. If the visitor gave an email, sends them an automatic "we've got your
+ *    message" reply (at most one per address per 24 hours), Reply-To
+ *    contact@siliconscale.dev.
+ *
  * Needs RESEND_API_KEY in Vercel. Without it, enquiries are still saved and the
  * visitor still sees success; only the email waits.
  */
 
 const LEADS_TO = process.env.LEADS_TO || "contact@siliconscale.dev"
 const LEADS_FROM = process.env.LEADS_FROM || "SiliconScale Website <enquiries@mail.siliconscale.dev>"
+const CONFIRM_FROM = process.env.CONFIRM_FROM || "SiliconScale Tech <hello@mail.siliconscale.dev>"
+const CONFIRM_REPLY_TO = process.env.CONFIRM_REPLY_TO || "contact@siliconscale.dev"
 
 const LIMITS = {
   name: 120,
@@ -68,7 +75,9 @@ async function ensureTable(): Promise<void> {
       ADD COLUMN IF NOT EXISTS utm_source TEXT,
       ADD COLUMN IF NOT EXISTS utm_medium TEXT,
       ADD COLUMN IF NOT EXISTS utm_campaign TEXT,
-      ADD COLUMN IF NOT EXISTS landing_page TEXT`
+      ADD COLUMN IF NOT EXISTS landing_page TEXT,
+      ADD COLUMN IF NOT EXISTS confirm_sent BOOLEAN NOT NULL DEFAULT false,
+      ADD COLUMN IF NOT EXISTS confirm_error TEXT`
 }
 
 /** A short, human answer to "where did this lead come from?" for the email. */
@@ -93,6 +102,31 @@ async function sendEmail(lead: Lead, id: number): Promise<string | null> {
       subject,
       text,
       html,
+      // Marks the notification as machine-sent so the contact@ inbox's
+      // auto-reply (Zoho out of office) doesn't answer it.
+      headers: { "Auto-Submitted": "auto-generated", "X-Auto-Response-Suppress": "All" },
+    }),
+  })
+  if (res.ok) return null
+  return `Resend ${res.status}: ${(await res.text()).slice(0, 300)}`
+}
+
+/** The automatic reply to the visitor. Returns null when sent, else the reason. */
+async function sendConfirmation(lead: Lead): Promise<string | null> {
+  const key = process.env.RESEND_API_KEY
+  if (!key) return "RESEND_API_KEY is not set"
+  const { subject, html, text } = confirmEmail(lead)
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: CONFIRM_FROM,
+      to: [lead.email],
+      reply_to: CONFIRM_REPLY_TO,
+      subject,
+      text,
+      html,
+      headers: { "Auto-Submitted": "auto-replied", "X-Auto-Response-Suppress": "All" },
     }),
   })
   if (res.ok) return null
@@ -161,6 +195,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const emailError = await sendEmail(lead, id).catch((e: unknown) => String(e).slice(0, 300))
     await sql`UPDATE leads SET emailed = ${emailError === null}, email_error = ${emailError} WHERE id = ${id}`
     if (emailError) console.error("[contact] email not sent for lead", id, emailError)
+
+    // Automatic reply to the visitor, at most once per address per 24 hours.
+    if (lead.email) {
+      const earlier = await sql`
+        SELECT count(*)::int AS n FROM leads
+        WHERE lower(email) = lower(${lead.email}) AND confirm_sent AND id <> ${id}
+          AND created_at > now() - interval '24 hours'`
+      if ((earlier[0]?.n ?? 0) === 0) {
+        const confirmError = await sendConfirmation(lead).catch((e: unknown) => String(e).slice(0, 300))
+        await sql`UPDATE leads SET confirm_sent = ${confirmError === null}, confirm_error = ${confirmError} WHERE id = ${id}`
+        if (confirmError) console.error("[contact] confirmation not sent for lead", id, confirmError)
+      }
+    }
 
     json(res, 200, { ok: true })
   } catch (error) {
