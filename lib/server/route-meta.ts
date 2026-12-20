@@ -60,14 +60,14 @@ export const STATIC_ROUTE_SEO: Record<
   },
   "/blog": {
     path: "/blog",
-    title: "Blog — Systems, Shopify & AI Notes",
+    title: "Blog: Shopify, Headless Commerce and AI Agents | SiliconScale",
     description:
       "Practical notes on systems, Shopify builds, and AI agents — written for operators who care how products actually ship.",
     ogType: "website",
   },
   "/contact": {
     path: "/contact",
-    title: "Contact SiliconScale — Start a Project",
+    title: "Contact SiliconScale — Start a Shopify or Platform Project",
     description:
       "Tell us what you’re building. We’ll say honestly whether it’s a fit — and if it is, how we’d approach the work.",
     ogType: "website",
@@ -89,7 +89,7 @@ export const STATIC_ROUTE_SEO: Record<
   },
   "/tool-stack": {
     path: "/tool-stack",
-    title: "Tool Stack — SiliconScale",
+    title: "Tool Stack: Shopify, React, Next.js and AI Tools | SiliconScale",
     description:
       "The technologies SiliconScale uses to design, build, and operate high-performance web products and commerce systems.",
     ogType: "website",
@@ -129,7 +129,7 @@ export const CASE_STUDY_SEO: Record<
   { title: string; description: string; headline?: string }
 > = {
   dden: {
-    title: "DDEN Case Study — SiliconScale",
+    title: "DDEN: Fashion-Tech Platform Case Study | SiliconScale",
     description:
       "How SiliconScale built DDEN from scratch — a LinkedIn-style platform for fashion designers, with three portals and 100MB+ 3D files.",
     headline: "DDEN — Fashion-Tech Platform",
@@ -141,7 +141,7 @@ export const CASE_STUDY_SEO: Record<
     headline: "PLAAM — Craft & Jewellery Store",
   },
   "micronano-rnd": {
-    title: "Micro-Nano R&D Case Study",
+    title: "Micro-Nano R&D Booking Platform Case Study | SiliconScale",
     description:
       "A solo-built booking, payment, and invoicing platform for Parul University’s Micro-Nano R&D Center — end to end.",
     headline: "Micro-Nano R&D Booking Platform",
