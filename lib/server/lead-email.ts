@@ -27,6 +27,8 @@ export type LeadEmailInput = {
   timeline: string
   description: string
   page: string
+  /** Where the visit came from, e.g. "Google Ads" or "linkedin / social"; empty if unknown. */
+  source?: string
   receivedAt: Date
 }
 
@@ -112,6 +114,7 @@ export function leadEmail(lead: LeadEmailInput): { subject: string; html: string
     row("Phone", lead.phone, digits ? `tel:+${digits}` : undefined),
     lead.email ? row("Email", lead.email, `mailto:${lead.email}`) : row("Email", "Not given"),
     row("Page", `siliconscale.dev${lead.page || "/contact"}`, `${SITE}${lead.page || "/contact"}`),
+    lead.source ? row("Came from", lead.source) : "",
   ].join("")
 
   const html = `<!DOCTYPE html>
@@ -236,6 +239,7 @@ export function leadEmail(lead: LeadEmailInput): { subject: string; html: string
     `Email: ${lead.email || "Not given"}`,
     digits ? `WhatsApp: https://wa.me/${digits}` : "",
     `Page: siliconscale.dev${lead.page || "/contact"}`,
+    lead.source ? `Came from: ${lead.source}` : "",
   ].join("\n")
 
   return { subject, html, text }

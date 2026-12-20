@@ -7,7 +7,7 @@ export default function PrivacyPolicy() {
     <LegalShell
       title="Privacy Policy"
       headingId="privacy-heading"
-      lastUpdated="18 December 2026"
+      lastUpdated="20 December 2026"
     >
           <p>
             This Privacy Policy explains how <strong>SiliconScale Tech.</strong> (“SiliconScale Tech.”,
@@ -119,7 +119,9 @@ export default function PrivacyPolicy() {
           <p>
             We use essential browser storage to keep the site working and to remember your cookie choice. Analytics
             cookies from Google Analytics 4 and Microsoft Clarity are used only if you accept them in our cookie
-            banner; until then they are not loaded. You can change your choice at any time with "Cookie settings" at
+            banner. Until then Clarity is not loaded, and Google's tag sets no cookies and sends only cookieless
+            signals that Google uses to estimate totals. If you arrive from one of our ads and send the contact form,
+            the ad click ID is saved with your enquiry so we know which ad brought it. You can change your choice at any time with "Cookie settings" at
             the bottom of every page. Details of each cookie, its purpose and how long it lasts are in our{' '}
             <a href="/cookies">Cookie Policy</a>.
           </p>

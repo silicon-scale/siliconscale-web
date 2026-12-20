@@ -5,7 +5,7 @@ import { openConsentSettings } from '@/lib/consent'
 
 export default function CookiePolicy() {
   return (
-    <LegalShell title="Cookie Policy" headingId="cookies-heading" lastUpdated="18 December 2026">
+    <LegalShell title="Cookie Policy" headingId="cookies-heading" lastUpdated="20 December 2026">
       <p>
         This page explains the cookies and similar technologies used on siliconscale.dev by SiliconScale Tech
         (Nellore, Andhra Pradesh, India), and how to change your choice at any time.
@@ -15,9 +15,10 @@ export default function CookiePolicy() {
       <p>
         Analytics cookies are off until you accept them. When you first visit, a banner offers <strong>Accept all</strong>{' '}
         or <strong>Necessary only</strong>, with Settings to choose each category; choosing necessary only is as easy as
-        accepting. Until you
-        accept, Google Analytics and Microsoft Clarity are not loaded and set no cookies. We use Google Consent Mode
-        so Google's tags follow your choice.
+        accepting. Until you accept, no analytics cookies are set and Microsoft Clarity is not loaded. We use Google
+        Consent Mode: Google's tag loads on every visit but, without your consent, it stores nothing on your device
+        and sends only cookieless signals (such as "a page was viewed" or "an enquiry was sent") that Google uses to
+        estimate totals. We never allow advertising cookies or ad personalisation.
       </p>
       <p>
         <button type="button" onClick={openConsentSettings} className="underline underline-offset-4">
@@ -36,6 +37,11 @@ export default function CookiePolicy() {
           <strong>Contact form timer</strong> (browser local storage): stops the contact form being sent many times
           in a row.
         </li>
+        <li>
+          <strong>ss-attr</strong> (browser session storage, this tab only, cleared when you close it): if you arrived
+          from one of our Google ads or a tagged link, remembers the ad click ID and campaign tags. It's sent only if you
+          send the contact form, and saved with your enquiry so we know which ad or post brought it.
+        </li>
       </ul>
 
       <h3>2.2 Analytics (only with your consent)</h3>
@@ -51,9 +57,11 @@ export default function CookiePolicy() {
           session replays that show where pages confuse people. Text you type into forms is masked.
         </li>
         <li>
-          <strong>Google Ads conversion counting</strong>, by Google: when you send our contact form, we tell Google
-          Ads that an enquiry happened, so we can see whether our ads bring enquiries. Nothing you type in the form is
-          sent, and ad storage stays off, so it sets no advertising cookies.
+          <strong>Google Ads conversion counting</strong>, by Google: when you send our contact form or tap a
+          WhatsApp, phone or email link, we tell Google Ads that an enquiry happened, so we can see whether our ads
+          bring enquiries. Nothing you type in the form and none of your contact details are sent. Ad storage always
+          stays off, so it sets no advertising cookies; the ad click ID travels in the page address instead. Without
+          your consent this is a cookieless signal only.
         </li>
       </ul>
       <p>We don't use advertising or social-media tracking cookies.</p>

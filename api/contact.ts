@@ -27,6 +27,12 @@ const LIMITS = {
   timeline: 40,
   description: 4000,
   page: 300,
+  clickId: 200,
+  clickIdType: 10,
+  utmSource: 200,
+  utmMedium: 200,
+  utmCampaign: 200,
+  landingPage: 200,
 }
 
 type Lead = Record<keyof typeof LIMITS, string>
@@ -54,13 +60,29 @@ async function ensureTable(): Promise<void> {
       emailed BOOLEAN NOT NULL DEFAULT false,
       email_error TEXT
     )`
+  // Where the visit came from (Google ad click ID and UTM tags), added Dec 2026.
+  await sql`
+    ALTER TABLE leads
+      ADD COLUMN IF NOT EXISTS click_id TEXT,
+      ADD COLUMN IF NOT EXISTS click_id_type TEXT,
+      ADD COLUMN IF NOT EXISTS utm_source TEXT,
+      ADD COLUMN IF NOT EXISTS utm_medium TEXT,
+      ADD COLUMN IF NOT EXISTS utm_campaign TEXT,
+      ADD COLUMN IF NOT EXISTS landing_page TEXT`
+}
+
+/** A short, human answer to "where did this lead come from?" for the email. */
+function sourceLabel(lead: Lead): string {
+  if (lead.clickId) return "Google Ads"
+  const parts = [lead.utmSource, lead.utmMedium, lead.utmCampaign].filter(Boolean)
+  return parts.length ? parts.join(" / ") : ""
 }
 
 async function sendEmail(lead: Lead, id: number): Promise<string | null> {
   const key = process.env.RESEND_API_KEY
   if (!key) return "RESEND_API_KEY is not set"
 
-  const { subject, html, text } = leadEmail({ ...lead, id, receivedAt: new Date() })
+  const { subject, html, text } = leadEmail({ ...lead, id, source: sourceLabel(lead), receivedAt: new Date() })
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
@@ -94,6 +116,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const lead = Object.fromEntries(
     Object.entries(LIMITS).map(([k, max]) => [k, clean(body[k], max)]),
   ) as Lead
+  if (!["gclid", "gbraid", "wbraid"].includes(lead.clickIdType)) {
+    lead.clickIdType = ""
+    lead.clickId = ""
+  }
 
   if (lead.name.length < 2 || lead.company.length < 2 || lead.description.length < 10) {
     json(res, 400, { error: "Please fill in your name, business and a short description." })
@@ -123,9 +149,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     const inserted = await sql`
-      INSERT INTO leads (name, company, phone, email, project_type, budget, timeline, description, page, ip)
+      INSERT INTO leads (name, company, phone, email, project_type, budget, timeline, description, page, ip,
+                         click_id, click_id_type, utm_source, utm_medium, utm_campaign, landing_page)
       VALUES (${lead.name}, ${lead.company}, ${lead.phone}, ${lead.email || null}, ${lead.projectType || null},
-              ${lead.budget || null}, ${lead.timeline || null}, ${lead.description}, ${lead.page || null}, ${ip})
+              ${lead.budget || null}, ${lead.timeline || null}, ${lead.description}, ${lead.page || null}, ${ip},
+              ${lead.clickId || null}, ${lead.clickIdType || null}, ${lead.utmSource || null},
+              ${lead.utmMedium || null}, ${lead.utmCampaign || null}, ${lead.landingPage || null})
       RETURNING id`
     const id = Number(inserted[0].id)
 

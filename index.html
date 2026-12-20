@@ -113,9 +113,12 @@
     </script>
 
     <!--
-      Consent first: Google Consent Mode v2 starts denied. GA4 and Microsoft Clarity
-      load only for visitors who accepted analytics (choice stored by the cookie banner,
-      src/lib/consent.ts). Nothing here sets a cookie before that.
+      Google Consent Mode v2, advanced: on siliconscale.dev the Google tag loads on every
+      visit with all storage denied, so it sets no cookies and sends only cookieless pings
+      that Google uses to estimate visits and enquiries. Accepting analytics grants
+      analytics_storage and ad_user_data; ad_storage and ad_personalization stay denied,
+      so no advertising cookies are ever set (url_passthrough carries the ad click ID in
+      links instead). Microsoft Clarity still loads only after consent. See src/lib/consent.ts.
     -->
     <script>
       document.documentElement.classList.add('js');
@@ -131,13 +134,18 @@
         security_storage: 'granted',
         wait_for_update: 500
       });
+      gtag('set', 'ads_data_redaction', true);
+      gtag('set', 'url_passthrough', true);
       (function () {
+        if (!/^(www\.)?siliconscale\.dev$/.test(location.hostname)) return;
         var c = null;
         try { c = JSON.parse(localStorage.getItem('ss-consent') || 'null'); } catch (e) {}
-        if (!c || c.v !== 1 || c.analytics !== true) return;
-        if (!/^(www\.)?siliconscale\.dev$/.test(location.hostname)) return;
-        window.__ssAnalyticsLoaded = true;
-        gtag('consent', 'update', { analytics_storage: 'granted' });
+        var accepted = !!(c && c.v === 1 && c.analytics === true);
+        if (accepted) {
+          window.__ssAnalyticsLoaded = true;
+          gtag('consent', 'update', { analytics_storage: 'granted', ad_user_data: 'granted' });
+        }
+        window.__ssTagLoaded = true;
         var s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=G-4HEME52XWZ';
@@ -145,6 +153,7 @@
         gtag('js', new Date());
         gtag('config', 'G-4HEME52XWZ', { send_page_view: false });
         gtag('config', 'AW-18641423657');
+        if (!accepted) return;
         var clarityId = '%VITE_CLARITY_ID%';
         if (clarityId && clarityId.indexOf('%') !== 0) {
           window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };

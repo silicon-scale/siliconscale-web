@@ -7,6 +7,8 @@ import { Footer } from "./components/Footer"
 import { IntroLoader } from "./components/IntroLoader"
 import { RevealProvider, useReveal } from "./context/RevealContext"
 import { installLeadClickTracking, trackPageView } from "./utils/analytics"
+import { captureAttribution } from "./lib/attribution"
+import { loadGoogleTag } from "./lib/consent"
 import { ConsentBanner } from "./components/ConsentBanner"
 import { syncDocumentSeoForPath } from "./lib/document-seo"
 import { PerfDebugOverlay } from "./components/PerfDebugOverlay"
@@ -120,7 +122,11 @@ function AppContent() {
     syncDocumentSeoForPath(location.pathname)
   }, [location.pathname])
 
-  useEffect(() => installLeadClickTracking(), [])
+  useEffect(() => {
+    captureAttribution()
+    loadGoogleTag()
+    return installLeadClickTracking()
+  }, [])
 
   useEffect(() => {
     if (!import.meta.env.PROD) return

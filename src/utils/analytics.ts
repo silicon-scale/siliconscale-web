@@ -1,4 +1,4 @@
-import { ADS_LEAD_CONVERSION, GA_ID, hasAnalyticsConsent } from '@/lib/consent'
+import { ADS_CONTACT_CONVERSION, ADS_LEAD_CONVERSION, GA_ID, googleTagReady } from '@/lib/consent'
 
 declare global {
   interface Window {
@@ -7,8 +7,9 @@ declare global {
   }
 }
 
-const canSend = () =>
-  import.meta.env.PROD && typeof window !== 'undefined' && typeof window.gtag === 'function' && hasAnalyticsConsent()
+// The Google tag runs in Consent Mode: without consent it sends cookieless
+// pings only, so events can go out whatever the visitor chose.
+const canSend = () => import.meta.env.PROD && typeof window !== 'undefined' && googleTagReady()
 
 export const trackPageView = (url: string) => {
   if (!canSend()) return
@@ -20,14 +21,17 @@ export const trackPageView = (url: string) => {
   })
 }
 
-/** Sends a GA4 event, in production and only after the visitor has accepted analytics. */
+/** Sends a GA4 event in production; the visitor's cookie choice decides what Google may store. */
 export const trackEvent = (eventName: string, params?: Record<string, unknown>) => {
   if (!canSend()) return
   window.gtag!('event', eventName, params ?? {})
-  // A sent contact form also counts as a Google Ads conversion, so the ad
-  // campaign can see which clicks became enquiries. No form details are sent.
+  // A sent contact form, or a tap on a WhatsApp, phone or email link, also
+  // counts as a Google Ads conversion, so the campaign can see which ad clicks
+  // became enquiries. No form details or contact details are sent.
   if (eventName === 'generate_lead') {
     window.gtag!('event', 'conversion', { send_to: ADS_LEAD_CONVERSION, value: 1.0, currency: 'INR' })
+  } else if (eventName === 'whatsapp_click' || eventName === 'phone_click' || eventName === 'email_click') {
+    window.gtag!('event', 'conversion', { send_to: ADS_CONTACT_CONVERSION, value: 1.0, currency: 'INR' })
   }
 }
 

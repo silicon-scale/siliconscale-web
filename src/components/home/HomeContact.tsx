@@ -5,6 +5,7 @@ import { trackEvent } from '@/utils/analytics'
 import { FOCUS_RING } from '@/lib/focus'
 import founder from '@/assets/tillu.webp'
 import './home.css'
+import { getAttribution } from '@/lib/attribution'
 
 /*
  * Contact — the original EmailJS form (same fields, honeypot, rate limit and
@@ -172,7 +173,12 @@ export function HomeContact({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' }) {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, website: honeypotRef.current?.value ?? '', page: window.location.pathname + window.location.search }),
+        body: JSON.stringify({
+          ...form,
+          ...getAttribution(),
+          website: honeypotRef.current?.value ?? '',
+          page: window.location.pathname + window.location.search,
+        }),
       })
       if (!res.ok) {
         const data = (await res.json().catch(() => null)) as { error?: string } | null
