@@ -13,7 +13,8 @@
     "prerender": "node scripts/prerender.mjs",
     "posts": "node scripts/build-static-posts.mjs",
     "db:migrate": "node --import tsx --env-file=.env scripts/migrate.ts",
-    "test:blog-smoke": "node --import tsx --env-file=.env.local --env-file=.env scripts/phase6-smoke.ts"
+    "test:blog-smoke": "node --import tsx --env-file=.env.local --env-file=.env scripts/phase6-smoke.ts",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
