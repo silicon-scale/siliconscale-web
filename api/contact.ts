@@ -102,6 +102,9 @@ async function sendEmail(lead: Lead, id: number): Promise<string | null> {
       subject,
       text,
       html,
+      // Marks the notification as machine-sent so the contact@ inbox's
+      // auto-reply (Zoho out of office) doesn't answer it.
+      headers: { "Auto-Submitted": "auto-generated", "X-Auto-Response-Suppress": "All" },
     }),
   })
   if (res.ok) return null
