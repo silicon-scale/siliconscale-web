@@ -8,13 +8,14 @@ import './live-agent.css'
 
 /*
  * The live WhatsApp ordering agent, in the browser. Messages go to SiliconScale's
- * agent server, which runs the same agent as on WhatsApp against the Flip Phone
- * Club demo store (real Shopify catalogue and orders, Razorpay in test mode).
+ * agent server, which runs the same agent as on WhatsApp against the Latch &
+ * Loop demo store (real Shopify catalogue and orders, Razorpay in test mode).
  */
 
 const API = (import.meta.env.VITE_AGENT_API_URL as string | undefined)?.replace(/\/+$/, '') || 'https://35-244-3-29.sslip.io'
+// The demo store's id on the agent server. It was Flip Phone Club before; the id stayed.
 const STORE = 'y2k'
-const STORE_NAME = 'Flip Phone Club'
+const STORE_NAME = 'Latch & Loop'
 const SESSION_KEY = 'ss-live-agent-session'
 
 type Channel = 'whatsapp' | 'web'
@@ -35,8 +36,8 @@ type Step = { id: string; text: string; tool: string; ok: boolean }
 
 const SUGGESTIONS = [
   'Hi',
-  'Show me the butterfly hair clips',
-  'Send a photo of the mini shoulder bag',
+  'How much is the 8-ball keychain?',
+  'Send a photo of the heart carabiner',
   'నా ఆర్డర్ ఎక్కడ ఉంది?',
   'Where is my order?',
 ]
@@ -355,7 +356,7 @@ export function LiveAgent({ id = 'live-agent' }: { id?: string }) {
               <i />
               <i />
               <i />
-              <span>flipphoneclub.example</span>
+              <span>latchandloop.example</span>
             </div>
             <div className="ad-site" aria-hidden>
               <div className="ad-site-nav">

@@ -11,9 +11,9 @@
 .la-pay { display: block; margin-top: 0.55rem; padding: 0.55rem; border-radius: 8px; background: #0b1220; color: #ffffff; text-align: center; font-size: 0.82rem; font-weight: 600; text-decoration: none; animation: ad-pulse 2s ease-in-out infinite; }
 .la-pay:hover { background: #1b2536; }
 .la-sys { max-width: 90%; text-align: center; background: #fdecd8; color: #7a4310; font-weight: 500; }
-.la-site-hero { background: linear-gradient(120deg, #ffd9ec, #dcc8ff 55%, #bfe3ff); }
-.la-site-grid span { background: #f3e8ff; }
-.la-site-grid span:nth-child(even) { background: #ffe4f1; }
+.la-site-hero { background: #e9e3d8; }
+.la-site-grid span { background: #f3efe8; }
+.la-site-grid span:nth-child(even) { background: #e9e3d8; }
 .ad-log-list li[data-ok='false'] .ad-log-tick { background: #f2c48d; }
 
 /* page */
