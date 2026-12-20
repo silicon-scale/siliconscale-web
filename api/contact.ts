@@ -14,7 +14,7 @@ import { json, methodNotAllowed } from "../lib/server/response.js"
  */
 
 const LEADS_TO = process.env.LEADS_TO || "contact@siliconscale.dev"
-const LEADS_FROM = process.env.LEADS_FROM || "SiliconScale Website <enquiries@siliconscale.dev>"
+const LEADS_FROM = process.env.LEADS_FROM || "SiliconScale Website <enquiries@mail.siliconscale.dev>"
 
 const LIMITS = {
   name: 120,
