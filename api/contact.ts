@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node"
 import { getSql } from "../lib/server/db.js"
 import { json, methodNotAllowed } from "../lib/server/response.js"
+import { leadEmail } from "../lib/server/lead-email.js"
 
 /**
  * Contact form enquiries.
@@ -34,10 +35,6 @@ function clean(value: unknown, max: number): string {
   return typeof value === "string" ? value.replace(/\u0000/g, "").trim().slice(0, max) : ""
 }
 
-function escapeHtml(s: string): string {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
-}
-
 async function ensureTable(): Promise<void> {
   const sql = getSql()
   await sql`
@@ -63,31 +60,7 @@ async function sendEmail(lead: Lead, id: number): Promise<string | null> {
   const key = process.env.RESEND_API_KEY
   if (!key) return "RESEND_API_KEY is not set"
 
-  const rows: [string, string][] = [
-    ["Name", lead.name],
-    ["Business", lead.company],
-    ["Phone / WhatsApp", lead.phone],
-    ["Email", lead.email || "Not given"],
-    ["Looking for", lead.projectType || "Not given"],
-    ["Budget", lead.budget || "Not given"],
-    ["Timeline", lead.timeline || "Not given"],
-    ["Sent from", lead.page || "siliconscale.dev"],
-  ]
-  const text =
-    rows.map(([k, v]) => `${k}: ${v}`).join("\n") + `\n\nWhat they sell and what's stuck:\n${lead.description}\n\nLead #${id}`
-  const html = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#0B1220;line-height:1.5">
-<h2 style="font-size:18px;margin:0 0 12px">New enquiry from ${escapeHtml(lead.name)}, ${escapeHtml(lead.company)}</h2>
-<table style="border-collapse:collapse">${rows
-    .map(
-      ([k, v]) =>
-        `<tr><td style="padding:4px 16px 4px 0;color:#4B5563;vertical-align:top">${k}</td><td style="padding:4px 0"><b>${escapeHtml(v)}</b></td></tr>`,
-    )
-    .join("")}</table>
-<p style="margin:16px 0 4px;color:#4B5563">What they sell and what's stuck</p>
-<p style="margin:0;white-space:pre-wrap">${escapeHtml(lead.description)}</p>
-<p style="margin:16px 0 0;color:#4B5563;font-size:12px">Lead #${id}. ${lead.email ? "Reply to this email to answer them directly." : "No email given; contact them by phone or WhatsApp."}</p>
-</div>`
-
+  const { subject, html, text } = leadEmail({ ...lead, id, receivedAt: new Date() })
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
@@ -95,7 +68,7 @@ async function sendEmail(lead: Lead, id: number): Promise<string | null> {
       from: LEADS_FROM,
       to: [LEADS_TO],
       reply_to: lead.email || undefined,
-      subject: `New enquiry: ${lead.name}, ${lead.company}${lead.projectType ? ` (${lead.projectType})` : ""}`,
+      subject,
       text,
       html,
     }),
