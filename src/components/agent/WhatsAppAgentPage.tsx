@@ -67,6 +67,24 @@ export default function WhatsAppAgentPage() {
         </div>
       </section>
 
+      <section className="pb-16" aria-labelledby="la-video">
+        <div className="hm-shell">
+          <h2 id="la-video" className="hm-h3">
+            The whole thing in 45 seconds
+          </h2>
+          <video
+            className="la-video"
+            controls
+            playsInline
+            preload="none"
+            poster="/videos/chatorder-explainer-poster.jpg"
+            aria-label="A 45-second video showing how the agent takes a WhatsApp order: catalogue, live price and stock, order confirmation, payment link and the paid order in Shopify. The video has no speech; all the words are on screen."
+          >
+            <source src="/videos/chatorder-explainer.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </section>
+
       <section className="pb-16" aria-labelledby="la-wa">
         <div className="hm-shell">
           <div className="la-wa">

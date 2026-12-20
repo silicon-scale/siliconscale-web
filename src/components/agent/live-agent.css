@@ -24,6 +24,7 @@
 .la-fact { padding: 1.25rem; border-radius: 18px; background: #ffffff; box-shadow: inset 0 0 0 1px #d9dfe7; }
 .la-fact b { display: block; font-size: 1rem; font-weight: 600; color: #0b1220; }
 .la-fact p { margin-top: 0.45rem; font-size: 0.9rem; line-height: 1.55; color: #4b5563; }
+.la-video { display: block; width: 100%; margin-top: 2.5rem; aspect-ratio: 16 / 9; border-radius: 22px; background: #07090c; box-shadow: inset 0 0 0 1px #d9dfe7; }
 .la-wa { display: grid; gap: 1.25rem; align-items: center; padding: 1.5rem; border-radius: 22px; background: #ffffff; box-shadow: inset 0 0 0 1px #d9dfe7; }
 @media (min-width: 900px) { .la-wa { grid-template-columns: minmax(0, 1fr) auto; padding: 2rem 2.25rem; } }
 .la-wa h2 { font-size: 1.35rem; font-weight: 600; color: #0b1220; }
