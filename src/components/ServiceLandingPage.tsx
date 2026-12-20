@@ -51,7 +51,7 @@ export default function ServiceLandingPage() {
             <CtaButton to={page.cta.to} onClick={() => trackEvent('cta_click', { location: `${page.cta.location}_hero` })}>
               {page.cta.label}
             </CtaButton>
-            <p className="sp-hero-note">Shopify Partner, founder-led, reply within 24 hours.</p>
+            <p className="sp-hero-note">Shopify Partner, founder-led, reply within 4–6 hours.</p>
           </div>
         </div>
       </section>
