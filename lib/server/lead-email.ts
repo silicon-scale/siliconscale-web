@@ -74,12 +74,12 @@ function label(text: string): string {
 function button(href: string, text: string, primary: boolean): string {
   const style = primary
     ? `background:${C.accent};color:${C.onAccent};border:1px solid ${C.accent}`
-    : `background:${C.surface};color:${C.ink};border:1px solid ${C.line}`
+    : `background:${C.ground};color:${C.ink};border:1px solid #2E3440`
   return `<td style="padding:0 8px 8px 0"><a href="${esc(href)}" style="display:inline-block;${style};border-radius:999px;padding:11px 20px;font-family:${FONT};font-size:14px;font-weight:600;line-height:18px;text-decoration:none;white-space:nowrap">${esc(text)}</a></td>`
 }
 
 function pill(text: string): string {
-  return `<span style="display:inline-block;margin:0 6px 8px 0;background:${C.raised};border:1px solid ${C.line};border-radius:999px;padding:6px 12px;font-family:${FONT};font-size:12px;line-height:16px;font-weight:600;color:${C.ink};white-space:nowrap">${esc(text)}</span>`
+  return `<span style="display:inline-block;margin:0 6px 8px 0;background:${C.surface};border:1px solid ${C.line};border-radius:999px;padding:6px 12px;font-family:${FONT};font-size:12px;line-height:16px;font-weight:600;color:${C.ink};white-space:nowrap">${esc(text)}</span>`
 }
 
 function detail(k: string, v: string, href?: string): string {
@@ -132,7 +132,7 @@ export function leadEmail(lead: LeadEmailInput): { subject: string; html: string
   body { margin:0; padding:0; background:${C.ground}; }
   a[x-apple-data-detectors] { color:inherit !important; text-decoration:none !important; }
   @media (max-width:480px) {
-    .ss-pad { padding-left:22px !important; padding-right:22px !important; }
+    .ss-pad { padding-left:4px !important; padding-right:4px !important; }
     .ss-h1 { font-size:30px !important; line-height:38px !important; }
   }
 </style>
@@ -150,11 +150,11 @@ export function leadEmail(lead: LeadEmailInput): { subject: string; html: string
     </tr></table>
   </td></tr>
 
-  <tr><td bgcolor="${C.surface}" style="background:${C.surface};border:1px solid ${C.line};border-radius:20px;overflow:hidden">
+  <tr><td>
 
-    <img src="${ASSETS}/bars.png" width="600" alt="" style="display:block;border:0;width:100%;max-width:600px;height:auto;border-radius:20px 20px 0 0">
+    <img src="${ASSETS}/bars.png" width="600" alt="" style="display:block;border:0;width:100%;max-width:600px;height:auto">
 
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="ss-pad" style="padding:4px 36px 34px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="ss-pad" style="padding:8px 6px 8px">
 
       ${label(`New enquiry, ${ist(lead.receivedAt)}`)}
       <h1 class="ss-h1" style="margin:0 0 8px;font-family:${FONT};font-size:36px;line-height:44px;font-weight:600;letter-spacing:-0.6px;color:${C.ink}">
@@ -168,16 +168,16 @@ export function leadEmail(lead: LeadEmailInput): { subject: string; html: string
 
       ${label("The brief")}
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 30px"><tr>
-        <td bgcolor="${C.raised}" style="background:${C.raised};border:1px solid ${C.line};border-left:3px solid ${C.accent};border-radius:12px;padding:20px 22px;font-family:${FONT};font-size:16px;line-height:26px;color:${C.ink};white-space:pre-wrap">${esc(lead.description)}</td>
+        <td style="border-left:3px solid ${C.accent};padding:2px 0 2px 20px;font-family:${FONT};font-size:19px;line-height:30px;font-weight:400;color:${C.ink};white-space:pre-wrap">${esc(lead.description)}</td>
       </tr></table>
 
       ${label("Contact")}
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${details}</table>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 30px">${details}</table>
 
     </td></tr></table>
   </td></tr>
 
-  <tr><td style="padding:22px 6px 0;font-family:${FONT};font-size:12px;line-height:19px;color:${C.faint}">
+  <tr><td style="padding:22px 6px 0;border-top:1px solid ${C.line};font-family:${FONT};font-size:12px;line-height:19px;color:${C.faint}">
     ${lead.email ? `Reply to this email to answer ${esc(first)} directly.` : `${esc(first)} left no email; reach them on WhatsApp or by phone.`}
     A copy is saved on the website as enquiry #${no}.
   </td></tr>
