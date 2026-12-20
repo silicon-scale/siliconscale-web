@@ -1,9 +1,12 @@
 /**
- * The email sent to SiliconScale for each contact form enquiry, in the
- * SiliconScale brand kit: light ground, white card, Sora (with safe fallbacks,
- * since many inboxes strip web fonts), ink text, Signal Blue highlight band on
- * one word. Table layout and inline styles so it holds up in Gmail, Outlook
- * and Apple Mail.
+ * The email SiliconScale receives for each contact form enquiry.
+ *
+ * Built dark on purpose, in the SiliconScale dark palette: phones in dark mode
+ * (iOS Mail, Gmail) recolour light emails badly, but leave a dark email as it
+ * is, so it looks the same everywhere. Brand pieces: lockup on dark, rising 14°
+ * bars, the slanted Signal Blue tile marker, the highlight band behind the
+ * first name, Sora with safe fallbacks. Tables and inline styles for Gmail,
+ * Outlook and Apple Mail.
  */
 
 export type LeadEmailInput = {
@@ -21,23 +24,22 @@ export type LeadEmailInput = {
 }
 
 const SITE = "https://siliconscale.dev"
+const ASSETS = `${SITE}/email`
 const C = {
-  ground: "#F4F6F9",
-  surface: "#FFFFFF",
-  line: "#D9DFE7",
-  ink: "#0B1220",
-  muted: "#4B5563",
+  ground: "#07090C",
+  surface: "#12161D",
+  raised: "#181D26",
+  line: "#23272E",
+  ink: "#F2F4F7",
+  muted: "#A9B4C2",
+  faint: "#6B7585",
   accent: "#8FABD4",
-  accentText: "#4A6890",
+  onAccent: "#07090C",
 }
 const FONT = "'Sora','Segoe UI',Helvetica,Arial,sans-serif"
 
 function esc(s: string): string {
-  return s
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
 }
 
 /** Digits for wa.me and tel: links; a bare 10-digit number is taken as Indian. */
@@ -49,127 +51,159 @@ function phoneDigits(phone: string): string {
 }
 
 function ist(date: Date): string {
-  return date.toLocaleString("en-IN", {
-    timeZone: "Asia/Kolkata",
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  }) + " IST"
+  return (
+    date.toLocaleString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+    }) + " IST"
+  )
 }
 
-function button(href: string, label: string, primary: boolean): string {
-  const bg = primary ? C.ink : C.surface
-  const fg = primary ? "#FFFFFF" : C.ink
-  const border = primary ? C.ink : C.line
-  return `<td style="padding:0 8px 8px 0">
-  <a href="${esc(href)}" style="display:inline-block;background:${bg};color:${fg};border:1px solid ${border};border-radius:999px;padding:10px 18px;font-family:${FONT};font-size:14px;font-weight:600;line-height:18px;text-decoration:none;white-space:nowrap">${esc(label)}</a>
-</td>`
+function marker(): string {
+  return `<img src="${ASSETS}/marker.png" width="12" height="8" alt="" style="display:inline-block;border:0;width:12px;height:8px;margin-right:8px;vertical-align:1px">`
+}
+
+function label(text: string): string {
+  return `<p style="margin:0 0 12px;font-family:${FONT};font-size:12px;line-height:16px;font-weight:600;color:${C.muted};letter-spacing:0.2px">${marker()}${esc(text)}</p>`
+}
+
+function button(href: string, text: string, primary: boolean): string {
+  const style = primary
+    ? `background:${C.accent};color:${C.onAccent};border:1px solid ${C.accent}`
+    : `background:${C.surface};color:${C.ink};border:1px solid ${C.line}`
+  return `<td style="padding:0 8px 8px 0"><a href="${esc(href)}" style="display:inline-block;${style};border-radius:999px;padding:11px 20px;font-family:${FONT};font-size:14px;font-weight:600;line-height:18px;text-decoration:none;white-space:nowrap">${esc(text)}</a></td>`
+}
+
+function pill(text: string): string {
+  return `<span style="display:inline-block;margin:0 6px 8px 0;background:${C.raised};border:1px solid ${C.line};border-radius:999px;padding:6px 12px;font-family:${FONT};font-size:12px;line-height:16px;font-weight:600;color:${C.ink};white-space:nowrap">${esc(text)}</span>`
+}
+
+function detail(k: string, v: string, href?: string): string {
+  const value = href
+    ? `<a href="${esc(href)}" style="color:${C.ink};text-decoration:none;word-break:break-all">${esc(v)}</a>`
+    : esc(v)
+  return `<tr>
+  <td style="padding:14px 0;border-top:1px solid ${C.line};font-family:${FONT};font-size:13px;line-height:20px;color:${C.faint};width:120px;vertical-align:top">${esc(k)}</td>
+  <td style="padding:14px 0;border-top:1px solid ${C.line};font-family:${FONT};font-size:14px;line-height:20px;color:${C.ink};font-weight:600;vertical-align:top">${value}</td>
+</tr>`
 }
 
 export function leadEmail(lead: LeadEmailInput): { subject: string; html: string; text: string } {
   const digits = phoneDigits(lead.phone)
-  const firstName = lead.name.split(/\s+/)[0] || lead.name
-  const rest = lead.name.slice(firstName.length)
+  const parts = lead.name.trim().split(/\s+/)
+  const first = parts[0] || lead.name
+  const rest = parts.slice(1).join(" ")
+  const no = String(lead.id).padStart(3, "0")
   const subject = `New enquiry: ${lead.name}, ${lead.company}${lead.projectType ? ` (${lead.projectType})` : ""}`
 
-  const details: [string, string][] = [
-    ["Business", lead.company],
-    ["Phone / WhatsApp", lead.phone],
-    ["Email", lead.email || "Not given"],
-    ["Looking for", lead.projectType || "Not given"],
-    ["Budget", lead.budget || "Not given"],
-    ["Timeline", lead.timeline || "Not given"],
-  ]
+  const pills = [lead.projectType, lead.budget && `Budget ${lead.budget}`, lead.timeline && `Timeline ${lead.timeline}`]
+    .filter(Boolean)
+    .map((p) => pill(p as string))
+    .join("")
 
   const actions = [
     digits ? button(`https://wa.me/${digits}`, "WhatsApp", true) : "",
     digits ? button(`tel:+${digits}`, "Call", false) : "",
-    lead.email
-      ? button(`mailto:${lead.email}?subject=${encodeURIComponent(`Re: your enquiry to SiliconScale Tech`)}`, "Email", false)
-      : "",
+    lead.email ? button(`mailto:${lead.email}?subject=${encodeURIComponent("Your enquiry to SiliconScale Tech")}`, "Email", false) : "",
   ].join("")
 
-  const rows = details
-    .map(
-      ([k, v], i) => `<tr>
-  <td style="padding:12px 0;border-top:${i === 0 ? "0" : `1px solid ${C.line}`};font-family:${FONT};font-size:13px;line-height:18px;color:${C.muted};width:130px;vertical-align:top">${esc(k)}</td>
-  <td style="padding:12px 0;border-top:${i === 0 ? "0" : `1px solid ${C.line}`};font-family:${FONT};font-size:14px;line-height:20px;color:${v === "Not given" ? C.muted : C.ink};font-weight:${v === "Not given" ? 400 : 600};vertical-align:top">${esc(v)}</td>
-</tr>`,
-    )
-    .join("")
+  const details = [
+    detail("Phone", lead.phone, digits ? `tel:+${digits}` : undefined),
+    detail("Email", lead.email || "Not given", lead.email ? `mailto:${lead.email}` : undefined),
+    detail("Business", lead.company),
+    detail("Sent from", `siliconscale.dev${lead.page || "/contact"}`, `${SITE}${lead.page || "/contact"}`),
+  ].join("")
 
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="supported-color-schemes" content="light">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
 <title>${esc(subject)}</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light dark; supported-color-schemes: light dark; }
+  body { margin:0; padding:0; background:${C.ground}; }
+  a[x-apple-data-detectors] { color:inherit !important; text-decoration:none !important; }
+  @media (max-width:480px) {
+    .ss-pad { padding-left:22px !important; padding-right:22px !important; }
+    .ss-h1 { font-size:30px !important; line-height:38px !important; }
+  }
+</style>
 </head>
 <body style="margin:0;padding:0;background:${C.ground}">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(lead.company)}: ${esc(lead.description.slice(0, 90))}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.ground}">
-<tr><td align="center" style="padding:32px 16px">
-  <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${C.ground}">${esc(lead.company)}: ${esc(lead.description.slice(0, 110))}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${C.ground}" style="background:${C.ground}">
+<tr><td align="center" style="padding:28px 12px 36px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px">
 
-    <tr><td style="padding:0 4px 20px">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-        <td><a href="${SITE}" style="text-decoration:none"><img src="${SITE}/email/lockup-on-light.png" width="151" height="28" alt="SiliconScale Tech" style="display:block;border:0;width:151px;height:28px"></a></td>
-        <td align="right" style="font-family:${FONT};font-size:12px;line-height:16px;color:${C.muted}">
-          <span style="display:inline-block;width:10px;height:10px;background:${C.accent};margin-right:6px;vertical-align:-1px"></span>Website enquiry #${lead.id}
-        </td>
-      </tr></table>
-    </td></tr>
+  <tr><td style="padding:0 6px 22px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+      <td valign="middle"><a href="${SITE}" style="text-decoration:none"><img src="${ASSETS}/lockup-on-dark.png" width="151" height="28" alt="SiliconScale Tech" style="display:block;border:0;width:151px;height:28px"></a></td>
+      <td valign="middle" align="right" style="font-family:${FONT};font-size:12px;line-height:16px;color:${C.muted};white-space:nowrap">Enquiry&nbsp;<span style="color:${C.ink};font-weight:600">#${no}</span></td>
+    </tr></table>
+  </td></tr>
 
-    <tr><td style="background:${C.surface};border:1px solid ${C.line};border-radius:16px;padding:32px">
+  <tr><td bgcolor="${C.surface}" style="background:${C.surface};border:1px solid ${C.line};border-radius:20px;overflow:hidden">
 
-      <p style="margin:0 0 8px;font-family:${FONT};font-size:13px;line-height:18px;color:${C.accentText};font-weight:600">New enquiry, ${esc(ist(lead.receivedAt))}</p>
-      <h1 style="margin:0 0 6px;font-family:${FONT};font-size:26px;line-height:34px;color:${C.ink};font-weight:600;letter-spacing:-0.3px">
-        <span style="background:${C.accent};padding:0 6px;border-radius:2px">${esc(firstName)}</span>${esc(rest)} wants to talk.
+    <img src="${ASSETS}/bars.png" width="600" alt="" style="display:block;border:0;width:100%;max-width:600px;height:auto;border-radius:20px 20px 0 0">
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="ss-pad" style="padding:4px 36px 34px">
+
+      ${label(`New enquiry, ${ist(lead.receivedAt)}`)}
+      <h1 class="ss-h1" style="margin:0 0 8px;font-family:${FONT};font-size:36px;line-height:44px;font-weight:600;letter-spacing:-0.6px;color:${C.ink}">
+        <span style="background:${C.accent};color:${C.onAccent};padding:0 8px;border-radius:3px">${esc(first)}</span>${rest ? ` ${esc(rest)}` : ""}
       </h1>
-      <p style="margin:0 0 24px;font-family:${FONT};font-size:15px;line-height:22px;color:${C.muted}">${esc(lead.company)}${lead.projectType ? `, ${esc(lead.projectType)}` : ""}</p>
+      <p style="margin:0 0 20px;font-family:${FONT};font-size:16px;line-height:24px;color:${C.muted}">wants to talk about <span style="color:${C.ink};font-weight:600">${esc(lead.company)}</span>.</p>
 
-      <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 20px"><tr>${actions}</tr></table>
+      ${pills ? `<div style="margin:0 0 14px;line-height:0">${pills}</div>` : ""}
 
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px">${rows}</table>
+      <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 30px"><tr>${actions}</tr></table>
 
-      <p style="margin:0 0 8px;font-family:${FONT};font-size:13px;line-height:18px;color:${C.muted}">What they sell and what's stuck</p>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-        <td style="background:${C.ground};border-left:3px solid ${C.accent};border-radius:4px;padding:16px 18px;font-family:${FONT};font-size:15px;line-height:23px;color:${C.ink};white-space:pre-wrap">${esc(lead.description)}</td>
+      ${label("The brief")}
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 30px"><tr>
+        <td bgcolor="${C.raised}" style="background:${C.raised};border:1px solid ${C.line};border-left:3px solid ${C.accent};border-radius:12px;padding:20px 22px;font-family:${FONT};font-size:16px;line-height:26px;color:${C.ink};white-space:pre-wrap">${esc(lead.description)}</td>
       </tr></table>
 
-    </td></tr>
+      ${label("Contact")}
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${details}</table>
 
-    <tr><td style="padding:20px 4px 0;font-family:${FONT};font-size:12px;line-height:18px;color:${C.muted}">
-      Sent from the contact form on <a href="${SITE}${esc(lead.page || "/contact")}" style="color:${C.accentText};text-decoration:none">siliconscale.dev${esc(lead.page || "/contact")}</a>.
-      ${lead.email ? "Replying to this email answers them directly." : "They left no email; reach them by phone or WhatsApp."}
-      A copy is saved as lead #${lead.id}.
-    </td></tr>
+    </td></tr></table>
+  </td></tr>
 
-  </table>
+  <tr><td style="padding:22px 6px 0;font-family:${FONT};font-size:12px;line-height:19px;color:${C.faint}">
+    ${lead.email ? `Reply to this email to answer ${esc(first)} directly.` : `${esc(first)} left no email; reach them on WhatsApp or by phone.`}
+    A copy is saved on the website as enquiry #${no}.
+  </td></tr>
+
+</table>
 </td></tr>
 </table>
 </body>
 </html>`
 
   const text = [
-    `New enquiry from ${lead.name}, ${lead.company}`,
+    `New enquiry #${no} from ${lead.name}, ${lead.company}`,
     ist(lead.receivedAt),
     "",
-    ...details.map(([k, v]) => `${k}: ${v}`),
+    `Looking for: ${lead.projectType || "Not given"}`,
+    `Budget: ${lead.budget || "Not given"}`,
+    `Timeline: ${lead.timeline || "Not given"}`,
+    `Phone: ${lead.phone}`,
+    `Email: ${lead.email || "Not given"}`,
     "",
-    "What they sell and what's stuck:",
+    "The brief:",
     lead.description,
     "",
     digits ? `WhatsApp: https://wa.me/${digits}` : "",
-    `Sent from siliconscale.dev${lead.page || "/contact"}. Lead #${lead.id}`,
-  ]
-    .filter((l) => l !== null)
-    .join("\n")
+    `Sent from siliconscale.dev${lead.page || "/contact"}`,
+  ].join("\n")
 
   return { subject, html, text }
 }
