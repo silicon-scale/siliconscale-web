@@ -1,9 +1,11 @@
 /**
  * Cookie consent and the analytics it unlocks.
  *
- * Nothing that sets non-essential cookies loads until the visitor accepts:
- * Google Consent Mode v2 starts "denied" (set inline in index.html), and
- * GA4 (gtag.js) and Microsoft Clarity are only injected after consent.
+ * Google Consent Mode v2, advanced (set inline in index.html): the Google tag
+ * loads on every visit with all storage denied, so it sets no cookies and only
+ * sends cookieless pings. Accepting grants analytics_storage and ad_user_data;
+ * ad_storage and ad_personalization always stay denied (no advertising
+ * cookies). Microsoft Clarity is injected only after consent.
  * The choice lives in localStorage under CONSENT_KEY; "Cookie settings"
  * in the footer reopens the banner so it can be changed at any time.
  */
@@ -11,10 +13,12 @@
 export const CONSENT_KEY = 'ss-consent'
 export const CONSENT_VERSION = 1
 export const GA_ID = 'G-4HEME52XWZ'
-/** Google Ads account tag, used only to count contact-form enquiries from ads. */
+/** Google Ads account tag, used only to count enquiries that came from ads. */
 export const ADS_ID = 'AW-18641423657'
 /** Google Ads conversion action "Submit lead form". */
 export const ADS_LEAD_CONVERSION = 'AW-18641423657/TJkFCPay8s4dEKma9rhF'
+/** Google Ads conversion action "Contact click (WhatsApp, phone, email)". */
+export const ADS_CONTACT_CONVERSION = 'AW-18641423657/sv-BCMetz9AdEKma9rhF'
 const CLARITY_ID = (import.meta.env.VITE_CLARITY_ID as string | undefined)?.trim() || ''
 
 export type ConsentState = {
@@ -28,7 +32,10 @@ type ConsentWindow = Window & {
   dataLayer?: unknown[]
   gtag?: (...args: unknown[]) => void
   clarity?: ((...args: unknown[]) => void) & { q?: unknown[] }
+  /** Analytics consent has been applied on this page (cookies may exist). */
   __ssAnalyticsLoaded?: boolean
+  /** The Google tag (gtag.js) has been added to this page. */
+  __ssTagLoaded?: boolean
 }
 
 const w = () => window as ConsentWindow
@@ -75,29 +82,41 @@ function injectScript(src: string) {
   document.head.appendChild(s)
 }
 
-/**
- * Loads GA4 and, when configured, Microsoft Clarity, right after the visitor
- * accepts. Returning visitors who already accepted are handled earlier by the
- * inline script in index.html, which sets __ssAnalyticsLoaded.
- */
-export function loadAnalytics() {
-  const win = w()
-  if (win.__ssAnalyticsLoaded || !import.meta.env.PROD) return
-  if (!/^(www\.)?siliconscale\.dev$/.test(window.location.hostname)) return
-  win.__ssAnalyticsLoaded = true
+const onProductionHost = () => import.meta.env.PROD && /^(www\.)?siliconscale\.dev$/.test(window.location.hostname)
 
+/**
+ * Adds the Google tag once. index.html normally does this on page load; this is
+ * the fallback for a page where the inline script didn't run.
+ */
+export function loadGoogleTag() {
+  const win = w()
+  if (win.__ssTagLoaded || !onProductionHost()) return
+  win.__ssTagLoaded = true
   win.gtag = win.gtag || gtag
-  win.gtag('consent', 'update', { analytics_storage: 'granted' })
   injectScript(`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`)
   win.gtag('js', new Date())
   win.gtag('config', GA_ID, { send_page_view: false })
   win.gtag('config', ADS_ID)
-  // The first page view of the visit (later ones come from the router).
-  win.gtag('event', 'page_view', {
-    page_location: window.location.href,
-    page_path: window.location.pathname + window.location.search,
-    page_title: document.title,
-  })
+}
+
+/** True once the Google tag is on the page (with or without consent). */
+export function googleTagReady(): boolean {
+  const win = w()
+  return !!win.__ssTagLoaded && typeof win.gtag === 'function'
+}
+
+/**
+ * Applies a visitor's "accept": turns on analytics cookies for GA4, lets Google
+ * Ads use the conversion data, and loads Microsoft Clarity when configured.
+ * Returning visitors who already accepted are handled earlier by the inline
+ * script in index.html, which sets __ssAnalyticsLoaded.
+ */
+export function loadAnalytics() {
+  const win = w()
+  if (win.__ssAnalyticsLoaded || !onProductionHost()) return
+  loadGoogleTag()
+  win.__ssAnalyticsLoaded = true
+  win.gtag?.('consent', 'update', { analytics_storage: 'granted', ad_user_data: 'granted' })
 
   if (CLARITY_ID) {
     const c = function (...args: unknown[]) {
@@ -131,7 +150,7 @@ export function saveConsent(analytics: boolean) {
   if (analytics) {
     loadAnalytics()
   } else {
-    win.gtag?.('consent', 'update', { analytics_storage: 'denied' })
+    win.gtag?.('consent', 'update', { analytics_storage: 'denied', ad_user_data: 'denied' })
     if (win.__ssAnalyticsLoaded) {
       // Scripts already on the page can't be unloaded; stop new cookies and
       // reload so the rest of the visit runs without them.
