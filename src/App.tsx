@@ -15,6 +15,7 @@ import { PerfDebugOverlay } from "./components/PerfDebugOverlay"
 import { LenisProvider, useLenis } from "./providers/LenisProvider"
 import { detectPreferReducedEffects } from "./hooks/usePreferReducedEffects"
 import { useI18n } from "./i18n/I18nContext"
+import { CursorLabel } from "./components/ui/CursorLabel"
 
 const HomeSections = lazy(() =>
   import("./components/home/HomeSections").then((m) => ({ default: m.HomeSections })),
@@ -80,8 +81,13 @@ function isAdminPath(pathname: string): boolean {
 
 function RouteFallback() {
   return (
-    <div className="flex min-h-[40vh] items-center justify-center px-4" role="status">
-      <p className="text-sm text-white/45">Loading…</p>
+    <div className="rf" role="status">
+      <span className="rf-tiles" aria-hidden>
+        <i />
+        <i />
+        <i />
+      </span>
+      <span className="sr-only">Loading…</span>
     </div>
   )
 }
@@ -175,15 +181,18 @@ function AppContent() {
         Skip to main content
       </a>
       {!admin ? <Navbar /> : null}
+      {!admin ? <CursorLabel /> : null}
 
       <main className="relative" id="main-content">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}
-            initial={{ opacity: 0, y: admin ? 0 : 20 }}
+            initial={{ opacity: 0, y: admin ? 0 : 14 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: admin ? 0 : -20 }}
-            transition={{ duration: admin ? 0.15 : 0.4, ease: "easeInOut" }}
+            // Leaving is quick and plain, arriving eases out: the wait between pages is
+            // the part people feel, so the old page clears in a sixth of a second.
+            exit={{ opacity: 0, transition: { duration: admin ? 0.12 : 0.16, ease: [0.4, 0, 1, 1] } }}
+            transition={{ duration: admin ? 0.15 : 0.42, ease: [0.22, 1, 0.36, 1] }}
             className="min-h-screen"
             layout={false}
           >

@@ -4390,3 +4390,96 @@ html[lang='te'] :is(h1, h2, h3, h4):not([data-no-i18n] *) { line-height: 1.32 !i
 html[lang='te'] .hm-display { font-size: clamp(2.3rem, 6.4vw, 5.2rem) !important; line-height: 1.28 !important; }
 html[lang='te'] .hr-line { padding-block: 0.16em; margin-block: -0.16em; }
 html[lang='te'] .hm-mark { padding-block: 0.06em; }
+
+/* =====================================================================
+ * Craft layer — the small things: selection, wrapping, menu links, the
+ * pointer label, the page loader. All motion here is transform and opacity.
+ * ===================================================================== */
+::selection { background: #8fabd4; color: #07090c; }
+html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 6.5rem; scrollbar-color: #a9b4c2 transparent; }
+.hm p, .hm li, .bp-prose p { text-wrap: pretty; }
+.hm :is(h1, h2, h3) { text-wrap: balance; }
+.hm input, .hm textarea, .hm select { caret-color: #4a6890; accent-color: #4a6890; }
+
+/* Menu links: Sora like the rest of the site, with the brand's slanted tile as the underline. */
+.nv-link {
+  display: inline-block;
+  padding: 0.4rem 0;
+  font-family: 'Sora', 'Anek Telugu', 'Sora Fallback', system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #0b1220;
+  transition: color 0.18s ease-out;
+}
+.nv-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.1rem;
+  height: 3px;
+  border-radius: 1px;
+  background: #8fabd4;
+  transform: skewX(-14deg) scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nv-link[aria-current='page'] .nv-line { transform: skewX(-14deg) scaleX(1); background: #4a6890; }
+@media (hover: hover) {
+  .nv-link:hover { color: #2f4a70; }
+  .nv-link:hover .nv-line { transform: skewX(-14deg) scaleX(1); }
+}
+.nv-link:active { color: #4a6890; }
+
+/* Language link in the menu bar and the phone menu. */
+.nv-lang, .mm-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'Sora', 'Anek Telugu', 'Sora Fallback', system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #4b5563;
+  border-radius: 4px;
+  transition: color 0.18s ease-out;
+}
+.nv-lang-tile { width: 0.62rem; height: 0.45rem; border-radius: 1.5px; background: #8fabd4; transform: skewX(-14deg); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) {
+  .nv-lang:hover, .mm-lang:hover { color: #0b1220; }
+  .nv-lang:hover .nv-lang-tile, .mm-lang:hover .nv-lang-tile { transform: skewX(-14deg) scaleX(1.5); }
+}
+.nv-lang:focus-visible, .mm-lang:focus-visible { outline: 2px solid #4a6890; outline-offset: 4px; }
+.mm-lang { margin-bottom: 0.9rem; font-size: 0.95rem; }
+@media (max-width: 1099px) { .nv-lang { display: none; } }
+
+/* Pointer label over work cards. */
+.cl { position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none; will-change: transform; }
+.cl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.8rem 0.5rem 0.9rem;
+  border-radius: 99px;
+  background: #0b1220;
+  color: #fff;
+  font-family: 'Sora', 'Anek Telugu', 'Sora Fallback', system-ui, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 12px 28px -14px rgba(11, 18, 32, 0.8);
+  opacity: 0;
+  transform: translate(16px, 18px) scale(0.7);
+  transform-origin: 0 0;
+  transition: opacity 0.14s ease-out, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cl[data-on='true'] .cl-pill { opacity: 1; transform: translate(16px, 18px) scale(1); }
+
+/* Page loader: three brand tiles, shown only if a page takes longer than a moment. */
+.rf { display: grid; min-height: 46vh; place-items: center; }
+.rf-tiles { display: inline-flex; gap: 0.4rem; opacity: 0; animation: rf-show 0.2s ease-out 0.18s forwards; }
+.rf-tiles i { width: 0.9rem; height: 1.5rem; border-radius: 0.22rem; background: #d9dfe7; transform: skewX(-14deg); animation: rf-tile 0.9s ease-in-out infinite; }
+.rf-tiles i:nth-child(2) { animation-delay: 0.12s; }
+.rf-tiles i:nth-child(3) { animation-delay: 0.24s; background: #8fabd4; }
+@keyframes rf-show { to { opacity: 1; } }
+@keyframes rf-tile { 0%, 100% { opacity: 0.35; transform: skewX(-14deg) translateY(0); } 40% { opacity: 1; transform: skewX(-14deg) translateY(-22%); } }
+@media (prefers-reduced-motion: reduce) { .rf-tiles i { animation: none; } }

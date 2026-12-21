@@ -62,3 +62,20 @@ export function LanguageSwitcher() {
     </span>
   )
 }
+
+/**
+ * Menu-bar language link. With one extra language it is a single link to the
+ * other version of this page; the footer lists every language.
+ */
+export function NavLanguage({ className = '' }: { className?: string }) {
+  const { locale } = useI18n()
+  const here = typeof window === 'undefined' ? '/' : splitLocale(window.location.pathname).path
+  const other = locale ? ('en' as const) : LOCALES[0]
+  const href = other === 'en' ? here : localePath(other, isLocalizedPath(here) ? here : '/')
+  return (
+    <a className={className} href={href} hrefLang={other} lang={other} data-no-i18n>
+      <span className="nv-lang-tile" aria-hidden />
+      {LOCALE_NAMES[other]}
+    </a>
+  )
+}
