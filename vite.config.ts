@@ -75,7 +75,7 @@ function routePreload(): Plugin {
         }
         if (!table.length) return html;
         const script =
-          `<script>(function(){try{var p=location.pathname.replace(/\\/+$/,"")||"/",t=${JSON.stringify(table)};` +
+          `<script>(function(){try{var p=location.pathname.replace(/^\\/(te|hi)(?=\\/|$)/,"").replace(/\\/+$/,"")||"/",t=${JSON.stringify(table)};` +
           `for(var i=0;i<t.length;i++){if(new RegExp(t[i][0]).test(p)){` +
           `t[i][1].forEach(function(f){var l=document.createElement("link");l.rel="modulepreload";l.href="/"+f;document.head.appendChild(l)});` +
           `t[i][2].forEach(function(f){var l=document.createElement("link");l.rel="preload";l.as="style";l.href="/"+f;document.head.appendChild(l)});` +

@@ -300,7 +300,7 @@ export function IntroLoader({ visible, onExitComplete, onExitStart }: IntroLoade
           gap: 0.9rem;
           margin-top: clamp(1.1rem, 3vw, 1.6rem);
           padding-left: 1.5%;
-          font-family: 'Sora', 'Sora Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+          font-family: 'Sora', 'Anek Telugu', 'Sora Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
           font-size: clamp(0.7rem, 0.6rem + 0.35vw, 0.8rem);
           color: rgba(11, 18, 32, 0.55);
         }

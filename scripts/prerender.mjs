@@ -33,6 +33,17 @@ const ROUTES = [
   "/work/plaam",
   "/work/dden",
   "/work/micronano-rnd",
+  // Telugu (keep in step with LOCALIZED_PATHS in lib/server/locales.ts)
+  "/te",
+  "/te/services",
+  "/te/services/shopify-development",
+  "/te/services/headless-shopify",
+  "/te/services/store-ops",
+  "/te/whatsapp-agent",
+  "/te/work",
+  "/te/about",
+  "/te/team",
+  "/te/contact",
 ]
 const OUT = "lib/server/prerender-content.ts"
 

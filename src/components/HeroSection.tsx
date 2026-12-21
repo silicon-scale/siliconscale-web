@@ -10,10 +10,10 @@ import {
   useRef,
   useState,
   type CSSProperties,
-  type ReactNode,
-} from 'react'
+  type ReactNode, useMemo } from 'react'
 
 import { OptimizedImage } from './OptimizedImage'
+import { useI18n } from '@/i18n/I18nContext'
 import { useReveal } from '../context/RevealContext'
 import { useSectionInView } from '@/hooks/useSectionInView'
 import { trackEvent } from '@/utils/analytics'
@@ -417,6 +417,12 @@ function HeroSectionComponent() {
 
   const animate = !prefersReducedMotion
 
+  // The headline is animated word by word, so it is translated as a whole here
+  // (word order differs by language) rather than by the page-level text layer.
+  const { t } = useI18n()
+  const headline = useMemo(() => t(HEADLINE.join(' ')).split(' '), [t])
+  const markWord = t('sells.')
+
   const onStart = useCallback(() => trackEvent('cta_click', { location: 'hero' }), [])
   const onWork = useCallback(() => trackEvent('cta_click', { location: 'hero_work' }), [])
 
@@ -438,20 +444,20 @@ function HeroSectionComponent() {
           </p>
 
           <h1 className="hm-display mt-6" aria-label="We build software that sells.">
-            {HEADLINE.map((w, i) => (
+            {headline.map((w, i) => (
               <Fragment key={w}>
-              <span className="hr-line" aria-hidden>
+              <span className="hr-line" aria-hidden data-no-i18n>
                 <span className="hr-word" style={{ '--hd': `${0.12 + i * 0.075}s` } as CSSProperties}>
-                  {w === 'sells.' ? (
+                  {w === markWord ? (
                     <span className="hm-mark" data-ready={revealClassOn ? 'true' : 'false'}>
-                      sells.
+                      {w}
                     </span>
                   ) : (
                     w
                   )}
                 </span>
               </span>
-              {i < HEADLINE.length - 1 ? ' ' : null}
+              {i < headline.length - 1 ? ' ' : null}
               </Fragment>
             ))}
           </h1>

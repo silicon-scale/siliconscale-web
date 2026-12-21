@@ -14,6 +14,7 @@ import { syncDocumentSeoForPath } from "./lib/document-seo"
 import { PerfDebugOverlay } from "./components/PerfDebugOverlay"
 import { LenisProvider, useLenis } from "./providers/LenisProvider"
 import { detectPreferReducedEffects } from "./hooks/usePreferReducedEffects"
+import { useI18n } from "./i18n/I18nContext"
 
 const HomeSections = lazy(() =>
   import("./components/home/HomeSections").then((m) => ({ default: m.HomeSections })),
@@ -353,6 +354,7 @@ function AppContent() {
 }
 
 export default function App() {
+  const { locale } = useI18n()
   const [playIntro] = useState(() => shouldPlayIntro(window.location.pathname))
   const [loaderMounted, setLoaderMounted] = useState(playIntro)
   const [loaderVisible, setLoaderVisible] = useState(playIntro)
@@ -383,6 +385,7 @@ export default function App() {
 
   return (
     <Router
+      basename={locale ? `/${locale}` : undefined}
       future={{
         v7_startTransition: true,
         v7_relativeSplatPath: true,

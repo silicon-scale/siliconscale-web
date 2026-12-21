@@ -7,7 +7,7 @@ import { Instagram, Linkedin, Facebook, X as XIcon, Mail } from 'lucide-react'
 import { useSectionInView } from '@/hooks/useSectionInView'
 import { FOCUS_RING } from '@/lib/focus'
 import { openConsentSettings } from '@/lib/consent'
-import { CurrencySwitcher } from '@/components/CurrencyControls'
+import { CurrencySwitcher, LanguageSwitcher } from '@/components/CurrencyControls'
 import lockup from '@/assets/siliconscale-lockup.svg'
 import { MARK_TILES, WORD_SILICONSCALE, WORD_TECH } from '@/components/brand/lockupPaths'
 import '@/components/home/home.css'
@@ -151,6 +151,7 @@ function FooterComponent() {
         <div className="ft-bottom">
           <span>© {new Date().getFullYear()} SiliconScale Tech. All rights reserved.</span>
           <span>Built in India</span>
+          <LanguageSwitcher />
           <CurrencySwitcher />
           <button type="button" onClick={toTop} className={`ft-top-btn ${FOCUS_RING}`}>
             Back to top
