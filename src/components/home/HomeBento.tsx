@@ -11,6 +11,7 @@ import ddenLogo from '@/assets/clients/dden.webp'
 import { CtaButton } from './CtaButton'
 import './home.css'
 import { useMoney } from '@/context/CurrencyContext'
+import { Marked } from '@/i18n/Marked'
 
 /*
  * "Built for businesses that need it to actually work."
@@ -337,7 +338,7 @@ export function HomeBento() {
           <div>
             <p className="hm-kicker">How we work</p>
             <h2 id="hb-heading" className="hm-h2 mt-5 max-w-[16ch]">
-              Built for businesses that need it to <span className="hm-mark">actually work.</span>
+              <Marked>{'Built for businesses that need it to [[actually work.]]'}</Marked>
             </h2>
           </div>
           <p className="hm-lede !text-[0.95rem] md:max-w-[22rem] md:pb-2">

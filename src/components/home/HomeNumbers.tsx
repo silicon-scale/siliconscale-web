@@ -10,6 +10,7 @@ import workmitraLogo from '@/assets/clients/workmitra.webp'
 import ddenLogo from '@/assets/clients/dden.webp'
 import './home.css'
 import { Money } from '@/context/CurrencyContext'
+import { Marked } from '@/i18n/Marked'
 
 /*
  * Numbers we can back up — every figure printed as a receipt with its
@@ -182,7 +183,7 @@ export function HomeNumbers() {
           <div>
             <p className="hm-kicker">Proof</p>
             <h2 id="hm-numbers" className="hm-h2 mt-5">
-              <span className="hm-mark">Numbers</span> we can back up.
+              <Marked>{'[[Numbers]] we can back up.'}</Marked>
             </h2>
           </div>
           <p className="hm-lede nb-lede">

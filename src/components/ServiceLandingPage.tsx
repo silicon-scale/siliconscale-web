@@ -11,26 +11,10 @@ import '@/components/home/home.css'
 import '@/components/agent/live-agent.css'
 import './service-landing.css'
 import { useMoney } from '@/context/CurrencyContext'
-import { useI18n } from '@/i18n/I18nContext'
+import { Marked, markPhrase } from '@/i18n/Marked'
 import { CurrencyNote } from '@/components/CurrencyControls'
 
 /** Splits the h1 so the marked words sit on the Signal Blue band. */
-function Headline({ text: sourceText, mark: sourceMark }: { text: string; mark: string }) {
-  // Headline and highlighted phrase are translated together so the highlight still lands inside it.
-  const { t } = useI18n()
-  const text = t(sourceText)
-  const mark = t(sourceMark)
-  const at = text.lastIndexOf(mark)
-  if (at < 0) return <>{text}</>
-  return (
-    <span data-no-i18n>
-      {text.slice(0, at)}
-      <span className="hm-mark">{mark}</span>
-      {text.slice(at + mark.length)}
-    </span>
-  )
-}
-
 export default function ServiceLandingPage() {
   const { slug = '' } = useParams()
   const { mAll } = useMoney()
@@ -51,7 +35,7 @@ export default function ServiceLandingPage() {
           </nav>
           <p className="hm-kicker tm-in">{page.kicker}</p>
           <h1 id="svl-heading" className="sp-title tm-in" style={{ '--d': '0.08s' } as CSSProperties}>
-            <Headline text={page.h1} mark={page.mark} />
+            <Marked>{markPhrase(page.h1, page.mark)}</Marked>
           </h1>
           <p className="hm-lede tm-in mt-6" style={{ '--d': '0.18s' } as CSSProperties}>
             {page.lede}

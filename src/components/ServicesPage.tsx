@@ -1,4 +1,5 @@
 'use client'
+import { Marked } from '@/i18n/Marked'
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
@@ -467,7 +468,7 @@ export default function ServicesPage() {
           <div>
             <p className="hm-kicker tm-in">Shopify stores, platforms and AI agents</p>
             <h1 id="services-heading" className="sp-title tm-in" style={{ '--d': '0.08s' } as CSSProperties}>
-              Everything your business runs on, built by <span className="hm-mark">one team.</span>
+              <Marked>{'Everything your business runs on, built by [[one team.]]'}</Marked>
             </h1>
             <p className="hm-lede tm-in mt-6" style={{ '--d': '0.18s' } as CSSProperties}>
               Stores, platforms, AI agents, integrations and the care that keeps them running. Pick the problem you

@@ -7,6 +7,7 @@ import founder from '@/assets/tillu.webp'
 import './home.css'
 import { getAttribution } from '@/lib/attribution'
 import { Money } from '@/context/CurrencyContext'
+import { Marked } from '@/i18n/Marked'
 
 /*
  * Contact — the original EmailJS form (same fields, honeypot, rate limit and
@@ -207,7 +208,7 @@ export function HomeContact({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' }) {
           <div className="hc-left">
             <p className="hm-kicker">Let’s talk</p>
             <Heading id="hc-heading" className="hc-title">
-              Ready to <span className="hc-dim">build</span> something that <span className="hm-mark">sells?</span>
+              <Marked>{'Ready to {{build}} something that [[sells?]]'}</Marked>
             </Heading>
             <p className="hc-lede">
               Tell us what you sell and where it’s stuck. We’ll come back with how we’d build it, a

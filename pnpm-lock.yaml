@@ -11,6 +11,12 @@ importers:
       '@emailjs/browser':
         specifier: ^4.4.1
         version: 4.4.1
+      '@fontsource/anek-devanagari':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/anek-tamil':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/anek-telugu':
         specifier: 5.3.1
         version: 5.3.1
@@ -23,6 +29,12 @@ importers:
       '@fontsource/instrument-serif':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource/noto-nastaliq-urdu':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/noto-sans-arabic':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/open-sans':
         specifier: ^5.3.0
         version: 5.3.0
@@ -1471,6 +1483,12 @@ packages:
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
 
+  '@fontsource/anek-devanagari@5.3.1':
+    resolution: {integrity: sha512-474B976ckdXgWkSHwW87AIC03SBEkpxUalaUWgFqUsgwP1Bd4y3413BWtjOprNL5WWxfmVHWHNRtsUMavt9Wcw==}
+
+  '@fontsource/anek-tamil@5.3.1':
+    resolution: {integrity: sha512-KIC7Vu2yhg/FrlSBSoqVbXmR+zP9XPtTYt33nhPBLe42S+W882NKrRziYfFocoQazkxzTQw0VLB6vt7tLrFBcQ==}
+
   '@fontsource/anek-telugu@5.3.1':
     resolution: {integrity: sha512-v4/G7QKuVa4V5y7utWxQR2ZU7NatP/7/Zt//b8Qcvt56sz9OxR/M14aimFErtQc8yn9CdNTOjgZp1zFauXrxYA==}
 
@@ -1482,6 +1500,12 @@ packages:
 
   '@fontsource/instrument-serif@5.3.0':
     resolution: {integrity: sha512-mDiaIg0u67sYV59fie92Wz4sM8UiVlbL7fLxnFPCKkX15DMASEnQTREbaP5S5/3DCcsoAOcQ0sV9E4AeY4QqYQ==}
+
+  '@fontsource/noto-nastaliq-urdu@5.3.1':
+    resolution: {integrity: sha512-Ie9n3oPY2oJSjX7+P00pjwErOjgLClWDve/5caTf1vU8OC7cf31b68TXEWO29sSZeu93r0yUIqylqkOlitOsxg==}
+
+  '@fontsource/noto-sans-arabic@5.3.1':
+    resolution: {integrity: sha512-kQoLozJlnAR0r5FUiY/oeZ1B73CDFvETdtgG4nmmDaZli8R4jWWxoBQbeq2LB/jDmf9k35/NwgnZe4xfwBITcg==}
 
   '@fontsource/open-sans@5.3.0':
     resolution: {integrity: sha512-V1bdMlGNyZrJwzrdusshMOw2YR0aqYDL7kOo9dkxUEKl8dFv66A9HLckOOXl572sG/7ohhDQrCrTFGSn9LZcSw==}
@@ -6862,6 +6886,10 @@ snapshots:
 
   '@floating-ui/utils@0.2.11': {}
 
+  '@fontsource/anek-devanagari@5.3.1': {}
+
+  '@fontsource/anek-tamil@5.3.1': {}
+
   '@fontsource/anek-telugu@5.3.1': {}
 
   '@fontsource/bagel-fat-one@5.3.0': {}
@@ -6869,6 +6897,10 @@ snapshots:
   '@fontsource/dm-mono@5.3.0': {}
 
   '@fontsource/instrument-serif@5.3.0': {}
+
+  '@fontsource/noto-nastaliq-urdu@5.3.1': {}
+
+  '@fontsource/noto-sans-arabic@5.3.1': {}
 
   '@fontsource/open-sans@5.3.0': {}
 

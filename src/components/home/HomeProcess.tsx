@@ -5,6 +5,7 @@ import { FOCUS_RING } from '@/lib/focus'
 import { trackEvent } from '@/utils/analytics'
 import siriStore from '@/assets/hero/siri-desktop-full.webp?responsive'
 import './home.css'
+import { Marked } from '@/i18n/Marked'
 
 /*
  * "How we ship ideas that work."
@@ -317,7 +318,7 @@ export function HomeProcess() {
       <div>
         <p className="hm-kicker">Process</p>
         <h2 id="hp-heading" className="hp-title">
-          How we ship ideas that <span className="hm-mark">work.</span>
+          <Marked>{'How we ship ideas that [[work.]]'}</Marked>
         </h2>
       </div>
       <div className="hp-head-aside">

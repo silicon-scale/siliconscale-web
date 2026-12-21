@@ -49,13 +49,10 @@
 @import "@fontsource/instrument-serif/latin-ext-400-italic.css";
 
 /*
- * Telugu. Sora has no Telugu letters, so they are set in Anek Telugu, a
- * geometric family that sits well beside it. Each file carries a unicode-range
- * for the Telugu block only: browsers download it only on pages that show Telugu.
+ * Other scripts (Telugu, Devanagari, Tamil, Arabic, Japanese, Korean) are not
+ * loaded here. Each language has a small file in src/i18n/fonts that defines
+ * the 'SS Script' family, and only that language's pages load it.
  */
-@import '@fontsource/anek-telugu/telugu-400.css';
-@import '@fontsource/anek-telugu/telugu-500.css';
-@import '@fontsource/anek-telugu/telugu-600.css';
 
 /*
  * Metric-matched fallbacks for Sora. Until Sora arrives, text is set in the

@@ -6,6 +6,7 @@ import { FOCUS_RING } from '@/lib/focus'
 import { LiveAgent } from './LiveAgent'
 import '@/components/home/home.css'
 import './live-agent.css'
+import { Marked } from '@/i18n/Marked'
 
 /** The agent's public WhatsApp number, digits with country code. Empty until it is live. */
 const WHATSAPP_NUMBER = ((import.meta.env.VITE_AGENT_WHATSAPP_NUMBER as string | undefined) ?? '').replace(/\D/g, '')
@@ -36,7 +37,7 @@ export default function WhatsAppAgentPage() {
         <div className="hm-shell">
           <p className="hm-kicker tm-in">Live demo</p>
           <h1 id="la-heading" className="sp-title tm-in" style={{ '--d': '0.08s' } as CSSProperties}>
-            Order on WhatsApp, from a <span className="hm-mark">real agent.</span>
+            <Marked>{'Order on WhatsApp, from a [[real agent.]]'}</Marked>
           </h1>
           <p className="hm-lede tm-in mt-6" style={{ '--d': '0.18s' } as CSSProperties}>
             This is our WhatsApp ordering agent, connected to a demo Shopify store. Ask for the catalogue, a photo or a

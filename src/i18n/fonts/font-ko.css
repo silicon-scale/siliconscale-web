@@ -1,0 +1,12 @@
+/*
+ * Korean.
+ * No download: the visitor's own system font, named here so every device picks
+ * a good one instead of a fallback chosen by chance.
+ */
+@font-face {
+  font-family: 'SS Script';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Apple SD Gothic Neo'), local('Pretendard'), local('Malgun Gothic'), local('Noto Sans KR'), local('Noto Sans CJK KR');
+  unicode-range: U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+FF00-FFEF;
+}

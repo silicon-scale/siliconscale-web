@@ -3,13 +3,15 @@ import App from "./App.tsx";
 import { CurrencyProvider } from "./context/CurrencyContext";
 import { I18nProvider } from "./i18n/I18nContext";
 import type { Dictionary } from "./i18n/dom-key";
-import { splitLocale } from "../lib/server/locales";
+import { LOCALE_INFO, splitLocale } from "../lib/server/locales";
 import { setSeoLocale } from "./lib/document-seo";
 import { normKey } from "./i18n/dom-key";
 import "./styles/fonts.css";
 import "./index.css";
 
 const dictionaries = import.meta.glob<{ default: Dictionary }>("./i18n/locales/*.json");
+// Fonts for scripts Sora does not cover. Latin-script languages have no file here.
+const scriptFonts = import.meta.glob("./i18n/fonts/*.css");
 
 async function start() {
   const root = document.getElementById("root")!;
@@ -22,9 +24,14 @@ async function start() {
       const [mod, dom] = await Promise.all([
         dictionaries[`./i18n/locales/${locale}.json`](),
         import("./i18n/dom"),
+        scriptFonts[`./i18n/fonts/font-${locale}.css`]?.(),
       ]);
       dict = mod.default;
-      document.documentElement.lang = locale;
+      const info = LOCALE_INFO[locale];
+      const html = document.documentElement;
+      html.lang = info.tag;
+      html.dir = info.dir;
+      html.dataset.script = info.script;
       const misses = new Set<string>();
       (window as unknown as { __ssI18nMisses?: Set<string> }).__ssI18nMisses = misses;
       dom.installDomTranslator(root, dict, (key) => misses.add(key));

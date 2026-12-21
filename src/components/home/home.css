@@ -26,7 +26,7 @@
 
   background: var(--paper);
   color: var(--ink);
-  font-family: 'Sora', 'Anek Telugu', 'Sora Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Sora', 'SS Script', 'Sora Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-feature-settings: 'ss01';
 }
 @media (min-width: 640px) { .hm { --pad-x: 2rem; } }
@@ -648,7 +648,7 @@
   border-radius: 999px;
   background: var(--cta-bg);
   color: var(--cta-fg);
-  font-family: 'Sora', 'Anek Telugu', 'Sora Fallback', system-ui, sans-serif;
+  font-family: 'Sora', 'SS Script', 'Sora Fallback', system-ui, sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -2068,7 +2068,7 @@
   overflow: hidden;
   background: #07090c;
   color: #f2f4f7;
-  font-family: 'Sora', 'Anek Telugu', 'Sora Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Sora', 'SS Script', 'Sora Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 .ft-inner {
   position: relative;
@@ -4212,7 +4212,7 @@ a.wk-also-item:hover { box-shadow: inset 0 0 0 1px #4a6890; }
   position: absolute; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column;
   width: min(100%, 26rem); height: 100dvh; padding: 1.1rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom));
   overflow-y: auto; overscroll-behavior: contain;
-  background: #f4f6f9; color: #0b1220; font-family: 'Sora', 'Anek Telugu', 'Sora Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: #f4f6f9; color: #0b1220; font-family: 'Sora', 'SS Script', 'Sora Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
   box-shadow: -30px 0 60px -30px rgba(7, 11, 19, 0.45);
   will-change: transform;
 }
@@ -4266,7 +4266,7 @@ a.wk-also-item:hover { box-shadow: inset 0 0 0 1px #4a6890; }
   position: fixed; z-index: 240; left: max(1rem, env(safe-area-inset-left)); right: 1rem;
   bottom: max(1rem, env(safe-area-inset-bottom));
   max-width: 25rem; padding: 1.15rem 1.15rem 1rem; border-radius: 1.25rem;
-  background: #fff; color: #0b1220; font-family: Sora, 'Anek Telugu', 'Sora Fallback', system-ui, sans-serif;
+  background: #fff; color: #0b1220; font-family: Sora, 'SS Script', 'Sora Fallback', system-ui, sans-serif;
   box-shadow: 0 0 0 1px rgba(11, 18, 32, 0.08), 0 24px 48px -24px rgba(11, 18, 32, 0.35);
   animation: cb-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -4384,23 +4384,177 @@ a.wk-also-item:hover { box-shadow: inset 0 0 0 1px #4a6890; }
 /* =====================================================================
  * Languages
  * ===================================================================== */
-.ft-lang { display: inline-flex; align-items: center; gap: 0.9rem; }
-.ft-lang b { font-weight: 500; color: #d9dfe7; }
-.ft-lang a { color: #808a99; text-decoration: underline; text-underline-offset: 0.25em; transition: color 0.2s; }
-.ft-lang a:hover { color: #d9dfe7; }
-.ft-lang a:focus-visible { outline: 2px solid #8fabd4; outline-offset: 3px; border-radius: 3px; }
+/* Footer and phone-menu picker: the currency picker's shape, set in each device's own fonts. */
+.ft-lang select { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.mm-lang.ft-cur { margin-bottom: 0.9rem; font-size: 0.95rem; color: #4b5563; }
+.mm-lang.ft-cur select { border-color: #d9dfe7; background-color: #fff; color: #0b1220; padding-block: 0.5rem; }
+
+/* Menu-bar language menu. */
+.lgm { position: relative; }
+.lgm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.2rem;
+  font-family: 'Sora', 'SS Script', 'Sora Fallback', system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #4b5563;
+  border-radius: 4px;
+  transition: color 0.18s ease-out;
+}
+.lgm-btn:active { transform: scale(0.97); }
+.lgm-caret { transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+.lgm[data-open='true'] .lgm-caret { transform: rotate(180deg); }
+.lgm-btn:focus-visible { outline: 2px solid #4a6890; outline-offset: 4px; }
+@media (hover: hover) {
+  .lgm-btn:hover { color: #0b1220; }
+  .lgm-btn:hover .nv-lang-tile { transform: skewX(-14deg) scaleX(1.5); }
+}
+.lgm-menu {
+  position: fixed;
+  z-index: 120;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(9.5rem, 1fr));
+  gap: 0.1rem 0.3rem;
+  width: max-content;
+  padding: 0.5rem;
+  border: 1px solid #d9dfe7;
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(11, 18, 32, 0.05), 0 14px 36px -12px rgba(11, 18, 32, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px) scale(0.98);
+  transform-origin: top center;
+  transition: opacity 0.16s ease-out, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.2s;
+}
+.lgm-menu[data-open='true'] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.lgm-menu a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.55rem;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #0b1220;
+  transition: background-color 0.14s ease-out;
+}
+.lgm-menu small { font-size: 0.72rem; font-weight: 400; color: #626c7a; }
+.lgm-menu a[aria-current='true'] { background: #eef2f8; }
+.lgm-menu a[aria-current='true'] span::after { content: ''; display: inline-block; width: 0.5rem; height: 0.36rem; margin-inline-start: 0.5rem; border-radius: 1.5px; background: #8fabd4; transform: skewX(-14deg); }
+@media (hover: hover) { .lgm-menu a:hover { background: #f4f6f9; } }
+.lgm-menu a:focus-visible { outline: 2px solid #4a6890; outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .lgm-menu, .lgm-caret { transition: none; } }
+
+/* The offer of another language, for visitors whose location suggests one. */
+.lo {
+  position: fixed;
+  left: 50%;
+  top: 5.4rem;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: min(34rem, calc(100vw - 1.5rem));
+  padding: 0.55rem 0.6rem 0.55rem 1rem;
+  border: 1px solid #d9dfe7;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(11, 18, 32, 0.05), 0 14px 36px -12px rgba(11, 18, 32, 0.22);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  color: #0b1220;
+  opacity: 0;
+  transform: translate(-50%, -10px);
+  pointer-events: none;
+  transition: opacity 0.24s ease-out, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lo[data-shown='true'] { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.lo p { margin: 0; min-width: 0; }
+.lo .nv-lang-tile { flex: none; }
+.lo-go {
+  flex: none;
+  padding: 0.42rem 0.85rem;
+  border-radius: 99px;
+  background: #0b1220;
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.16s ease-out, background-color 0.16s ease-out;
+}
+.lo-go:active { transform: scale(0.97); }
+@media (hover: hover) { .lo-go:hover { background: #1b2740; } }
+.lo-x { flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; color: #626c7a; transition: background-color 0.16s ease-out, color 0.16s ease-out; }
+@media (hover: hover) { .lo-x:hover { background: #f4f6f9; color: #0b1220; } }
+.lo-go:focus-visible, .lo-x:focus-visible { outline: 2px solid #4a6890; outline-offset: 2px; }
+@media (max-width: 480px) {
+  .lo { top: 4.6rem; gap: 0.5rem; padding-inline-start: 0.8rem; font-size: 0.82rem; border-radius: 1.1rem; }
+  .lo .nv-lang-tile { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .lo { transition: opacity 0.2s; transform: translate(-50%, 0); } }
 
 /*
- * Telugu. The script stacks vowel signs above and below the line and joins
- * letters into conjuncts, so Latin-tuned tight tracking and line heights clip
- * and crowd it. Tracking is reset, headings get room to breathe, and display
- * sizes come down a step because Telugu sets wider than Sora.
+ * Scripts other than Latin. The site's type is tuned for Sora: tight tracking,
+ * tight headline leading, italics. Other scripts need those undone, each in its
+ * own way. <html data-script> is set on translated pages only.
  */
-html[lang='te'] body *:not([data-no-i18n] *) { letter-spacing: normal !important; }
-html[lang='te'] :is(h1, h2, h3, h4):not([data-no-i18n] *) { line-height: 1.32 !important; word-break: normal; overflow-wrap: break-word; }
-html[lang='te'] .hm-display { font-size: clamp(2.3rem, 6.4vw, 5.2rem) !important; line-height: 1.28 !important; }
-html[lang='te'] .hr-line { padding-block: 0.16em; margin-block: -0.16em; }
-html[lang='te'] .hm-mark { padding-block: 0.06em; }
+html[data-script]:not([data-script='latin']) body *:not([data-no-i18n] *) { letter-spacing: normal !important; }
+html[data-script]:not([data-script='latin']) :is(em, i, cite) { font-style: normal; }
+html[data-script]:not([data-script='latin']) :is(h1, h2, h3, h4):not([data-no-i18n] *) { word-break: normal; overflow-wrap: break-word; }
+
+/* Telugu, Devanagari, Tamil: vowel signs stack above and below the line and
+ * letters join into conjuncts, so headings need room and display sizes come
+ * down a step (these scripts set wider than Sora). */
+html:is([data-script='telugu'], [data-script='devanagari'], [data-script='tamil']) :is(h1, h2, h3, h4):not([data-no-i18n] *) { line-height: 1.32 !important; }
+html:is([data-script='telugu'], [data-script='devanagari']) .hm-display { font-size: clamp(2.3rem, 6.4vw, 5.2rem) !important; line-height: 1.28 !important; }
+html[data-script='tamil'] .hm-display { font-size: clamp(2rem, 5.4vw, 4.4rem) !important; line-height: 1.3 !important; }
+html[data-script='tamil'] :is(h1, h2):not(.hm-display):not([data-no-i18n] *) { font-size: 0.86em; }
+html:is([data-script='telugu'], [data-script='devanagari'], [data-script='tamil']) .hr-line { padding-block: 0.16em; margin-block: -0.16em; }
+html:is([data-script='telugu'], [data-script='devanagari'], [data-script='tamil']) .hm-mark { padding-block: 0.06em; }
+
+/* Japanese and Korean: full-width glyphs, no italics, their own line-breaking. */
+html[data-script='cjk'] :is(h1, h2, h3, h4):not([data-no-i18n] *) { line-height: 1.34 !important; }
+html[data-script='cjk'] .hm-display { font-size: clamp(1.9rem, 4.5vw, 3.9rem) !important; line-height: 1.3 !important; }
+html[lang='ja'] :is(h1, h2, h3, .hm-lede) { word-break: auto-phrase; }
+html[data-script='cjk'] :is(h1, h2):not(.hm-display):not([data-no-i18n] *) { font-size: 0.9em; }
+html[lang='ja'] body { line-break: strict; }
+html[lang='ja'] :is(h1, h2, h3, p, li):not([data-no-i18n] *) { overflow-wrap: anywhere; }
+html[lang='ko'] :is(h1, h2, h3, h4, p, li, a, button, span):not([data-no-i18n] *) { word-break: keep-all; overflow-wrap: break-word; }
+html[data-script='cjk'] .hr-line { padding-block: 0.1em; margin-block: -0.1em; }
+
+/* Arabic: joined letters must never be tracked apart; taller line box. */
+html[data-script='arabic'] :is(h1, h2, h3, h4):not([data-no-i18n] *) { line-height: 1.4 !important; }
+html[data-script='arabic'] :is(p, li, dd, blockquote):not([data-no-i18n] *) { line-height: 1.85; }
+html[data-script='arabic'] .hm-display { font-size: clamp(2.3rem, 6.2vw, 5rem) !important; line-height: 1.32 !important; }
+html[data-script='arabic'] .hr-line { padding-block: 0.22em; margin-block: -0.22em; }
+html[data-script='arabic'] .hm-mark { padding-block: 0.08em; }
+
+/* Urdu in Nastaliq: the line slopes down to the left and stacks tall, so it
+ * needs about twice the leading of Latin text and smaller headings. */
+html[data-script='nastaliq'] :is(h1, h2, h3, h4):not([data-no-i18n] *) { line-height: 1.9 !important; font-weight: 600; }
+html[data-script='nastaliq'] :is(p, li, dd, blockquote, label, a, button, span, small, td, th, figcaption):not([data-no-i18n] *) { line-height: 2.1; }
+html[data-script='nastaliq'] .hm-display { font-size: clamp(2rem, 5.2vw, 4.2rem) !important; line-height: 1.85 !important; }
+html[data-script='nastaliq'] :is(h1, h2):not(.hm-display):not([data-no-i18n] *) { font-size: 0.84em; }
+html[data-script='nastaliq'] .hr-line { padding-block: 0.5em; margin-block: -0.5em; }
+html[data-script='nastaliq'] .hm-mark { padding-block: 0.3em; }
+
+/* German and Dutch build long compound words: let headings hyphenate rather than overflow a phone. */
+html:is([lang='de'], [lang='nl']) :is(h1, h2, h3, h4) { hyphens: auto; overflow-wrap: break-word; }
+
+/*
+ * Right to left (Arabic, Urdu). Layout follows the page direction on its own
+ * wherever it is built with flex and grid. Product mock-ups are pictures of
+ * left-to-right screens and stay that way.
+ */
+[dir='rtl'] :is(.hs-stage, .sv-scene, .sv-flow, .hp-canvas, .hp-orders, .hb-feed, .hb-flow-track, .hb-serp, .hb-pipe, .ad-phone, .ad-browser, .ad-log-list, .ad-thread, [data-no-i18n]) { direction: ltr; text-align: left; }
 
 /* =====================================================================
  * Craft layer — the small things: selection, wrapping, menu links, the
@@ -4416,7 +4570,7 @@ html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 6.5rem; scr
 .nv-link {
   display: inline-block;
   padding: 0.4rem 0;
-  font-family: 'Sora', 'Anek Telugu', 'Sora Fallback', system-ui, sans-serif;
+  font-family: 'Sora', 'SS Script', 'Sora Fallback', system-ui, sans-serif;
   font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -4442,25 +4596,7 @@ html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 6.5rem; scr
 }
 .nv-link:active { color: #4a6890; }
 
-/* Language link in the menu bar and the phone menu. */
-.nv-lang, .mm-lang {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: 'Sora', 'Anek Telugu', 'Sora Fallback', system-ui, sans-serif;
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: #4b5563;
-  border-radius: 4px;
-  transition: color 0.18s ease-out;
-}
 .nv-lang-tile { width: 0.62rem; height: 0.45rem; border-radius: 1.5px; background: #8fabd4; transform: skewX(-14deg); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
-@media (hover: hover) {
-  .nv-lang:hover, .mm-lang:hover { color: #0b1220; }
-  .nv-lang:hover .nv-lang-tile, .mm-lang:hover .nv-lang-tile { transform: skewX(-14deg) scaleX(1.5); }
-}
-.nv-lang:focus-visible, .mm-lang:focus-visible { outline: 2px solid #4a6890; outline-offset: 4px; }
-.mm-lang { margin-bottom: 0.9rem; font-size: 0.95rem; }
 @media (max-width: 1099px) { .nv-lang { display: none; } }
 
 /* Pointer label over work cards. */
@@ -4473,7 +4609,7 @@ html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 6.5rem; scr
   border-radius: 99px;
   background: #0b1220;
   color: #fff;
-  font-family: 'Sora', 'Anek Telugu', 'Sora Fallback', system-ui, sans-serif;
+  font-family: 'Sora', 'SS Script', 'Sora Fallback', system-ui, sans-serif;
   font-size: 0.76rem;
   font-weight: 500;
   white-space: nowrap;
@@ -4709,3 +4845,7 @@ html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 6.5rem; scr
   .hw-proofs > .hb-card { padding: 2.25rem; }
   .hw-proofs > .hb-search { grid-column: auto; border-top: 0; border-left: 1px solid #e3e8ef; }
 }
+
+/* Email addresses and phone numbers are typed left to right in every language. */
+[dir='rtl'] input:is([type='email'], [type='tel'], [type='url']) { direction: ltr; text-align: right; }
+[dir='rtl'] input:is([type='email'], [type='tel'], [type='url'])::placeholder { direction: rtl; text-align: right; }

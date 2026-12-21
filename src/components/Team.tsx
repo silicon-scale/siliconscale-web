@@ -1,4 +1,5 @@
 'use client'
+import { Marked } from '@/i18n/Marked'
 
 import { useCallback, useRef, type CSSProperties, type PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
@@ -142,7 +143,7 @@ export default function Team() {
             Team
           </p>
           <h1 id="tm-heading" className="tm-title tm-in" style={{ '--d': '0.08s' } as CSSProperties}>
-            The people building <span className="hm-mark">your store.</span>
+            <Marked>{'The people building [[your store.]]'}</Marked>
           </h1>
           <p className="hm-lede tm-in mt-6" style={{ '--d': '0.16s' } as CSSProperties}>
             SiliconScale is founder-led. The two of us design, build and look after every project, so

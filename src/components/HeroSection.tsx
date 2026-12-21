@@ -14,6 +14,7 @@ import {
 
 import { OptimizedImage } from './OptimizedImage'
 import { useI18n } from '@/i18n/I18nContext'
+import { parseMarked, plainMarked } from '@/i18n/Marked'
 import { useReveal } from '../context/RevealContext'
 import { useSectionInView } from '@/hooks/useSectionInView'
 import { trackEvent } from '@/utils/analytics'
@@ -38,7 +39,7 @@ import { Money } from '@/context/CurrencyContext'
  * layers drift with the pointer at different depths.
  */
 
-const HEADLINE = ['We', 'build', 'software', 'that', 'sells.'] as const
+const HEADLINE = 'We build software that [[sells.]]'
 
 function Layer({
   className,
@@ -420,8 +421,32 @@ function HeroSectionComponent() {
   // The headline is animated word by word, so it is translated as a whole here
   // (word order differs by language) rather than by the page-level text layer.
   const { t } = useI18n()
-  const headline = useMemo(() => t(HEADLINE.join(' ')).split(' '), [t])
-  const markWord = t('sells.')
+  const headlineText = t(HEADLINE)
+  // One animated unit per word; the highlighted phrase stays one unit. `gap` is
+  // false where the language writes two units with no space between them.
+  const headline = useMemo(() => {
+    const units: { text: string; mark: boolean; gap: boolean }[] = []
+    for (const part of parseMarked(headlineText)) {
+      if (part.kind === 'mark') {
+        units.push({ text: part.text, mark: true, gap: false })
+        continue
+      }
+      if (/^\s/.test(part.text) && units.length) units[units.length - 1].gap = true
+      // Japanese has no spaces: a comma is where the line may turn.
+      const words = part.text.trim().split(/\s+/).filter(Boolean)
+      words.forEach((w, i) => {
+        const pieces = w.split(/(?<=[、，])/).filter(Boolean)
+        pieces.forEach((piece, j) =>
+          units.push({
+            text: piece,
+            mark: false,
+            gap: j === pieces.length - 1 && (i < words.length - 1 || /\s$/.test(part.text)),
+          }),
+        )
+      })
+    }
+    return units
+  }, [headlineText])
 
   const onStart = useCallback(() => trackEvent('cta_click', { location: 'hero' }), [])
   const onWork = useCallback(() => trackEvent('cta_click', { location: 'hero_work' }), [])
@@ -443,21 +468,21 @@ function HeroSectionComponent() {
             Commerce engineering studio
           </p>
 
-          <h1 className="hm-display mt-6" aria-label="We build software that sells.">
+          <h1 className="hm-display mt-6" aria-label={plainMarked(headlineText)} data-i18n-done>
             {headline.map((w, i) => (
-              <Fragment key={w}>
-              <span className="hr-line" aria-hidden data-no-i18n>
-                <span className="hr-word" style={{ '--hd': `${0.12 + i * 0.075}s` } as CSSProperties}>
-                  {w === markWord ? (
-                    <span className="hm-mark" data-ready={revealClassOn ? 'true' : 'false'}>
-                      {w}
-                    </span>
-                  ) : (
-                    w
-                  )}
+              <Fragment key={`${i}-${w.text}`}>
+                <span className="hr-line" aria-hidden>
+                  <span className="hr-word" style={{ '--hd': `${0.12 + i * 0.075}s` } as CSSProperties}>
+                    {w.mark ? (
+                      <span className="hm-mark" data-ready={revealClassOn ? 'true' : 'false'}>
+                        {w.text}
+                      </span>
+                    ) : (
+                      w.text
+                    )}
+                  </span>
                 </span>
-              </span>
-              {i < headline.length - 1 ? ' ' : null}
+                {w.gap && i < headline.length - 1 ? ' ' : null}
               </Fragment>
             ))}
           </h1>

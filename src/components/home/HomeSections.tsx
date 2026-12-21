@@ -27,6 +27,7 @@ import { Voices } from './Voices'
 import './home.css'
 import { Money } from '@/context/CurrencyContext'
 import { CurrencyNote } from '@/components/CurrencyControls'
+import { Marked } from '@/i18n/Marked'
 
 /* ------------------------------------------------------------------ data */
 
@@ -350,7 +351,7 @@ function Plans() {
         <div className="mx-auto mb-10 max-w-[44rem] text-center md:mb-14">
           <p className="hm-kicker justify-center">Store Ops</p>
           <h2 id="hm-plans" className="hm-h2 mt-5">
-            We keep it running. You keep <span className="hm-mark">selling.</span>
+            <Marked>{'We keep it running. You keep [[selling.]]'}</Marked>
           </h2>
           <p className="hm-lede mx-auto mt-5">
             Pick a plan once your site is live, or ask us to take over one you already have.

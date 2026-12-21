@@ -1,4 +1,5 @@
 import { defineConfig, type Plugin } from "vite";
+import { LOCALES } from "./lib/server/locales";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { VitePWA } from 'vite-plugin-pwa';
@@ -53,6 +54,9 @@ const ROUTE_ENTRIES: [pattern: string, source: string][] = [
   ["^/whatsapp-agent$", "components/agent/WhatsAppAgentPage.tsx"],
 ];
 
+/** Language folders, longest first, for the path check in the preload script. */
+const LOCALE_CODES = [...LOCALES].sort((a, b) => b.length - a.length).join("|");
+
 function routePreload(): Plugin {
   return {
     name: "ss-route-preload",
@@ -75,7 +79,7 @@ function routePreload(): Plugin {
         }
         if (!table.length) return html;
         const script =
-          `<script>(function(){try{var p=location.pathname.replace(/^\\/(te|hi)(?=\\/|$)/,"").replace(/\\/+$/,"")||"/",t=${JSON.stringify(table)};` +
+          `<script>(function(){try{var p=location.pathname.replace(/^\\/(${LOCALE_CODES})(?=\\/|$)/,"").replace(/\\/+$/,"")||"/",t=${JSON.stringify(table)};` +
           `for(var i=0;i<t.length;i++){if(new RegExp(t[i][0]).test(p)){` +
           `t[i][1].forEach(function(f){var l=document.createElement("link");l.rel="modulepreload";l.href="/"+f;document.head.appendChild(l)});` +
           `t[i][2].forEach(function(f){var l=document.createElement("link");l.rel="preload";l.as="style";l.href="/"+f;document.head.appendChild(l)});` +
@@ -97,6 +101,11 @@ export default defineConfig({
     },
     rollupOptions: {
       output: {
+        // Language files get a recognisable name so the offline cache can skip them.
+        chunkFileNames: (chunk) =>
+          (chunk.facadeModuleId ?? "").replace(/\\/g, "/").includes("/src/i18n/locales/")
+            ? "assets/lang-[name]-[hash].js"
+            : "assets/[name]-[hash].js",
         manualChunks: {
           vendor: ['react', 'react-dom'],
           router: ['react-router-dom'],
@@ -135,6 +144,9 @@ export default defineConfig({
         'og-image.png',
       ],
       workbox: {
+        // One language's text and fonts are fetched when that language is opened,
+        // not stored on every visitor's device in advance.
+        globIgnores: ['**/lang-*.js', '**/font-*.css', '**/node_modules/**/*', 'sw.js', 'workbox-*.js'],
         // Don't serve the SPA shell for API/meta routes (was causing React 404 on /sitemap.xml)
         navigateFallbackDenylist: [
           /^\/api\//,

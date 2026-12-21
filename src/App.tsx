@@ -16,6 +16,7 @@ import { LenisProvider, useLenis } from "./providers/LenisProvider"
 import { detectPreferReducedEffects } from "./hooks/usePreferReducedEffects"
 import { useI18n } from "./i18n/I18nContext"
 import { CursorLabel } from "./components/ui/CursorLabel"
+import { LanguageOffer } from "./components/LanguageControls"
 
 const HomeSections = lazy(() =>
   import("./components/home/HomeSections").then((m) => ({ default: m.HomeSections })),
@@ -182,6 +183,7 @@ function AppContent() {
       </a>
       {!admin ? <Navbar /> : null}
       {!admin ? <CursorLabel /> : null}
+      {!admin ? <LanguageOffer /> : null}
 
       <main className="relative" id="main-content">
         <AnimatePresence mode="wait" initial={false}>

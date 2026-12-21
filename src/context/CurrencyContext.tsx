@@ -6,6 +6,7 @@ import {
   localizeMoney,
   CURRENCIES,
   rememberCurrency,
+  setActiveCurrency,
   type CurrencyCode,
 } from '@/lib/currency'
 
@@ -29,10 +30,15 @@ const CurrencyContext = createContext<CurrencyContextValue>({
 })
 
 export function CurrencyProvider({ children }: { children: ReactNode }) {
-  const [currency, setCurrencyState] = useState<CurrencyCode>(detectCurrency)
+  const [currency, setCurrencyState] = useState<CurrencyCode>(() => {
+    const code = detectCurrency()
+    setActiveCurrency(code)
+    return code
+  })
 
   const setCurrency = useCallback((code: CurrencyCode) => {
     rememberCurrency(code)
+    setActiveCurrency(code)
     setCurrencyState(code)
   }, [])
 

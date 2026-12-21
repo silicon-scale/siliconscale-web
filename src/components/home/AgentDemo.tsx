@@ -5,6 +5,7 @@ import { FOCUS_RING } from '@/lib/focus'
 import markWhite from '@/assets/siliconscale-mark-white.svg'
 import { CtaButton } from './CtaButton'
 import './home.css'
+import { Marked } from '@/i18n/Marked'
 
 /*
  * Interactive demo of an AI sales agent, on WhatsApp or as a website chat.
@@ -319,7 +320,7 @@ export function AgentDemo({ id = 'agent-demo' }: { id?: string }) {
           <div>
             <p className="hm-kicker">Try it</p>
             <h2 id={`${id}-h`} className="hm-h2 mt-5">
-              Chat with an agent <span className="hm-mark">right here.</span>
+              <Marked>{'Chat with an agent [[right here.]]'}</Marked>
             </h2>
           </div>
           <p className="hm-lede ad-lede">
