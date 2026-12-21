@@ -27,6 +27,7 @@ import siriLogo from '@/assets/clients/siri.webp'
 import workmitraLogo from '@/assets/clients/workmitra.webp'
 import { CtaButton } from './home/CtaButton'
 import './home/home.css'
+import { Money } from '@/context/CurrencyContext'
 
 /*
  * Hero — a live product scene instead of a picture of one.
@@ -375,9 +376,9 @@ function HeroScene({ shown, motion }: { shown: boolean; motion: boolean }) {
 
       <Layer className="hs-card hs-sales" depth={32} order={5}>
         <small>Plaam sells every month</small>
-        <b>₹1.8L+</b>
+        <b><Money>₹1.8L+</Money></b>
         <Sparkline />
-        <small className="hs-sales-foot">on ₹5.3K a month to run</small>
+        <small className="hs-sales-foot">on <Money>₹5.3K</Money> a month to run</small>
       </Layer>
     </div>
   )
@@ -388,7 +389,11 @@ function HeroSectionComponent() {
   const prefersReducedMotion = useReducedMotion()
   const hasRevealedRef = useRef(false)
   const sectionRef = useRef<HTMLElement>(null)
-  const [revealClassOn, setRevealClassOn] = useState(false)
+  // Phones and low-powered devices get the headline and lede in place at first render:
+  // waiting on an entrance there only delays the largest paint. The scene still animates.
+  const [revealClassOn, setRevealClassOn] = useState(
+    () => typeof document !== 'undefined' && document.documentElement.classList.contains('fx-lite'),
+  )
 
   useSectionInView(sectionRef, { initial: true })
 
@@ -399,10 +404,7 @@ function HeroSectionComponent() {
   const shouldReveal = hasRevealedRef.current || revealStarted || !!prefersReducedMotion
 
   useEffect(() => {
-    if (!shouldReveal) {
-      setRevealClassOn(false)
-      return
-    }
+    if (!shouldReveal) return
     if (prefersReducedMotion) {
       setRevealClassOn(true)
       return

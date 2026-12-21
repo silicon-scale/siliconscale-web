@@ -43,6 +43,14 @@ export function LenisProvider({ children }: LenisProviderProps) {
 
     const initLenis = () => {
       if (media.matches || lenisRef.current) return
+      // Touch screens already scroll with native inertia, and low-powered machines
+      // can't spare a per-frame scroll loop: both keep the browser's own scrolling.
+      if (
+        window.matchMedia('(pointer: coarse)').matches ||
+        document.documentElement.classList.contains('fx-lite')
+      ) {
+        return
+      }
 
       const instance = new Lenis({
         duration: 1.15,

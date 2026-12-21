@@ -10,6 +10,7 @@ import { FOCUS_RING } from '@/lib/focus'
 import { trackEvent } from '@/utils/analytics'
 import type { ResponsivePicture } from '@/types/images'
 import '@/components/home/home.css'
+import { Money } from '@/context/CurrencyContext'
 
 /*
  * Case study — hero, the numbers, the story (overview, challenge, solution),
@@ -186,7 +187,7 @@ function CaseStudyBody({ p }: { p: Project }) {
               <dl className="cs-results">
                 {results.map((r, i) => (
                   <div key={r.label} style={{ '--i': i } as CSSProperties}>
-                    <dd>{r.value}</dd>
+                    <dd><Money>{r.value}</Money></dd>
                     <dt>{r.label}</dt>
                     <p>{r.description}</p>
                   </div>
@@ -199,11 +200,11 @@ function CaseStudyBody({ p }: { p: Project }) {
                   <div>
                     <p className="hm-kicker">What it costs to run</p>
                     <p className="cs-running-title">
-                      {running.cost} a month in. <span className="hm-mark">{running.sales}</span> a month in sales.
+                      <Money>{running.cost}</Money> a month in. <span className="hm-mark"><Money>{running.sales}</Money></span> a month in sales.
                     </p>
                   </div>
                   <div className="cs-running-side">
-                    <p>{running.parts}</p>
+                    <p><Money>{running.parts}</Money></p>
                     <p className="cs-running-note">{running.note}</p>
                   </div>
                 </div>

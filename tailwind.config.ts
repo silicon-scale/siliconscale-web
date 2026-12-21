@@ -37,8 +37,8 @@ export default {
       fontFamily: {
         sans: ["Open Sans", "sans-serif"],
         bagel: ["Bagel Fat One", "cursive"],
-        sora: ["Sora", "system-ui", "sans-serif"],
-        syne: ["Sora", "system-ui", "sans-serif"],
+        sora: ["Sora", "Sora Fallback", "system-ui", "sans-serif"],
+        syne: ["Sora", "Sora Fallback", "system-ui", "sans-serif"],
         "dm-mono": ["DM Mono", "ui-monospace", "monospace"],
         editorial: ["Instrument Serif", "Georgia", "Times New Roman", "serif"],
       },

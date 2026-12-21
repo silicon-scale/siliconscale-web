@@ -12,6 +12,7 @@ import plaamCatalogue from '@/assets/case-studies/plaam/2.webp?responsive'
 import plaamProduct from '@/assets/case-studies/plaam/3.webp?responsive'
 import type { ResponsivePicture } from '@/types/images'
 import '@/components/home/home.css'
+import { Money } from '@/context/CurrencyContext'
 
 /*
  * Work — Plaam as the featured case study, then every live client project
@@ -92,7 +93,7 @@ function Featured({ p }: { p: Project }) {
           {results.map((r, i) => (
             <div key={r.label} style={{ '--i': i } as CSSProperties}>
               <dt>{r.label}</dt>
-              <dd>{r.value}</dd>
+              <dd><Money>{r.value}</Money></dd>
             </div>
           ))}
         </dl>
@@ -191,7 +192,7 @@ function ClientCard({ p, i }: { p: Project; i: number }) {
           <dl className="wk-card-stats">
             {results.map((r) => (
               <div key={r.label}>
-                <dd>{r.value}</dd>
+                <dd><Money>{r.value}</Money></dd>
                 <dt>{r.label}</dt>
               </div>
             ))}
@@ -283,7 +284,7 @@ function WorkListing() {
             <dl className="wk-hero-stats">
               <div>
                 <dt>Sold on stores we built</dt>
-                <dd>₹18L+</dd>
+                <dd><Money>₹18L+</Money></dd>
               </div>
               <div>
                 <dt>Orders placed</dt>

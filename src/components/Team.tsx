@@ -10,6 +10,7 @@ import pavanCut from '@/assets/team/pavan.webp'
 import maniCut from '@/assets/team/mani.webp'
 import { CtaButton } from '@/components/home/CtaButton'
 import '@/components/home/home.css'
+import { Money } from '@/context/CurrencyContext'
 
 /*
  * Team — founder-led, in the brand kit.
@@ -191,7 +192,7 @@ export default function Team() {
             <dl>
               <div>
                 <dt>Sold on stores we built</dt>
-                <dd>₹18L+</dd>
+                <dd><Money>₹18L+</Money></dd>
               </div>
               <div>
                 <dt>Orders placed</dt>

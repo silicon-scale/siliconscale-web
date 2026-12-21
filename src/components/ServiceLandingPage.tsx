@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useMemo, type CSSProperties } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import { CtaButton } from '@/components/home/CtaButton'
@@ -10,6 +10,8 @@ import { SERVICE_PAGES } from '../../lib/server/service-pages'
 import '@/components/home/home.css'
 import '@/components/agent/live-agent.css'
 import './service-landing.css'
+import { useMoney } from '@/context/CurrencyContext'
+import { CurrencyNote } from '@/components/CurrencyControls'
 
 /** Splits the h1 so the marked words sit on the Signal Blue band. */
 function Headline({ text, mark }: { text: string; mark: string }) {
@@ -26,7 +28,9 @@ function Headline({ text, mark }: { text: string; mark: string }) {
 
 export default function ServiceLandingPage() {
   const { slug = '' } = useParams()
-  const page = SERVICE_PAGES[slug]
+  const { mAll } = useMoney()
+  const source = SERVICE_PAGES[slug]
+  const page = useMemo(() => (source ? mAll(source) : source), [source, mAll])
   if (!page) return <NotFound />
 
   return (
@@ -94,6 +98,7 @@ export default function ServiceLandingPage() {
                 </li>
               ))}
             </ul>
+            <CurrencyNote className="mt-6" />
           </div>
         </section>
       )}

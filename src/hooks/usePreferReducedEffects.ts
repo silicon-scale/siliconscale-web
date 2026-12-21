@@ -13,6 +13,8 @@ export function detectPreferReducedEffects(
 ): boolean {
   if (prefersReducedMotion) return true
   if (typeof navigator === 'undefined') return false
+  // index.html decides this before first paint; follow it so CSS and JS agree.
+  if (typeof document !== 'undefined' && document.documentElement.classList.contains('fx-lite')) return true
 
   const nav = navigator as NavigatorWithMemory
   const isAndroid = /Android/i.test(nav.userAgent || '')

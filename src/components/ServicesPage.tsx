@@ -10,6 +10,7 @@ import { CtaButton } from '@/components/home/CtaButton'
 import { AgentVisual, CareVisual, PlatformVisual, StoreVisual } from '@/components/home/HomeServices'
 import { AgentDemo } from '@/components/home/AgentDemo'
 import '@/components/home/home.css'
+import { Money } from '@/context/CurrencyContext'
 
 /*
  * Services — a fit finder up top, then one chapter per service with a live
@@ -352,7 +353,7 @@ function Chapter({ s, i }: { s: Service; i: number }) {
                   const inner = (
                     <>
                       <b>{pr.label}</b>
-                      <span>{pr.value}</span>
+                      <span><Money>{pr.value}</Money></span>
                     </>
                   )
                   return (

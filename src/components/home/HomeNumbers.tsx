@@ -9,6 +9,7 @@ import siriLogo from '@/assets/clients/siri.webp'
 import workmitraLogo from '@/assets/clients/workmitra.webp'
 import ddenLogo from '@/assets/clients/dden.webp'
 import './home.css'
+import { Money } from '@/context/CurrencyContext'
 
 /*
  * Numbers we can back up — every figure printed as a receipt with its
@@ -130,14 +131,10 @@ function CountUp({ r, run }: { r: Receipt; run: boolean }) {
   return (
     <span className="nb-num">
       <span aria-hidden>
-        {r.prefix}
-        {text}
-        {r.suffix}
+        <Money>{`${r.prefix ?? ''}${text}${r.suffix ?? ''}`}</Money>
       </span>
       <span className="sr-only">
-        {r.prefix}
-        {final}
-        {r.suffix}
+        <Money>{`${r.prefix ?? ''}${final}${r.suffix ?? ''}`}</Money>
       </span>
     </span>
   )
@@ -160,7 +157,7 @@ function ReceiptCard({ r, i, on }: { r: Receipt; i: number; on: boolean }) {
             <span className="nb-line-row">
               <span className="nb-k">{l.k}</span>
               <span className="nb-dots" aria-hidden />
-              <span className="nb-v">{l.v}</span>
+              <span className="nb-v"><Money>{l.v}</Money></span>
             </span>
             {l.share ? (
               <span className="nb-bar" aria-hidden>

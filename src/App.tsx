@@ -13,6 +13,7 @@ import { ConsentBanner } from "./components/ConsentBanner"
 import { syncDocumentSeoForPath } from "./lib/document-seo"
 import { PerfDebugOverlay } from "./components/PerfDebugOverlay"
 import { LenisProvider, useLenis } from "./providers/LenisProvider"
+import { detectPreferReducedEffects } from "./hooks/usePreferReducedEffects"
 
 const HomeSections = lazy(() =>
   import("./components/home/HomeSections").then((m) => ({ default: m.HomeSections })),
@@ -48,6 +49,28 @@ function scheduleIdle(cb: () => void, timeout = 400): () => void {
   }
   const t = window.setTimeout(cb, 100)
   return () => clearTimeout(t)
+}
+
+const INTRO_SEEN_KEY = "ss-intro-seen"
+
+/**
+ * The intro plays once per browser session, on the homepage, on devices that can
+ * afford it. Everywhere else (inner pages, return visits, phones and low-powered
+ * computers) the page shows straight away, because a curtain there only delays
+ * what the visitor came for.
+ */
+function shouldPlayIntro(pathname: string): boolean {
+  if (pathname !== "/") return false
+  try {
+    if (window.sessionStorage.getItem(INTRO_SEEN_KEY) === "1") return false
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (detectPreferReducedEffects(reduced)) return false
+    if (document.documentElement.classList.contains("fx-lite")) return false
+    window.sessionStorage.setItem(INTRO_SEEN_KEY, "1")
+  } catch {
+    return false
+  }
+  return true
 }
 
 function isAdminPath(pathname: string): boolean {
@@ -330,15 +353,16 @@ function AppContent() {
 }
 
 export default function App() {
-  const [loaderMounted, setLoaderMounted] = useState(
-    () => !isAdminPath(window.location.pathname),
-  )
-  const [loaderVisible, setLoaderVisible] = useState(
-    () => !isAdminPath(window.location.pathname),
-  )
+  const [playIntro] = useState(() => shouldPlayIntro(window.location.pathname))
+  const [loaderMounted, setLoaderMounted] = useState(playIntro)
+  const [loaderVisible, setLoaderVisible] = useState(playIntro)
+  // Without the intro, start at stage 1: the page entrance runs on the next frames.
   const [mountStage, setMountStage] = useState<0 | 1 | 2 | 3>(() =>
-    isAdminPath(window.location.pathname) ? 3 : 0,
+    isAdminPath(window.location.pathname) ? 3 : playIntro ? 0 : 1,
   )
+  useEffect(() => {
+    if (!playIntro) document.documentElement.classList.add("no-intro")
+  }, [playIntro])
 
   useEffect(() => {
     if (mountStage !== 1) return
