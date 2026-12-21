@@ -76,7 +76,7 @@ Shopify offers Hydrogen, its own React framework for headless stores, with hosti
 4. How will search engines see the pages? (Each page should load real text, a title and a description without waiting for JavaScript.)
 5. What happens if we stop working with the agency? The code and accounts should be yours.
 
-If you are weighing a theme against headless for your store, [tell us what you sell](/contact). We will tell you which we would build and why, even if the answer is a theme. For the full cost picture, see [What a Shopify store costs in India in 2026](/blog/shopify-store-cost-india).
+If you are weighing a theme against headless for your store, [tell us what you sell](/contact). We will tell you which we would build and why, even if the answer is a theme. See how we build [headless Shopify stores](/services/headless-shopify), and for the full cost picture, see [Shopify pricing in India](/blog/shopify-store-cost-india).
 
 ## Sources
 

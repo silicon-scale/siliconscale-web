@@ -97,7 +97,7 @@ const SERVICES: Service[] = [
       { label: 'Siri Bridal Bangles', value: 'Live, Dec 2026', href: 'https://www.siribridalbangles.in/' },
     ],
     ask: 'Ask about a store',
-    page: { to: '/services/shopify-development', label: 'Shopify development in detail' },
+    page: { to: '/services/headless-shopify', label: 'Headless Shopify in detail' },
     Visual: StoreVisual,
   },
   {

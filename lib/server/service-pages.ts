@@ -118,9 +118,98 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       { label: "What a Shopify store costs in India", to: "/blog/shopify-store-cost-india" },
       { label: "Headless Shopify: when it is worth it", to: "/blog/headless-shopify-when-its-worth-it" },
       { label: "Razorpay on Shopify: fees and setup", to: "/blog/razorpay-shopify-india" },
+      { label: "Shopify or WooCommerce for an Indian store", to: "/blog/shopify-vs-woocommerce-india" },
+      { label: "Headless Shopify development", to: "/services/headless-shopify" },
       { label: "Store Ops plans", to: "/services/store-ops" },
     ],
     cta: { label: "Ask about a store", to: "/contact", location: "svc_shopify" },
+  },
+  "headless-shopify": {
+    slug: "headless-shopify",
+    name: "Headless Shopify development",
+    serviceType: "Headless Shopify development",
+    title: "Headless Shopify Development in India | SiliconScale",
+    description:
+      "Custom React storefronts on Shopify's checkout, inventory and admin, with UPI, COD and Razorpay. Our headless stores convert 14–17% of visitors.",
+    kicker: "Headless Shopify",
+    h1: "A store nobody else has, on Shopify's checkout.",
+    mark: "nobody else has,",
+    lede:
+      "We design and build custom React storefronts on top of Shopify. Shopify still runs the checkout, payments, inventory, orders and the admin your team knows. The pages your customers browse are built around your products instead of a theme's grid.",
+    includesHeading: "What a headless build includes",
+    includes: [
+      {
+        title: "A storefront designed for your catalogue",
+        text: "Pages, filters and product layouts built around how your customers compare and buy.",
+      },
+      {
+        title: "Shopify's checkout and admin",
+        text: "Checkout, inventory, orders and the admin stay on Shopify, so your team runs the store the way it already does.",
+      },
+      {
+        title: "UPI, cards and cash on delivery",
+        text: "Razorpay for UPI, cards and netbanking, plus cash on delivery with the limits and fees you choose.",
+      },
+      {
+        title: "Features no app provides",
+        text: "Small serverless functions for things like reviews and cart rules, built into the store instead of bolted on.",
+      },
+      {
+        title: "Speed and search basics",
+        text: "A React frontend that loads only what each page needs, clean titles and descriptions, and analytics from day one.",
+      },
+      {
+        title: "Code you own",
+        text: "The frontend lives in your own repository and the Shopify store is in your name.",
+      },
+    ],
+    proofHeading: "Headless stores we built, in numbers",
+    proof: [
+      { value: "About 17%", label: "of Plaam's visitors buy. ₹12.8 lakh+ in sales and 1,315 orders since May 2026.", to: "/work/plaam" },
+      { value: "About 14%", label: "of Lavvi's visitors buy. ₹5.3 lakh+ in sales and 491 orders since August 2026.", href: "https://www.lavvistore.com/" },
+      { value: "₹2,999", label: "a month: what Plaam spends on hosting and infrastructure. It sells ₹1.7 lakh+ a month.", to: "/work/plaam" },
+    ],
+    proofNote: "Typical online stores convert 1–3% of visitors.",
+    stepsHeading: "How a headless build runs",
+    steps: [
+      { title: "Theme or headless?", text: "A call about what you sell and which apps you use. If a theme is enough, we say so and quote a theme build." },
+      { title: "A written scope and a quote", text: "Pages, filters, payments, integrations and hosting, listed, so you know exactly what you are paying for." },
+      { title: "A preview every week", text: "You see the storefront working on your phone as it is built, connected to your real Shopify products." },
+      { title: "Launch and Store Ops", text: "We test checkout and orders end to end before launch, then host and look after the frontend on a monthly plan if you want one." },
+    ],
+    faqs: [
+      {
+        q: "What is headless Shopify?",
+        a: "Shopify keeps running everything behind the scenes: checkout, payments, inventory, orders and the admin. The pages customers browse are a separate website, in our case built with React, that reads products from Shopify's Storefront API.",
+      },
+      {
+        q: "Is headless Shopify worth it for my store?",
+        a: "It is worth it when your catalogue does not fit a theme, your brand needs a store nobody else has, a slow theme is costing you sales, or you need features no app provides. If you are testing a product, have a small catalogue or rely on many Shopify apps, a theme is usually the better buy, and we will tell you so.",
+      },
+      {
+        q: "Do Shopify apps work with a headless store?",
+        a: "Apps that work in the admin, such as shipping and invoicing, keep working. Apps that add things to your theme's pages, such as review widgets, usually need custom work, so list your apps before you decide.",
+      },
+      {
+        q: "Do you use Hydrogen?",
+        a: "Hydrogen, Shopify's own React framework, is a solid choice. Our stores use React with Vite and the Storefront API, which lets us host the frontend wherever it is cheapest for the client. Either way, checkout stays on Shopify.",
+      },
+      {
+        q: "Can I move my theme store to headless later?",
+        a: "Yes. Your products, customers and orders stay in Shopify, so moving to headless replaces only the pages customers see.",
+      },
+      {
+        q: "What does a headless store cost to run?",
+        a: "The Shopify plan and payment fees are the same as for a theme store. On top comes hosting for the frontend: Plaam spends ₹2,999 a month on hosting and infrastructure. Our Store Ops plans start at ₹2,999 a month and include hosting.",
+      },
+    ],
+    related: [
+      { label: "Headless Shopify: when it is worth it", to: "/blog/headless-shopify-when-its-worth-it" },
+      { label: "Plaam case study", to: "/work/plaam" },
+      { label: "What a Shopify store costs in India", to: "/blog/shopify-store-cost-india" },
+      { label: "Shopify development", to: "/services/shopify-development" },
+    ],
+    cta: { label: "Ask about a headless store", to: "/contact", location: "svc_headless" },
   },
   "store-ops": {
     slug: "store-ops",

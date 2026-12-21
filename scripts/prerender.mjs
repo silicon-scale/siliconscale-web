@@ -25,6 +25,7 @@ const ROUTES = [
   "/tool-stack",
   "/whatsapp-agent",
   "/services/shopify-development",
+  "/services/headless-shopify",
   "/services/store-ops",
   "/privacy",
   "/terms",
