@@ -273,6 +273,7 @@ export function HomeProcess() {
   // Phones and tablets: the page scrolls natively and the step crossing a line a little
   // below mid-screen becomes the current one. No scroll listener, no pinning.
   const flowRef = useRef<HTMLOListElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (pinned) return
     const list = flowRef.current
@@ -284,10 +285,23 @@ export function HomeProcess() {
           if (entry.isIntersecting) setStage(items.indexOf(entry.target))
         }
       },
-      { rootMargin: '-58% 0px -42% 0px' },
+      { rootMargin: '-68% 0px -32% 0px' },
     )
     items.forEach((el) => io.observe(el))
-    return () => io.disconnect()
+
+    // Each step is sized to fill the screen under the stuck canvas, so the canvas's
+    // real height is published to CSS and kept current as the screen changes.
+    const stageEl = stageRef.current
+    const flow = list.parentElement
+    let ro: ResizeObserver | undefined
+    if (stageEl && flow && typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(() => flow.style.setProperty('--hp-stage-h', `${Math.round(stageEl.offsetHeight)}px`))
+      ro.observe(stageEl)
+    }
+    return () => {
+      io.disconnect()
+      ro?.disconnect()
+    }
   }, [pinned])
 
   const jumpTo = useCallback((i: number) => {
@@ -320,7 +334,7 @@ export function HomeProcess() {
         <div className="hm-shell">
           {head}
           <div className="hp-flow">
-            <div className="hp-flow-stage">
+            <div className="hp-flow-stage" ref={stageRef}>
               <Canvas stage={stage} />
               <div className="hp-flow-bar">
                 <span className="hp-flow-dots" aria-hidden>
@@ -334,16 +348,32 @@ export function HomeProcess() {
             <ol className="hp-flow-steps" ref={flowRef}>
               {STAGES.map((s, i) => (
                 <li key={s.key} className="hp-flow-step" data-state={i === stage ? 'on' : i < stage ? 'done' : 'next'}>
-                  <p className="hp-num">
-                    <span>0{i + 1}</span>
-                    {s.tag}
-                  </p>
-                  <h3 className="hp-stage-title">{s.title}</h3>
-                  <p className="hp-stage-body">{s.body}</p>
-                  <p className="hp-get">
-                    <span>You get</span>
-                    <b>{s.get}</b>
-                  </p>
+                  <div className="hp-flow-copy">
+                    <p className="hp-num">
+                      <span>0{i + 1}</span>
+                      {s.tag}
+                    </p>
+                    <h3 className="hp-stage-title">{s.title}</h3>
+                    <p className="hp-stage-body">{s.body}</p>
+                  </div>
+                  <div className="hp-flow-foot">
+                    <p className="hp-get">
+                      <span>You get</span>
+                      <b>{s.get}</b>
+                    </p>
+                    {/* On a phone each step fills the screen under the canvas; this line closes it. */}
+                    {i < STAGES.length - 1 ? (
+                      <p className="hp-flow-next">
+                        <span>Next</span>
+                        <b>{STAGES[i + 1].tag}</b>
+                        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>
+                          <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </p>
+                    ) : (
+                      <p className="hp-flow-next hp-flow-next--end">Takes about two minutes, no call needed to start.</p>
+                    )}
+                  </div>
                 </li>
               ))}
             </ol>

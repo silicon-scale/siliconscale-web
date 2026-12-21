@@ -4569,9 +4569,28 @@ html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 6.5rem; scr
   .hp-flow-dots i { width: 0.8rem; }
   .hp-flow-bar .hp-cta-arrow { display: none; }
   .hp-flow-bar .hp-cta { padding-right: 1rem; }
-  .hp-flow-step { min-height: 36svh; padding-block: 1.25rem; justify-content: flex-start; }
-  .hp-flow-step:last-child { min-height: 0; padding-bottom: 0; }
+  /* One step, one screen: the step fills exactly what is left under the menu bar and
+   * the stuck canvas. Copy sits at the top, what you get and what comes next at the
+   * bottom, so every stop reads as a finished screen. */
+  .hp-flow-step, .hp-flow-step:last-child {
+    min-height: calc(100svh - 68px - var(--hp-stage-h, 19rem));
+    padding-block: 1.6rem 1.1rem;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  /* type grows with the height of the screen, so a tall phone is filled with words, not air */
+  .hp-flow-step .hp-stage-title { margin-top: clamp(1rem, 2.4svh, 1.5rem); font-size: clamp(1.6rem, 4.3svh, 2.6rem); line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
+  .hp-flow-step .hp-stage-body { margin-top: clamp(0.7rem, 1.6svh, 1.1rem); font-size: clamp(1rem, 2.25svh, 1.3rem); line-height: 1.6; }
+  .hp-flow-foot { display: grid; gap: 1rem; }
+  .hp-flow-next { display: flex; align-items: center; gap: 0.5rem; padding-top: 0.9rem; border-top: 1px solid #d9dfe7; font-size: 0.8rem; color: #626c7a; }
+  .hp-flow-next b { font-weight: 600; color: #0b1220; }
+  .hp-flow-next svg { margin-left: auto; color: #4a6890; }
+  .hp--flow.hm-section { padding-bottom: 1.5rem; }
 }
+@media (max-width: 767px) and (max-height: 620px) { .hp-flow-step, .hp-flow-step:last-child { min-height: 0; } }
+/* short phones: the closing line gives its room to the copy */
+@media (max-width: 767px) and (max-height: 700px) { .hp-flow-next { display: none; } }
+@media (min-width: 768px) { .hp-flow-next { display: none; } .hp-flow-foot { margin-top: 1rem; } }
 @media (min-width: 768px) { .hp-flow-step { min-height: min(52svh, 25rem); } }
 
 /* =====================================================================
