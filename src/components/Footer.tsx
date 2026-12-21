@@ -46,10 +46,10 @@ const COLUMNS: { title: string; links: { to: string; label: string; muted?: bool
   {
     title: 'Services',
     links: [
-      { to: '/services#shopify-headless', label: 'Headless Shopify stores' },
-      { to: '/services#development', label: 'Custom platforms' },
-      { to: '/services#ai-agents', label: 'AI agents & automation' },
-      { to: '/services#integrations', label: 'Integrations & care' },
+      { to: '/services/shopify-development', label: 'Shopify development' },
+      { to: '/services/headless-shopify', label: 'Headless Shopify stores' },
+      { to: '/services/store-ops', label: 'Store Ops plans' },
+      { to: '/whatsapp-agent', label: 'WhatsApp ordering agent' },
     ],
   },
   {

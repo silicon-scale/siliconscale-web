@@ -52,6 +52,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       "/tool-stack": "0.5",
       "/whatsapp-agent": "0.7",
       "/services/shopify-development": "0.8",
+      "/services/headless-shopify": "0.8",
       "/services/store-ops": "0.8",
       "/privacy": "0.3",
       "/terms": "0.3",
