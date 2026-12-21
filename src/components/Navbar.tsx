@@ -4,6 +4,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Instagram, Linkedin, Menu, X } from 'lucide-react'
 import { useCallback, useEffect, useId, useRef, useState, type TransitionEvent } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { NavLanguage } from '@/components/CurrencyControls'
 import logo from '../assets/siliconscale-lockup.svg'
 import logoLight from '../assets/siliconscale-lockup-light.svg'
 import { CtaButton } from './home/CtaButton'
@@ -281,10 +282,15 @@ export function Navbar() {
                   >
                     <Link
                       to={link.path}
-                      className={`relative ${light ? 'text-[#0B1220] text-sm lg:text-[0.95rem] font-medium hover:text-[#2F4A70]' : 'text-white text-xs lg:text-base uppercase tracking-[0.18em] lg:tracking-[0.25em] hover:text-white/80'} transition-colors duration-300 group rounded-sm ${FOCUS_RING}`}
+                      aria-current={pathname === link.path || pathname.startsWith(`${link.path}/`) ? 'page' : undefined}
+                      className={`relative ${light ? 'nv-link' : 'text-white text-xs lg:text-base uppercase tracking-[0.18em] lg:tracking-[0.25em] hover:text-white/80 transition-colors duration-300'} group rounded-sm ${FOCUS_RING}`}
                     >
                       {link.name}
-                      <span className={`absolute left-0 -bottom-2 h-[1px] w-0 transition-all duration-300 group-hover:w-full ${light ? 'bg-[#0B1220]' : 'bg-gradient-to-r from-brand-gold to-brand-gold/50'}`} />
+                      {light ? (
+                        <span className="nv-line" aria-hidden />
+                      ) : (
+                        <span className="absolute left-0 -bottom-2 h-[1px] w-0 transition-all duration-300 group-hover:w-full bg-gradient-to-r from-brand-gold to-brand-gold/50" />
+                      )}
                     </Link>
                   </div>
                 ))}
@@ -295,6 +301,7 @@ export function Navbar() {
             )}
 
             <div className="flex items-center gap-4 md:gap-6">
+              {!isMobile && light ? <NavLanguage className="nv-lang" /> : null}
               {!isMobile ? (
                 light ? (
                   <span className="nav-cta-slot" data-hidden={pageCtaVisible}>
@@ -439,6 +446,7 @@ export function Navbar() {
                 >
                   Grow your business
                 </CtaButton>
+                <NavLanguage className="mm-lang" />
                 <a href="mailto:contact@siliconscale.dev" className={`mm-mail ${FOCUS_RING}`} onClick={closeMobileMenu}>
                   contact@siliconscale.dev
                 </a>

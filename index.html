@@ -16,7 +16,7 @@
     <meta property="og:image" content="https://siliconscale.dev/og/siliconscale.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content="SiliconScale Tech" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -24,8 +24,9 @@
     <meta name="twitter:description" content="Commerce engineering studio and registered Shopify Partner in India. Headless Shopify stores, custom platforms and AI agents built to sell." />
     <meta name="twitter:image" content="https://siliconscale.dev/og/siliconscale.png" />
 
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Self-hosted fonts loaded from src/styles/fonts.css via main.tsx (font-display: swap) -->
+    <!-- Self-hosted fonts (src/styles/fonts.css). The two weights that draw the first screen are preloaded. -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/sora/files/sora-latin-600-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/sora/files/sora-latin-400-normal.woff2" />
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -122,6 +123,21 @@
     -->
     <script>
       document.documentElement.classList.add('js');
+      /* Light-effects mode for phones and low-powered computers: same design, cheaper effects.
+         Keep in sync with src/hooks/usePreferReducedEffects.ts. */
+      (function () {
+        try {
+          var n = navigator, c = n.connection || {};
+          var lite = /Android/i.test(n.userAgent || '') ||
+            (n.hardwareConcurrency || 8) <= 4 ||
+            (typeof n.deviceMemory === 'number' && n.deviceMemory <= 4) ||
+            c.saveData === true || /(^|-)2g$/.test(c.effectiveType || '') ||
+            (window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820) ||
+            (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+          if (lite) document.documentElement.classList.add('fx-lite');
+          if (c.saveData === true) document.documentElement.classList.add('save-data');
+        } catch (e) {}
+      })();
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       window.gtag = gtag;
@@ -146,23 +162,40 @@
           gtag('consent', 'update', { analytics_storage: 'granted', ad_user_data: 'granted' });
         }
         window.__ssTagLoaded = true;
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-4HEME52XWZ';
-        document.head.appendChild(s);
         gtag('js', new Date());
         gtag('config', 'G-4HEME52XWZ', { send_page_view: false });
         gtag('config', 'AW-18641423657');
-        if (!accepted) return;
-        var clarityId = '%VITE_CLARITY_ID%';
-        if (clarityId && clarityId.indexOf('%') !== 0) {
-          window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
-          var cs = document.createElement('script');
-          cs.async = true;
-          cs.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(clarityId);
-          document.head.appendChild(cs);
-          window.clarity('consent');
+        /* The tag script itself waits until the page has loaded and is idle, or until the
+           visitor first interacts, so it never competes with first paint. Everything pushed
+           to dataLayer before then is sent once it arrives. */
+        var started = false;
+        function startTags() {
+          if (started) return;
+          started = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-4HEME52XWZ';
+          document.head.appendChild(s);
+          if (!accepted) return;
+          var clarityId = '%VITE_CLARITY_ID%';
+          if (clarityId && clarityId.indexOf('%') !== 0) {
+            window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+            var cs = document.createElement('script');
+            cs.async = true;
+            cs.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(clarityId);
+            document.head.appendChild(cs);
+            window.clarity('consent');
+          }
         }
+        function afterLoad() { setTimeout(startTags, 2500); }
+        if (document.readyState === 'complete') afterLoad();
+        else window.addEventListener('load', afterLoad, { once: true });
+        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) {
+          window.addEventListener(ev, startTags, { once: true, passive: true });
+        });
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'hidden') startTags();
+        });
       })();
     </script>
     <style>.js #ss-prerender{display:none}</style>

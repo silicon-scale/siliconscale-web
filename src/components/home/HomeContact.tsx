@@ -6,6 +6,7 @@ import { FOCUS_RING } from '@/lib/focus'
 import founder from '@/assets/tillu.webp'
 import './home.css'
 import { getAttribution } from '@/lib/attribution'
+import { Money } from '@/context/CurrencyContext'
 
 /*
  * Contact — the original EmailJS form (same fields, honeypot, rate limit and
@@ -108,7 +109,7 @@ function Chips({
               onChange={() => onChange(value === o.value ? '' : o.value)}
               onClick={() => value === o.value && onChange('')}
             />
-            {o.label}
+            <Money>{o.label}</Money>
           </label>
         ))}
       </div>
@@ -240,11 +241,11 @@ export function HomeContact({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' }) {
             <dl className="hc-stats">
               <div>
                 <dt>Plaam’s store costs a month</dt>
-                <dd>₹5.3K</dd>
+                <dd><Money>₹5.3K</Money></dd>
               </div>
               <div>
                 <dt>Plaam sells in an average month</dt>
-                <dd>₹1.8L+</dd>
+                <dd><Money>₹1.8L+</Money></dd>
               </div>
               <div>
                 <dt>To hear back from us</dt>

@@ -2,6 +2,7 @@ import {
   CASE_STUDY_SEO,
   STATIC_ROUTE_SEO,
 } from "@/data/seo-routes"
+import { LOCALES, isLocalizedPath, localePath, type Locale } from "../../lib/server/locales"
 
 const SITE_URL = "https://siliconscale.dev"
 const DEFAULT_OG = `${SITE_URL}/og/siliconscale.png`
@@ -58,7 +59,43 @@ function upsertJsonLd(id: string, data: Record<string, unknown>): void {
   el.textContent = JSON.stringify(data)
 }
 
-function applyPageMeta(meta: PageSeoMeta): void {
+let seoLocale: Locale | null = null
+let seoTranslate: (text: string) => string = (text) => text
+
+/** Called once at start-up on a translated address (/te/…). */
+export function setSeoLocale(locale: Locale | null, translate: (text: string) => string): void {
+  seoLocale = locale
+  seoTranslate = translate
+}
+
+function syncHreflang(path: string | null): void {
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove())
+  if (!path) return
+  const add = (lang: string, l: Locale | null) => {
+    const link = document.createElement("link")
+    link.rel = "alternate"
+    link.hreflang = lang
+    const p = localePath(l, path)
+    link.href = `${SITE_URL}${p === "/" ? "/" : p}`
+    document.head.appendChild(link)
+  }
+  add("en", null)
+  LOCALES.forEach((l) => add(l, l))
+  add("x-default", null)
+}
+
+function applyPageMeta(source: PageSeoMeta): void {
+  const translated = isLocalizedPath(source.canonicalPath)
+  const meta: PageSeoMeta =
+    seoLocale && translated
+      ? {
+          ...source,
+          title: seoTranslate(source.title),
+          description: seoTranslate(source.description),
+          canonicalPath: localePath(seoLocale, source.canonicalPath),
+        }
+      : source
+  syncHreflang(translated && !source.noindex ? source.canonicalPath : null)
   const canonical = `${SITE_URL}${meta.canonicalPath === "/" ? "/" : meta.canonicalPath}`
   const image = meta.ogImage || DEFAULT_OG
 

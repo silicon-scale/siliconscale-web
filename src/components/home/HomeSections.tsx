@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 
 import { OptimizedImage } from '@/components/OptimizedImage'
+import { LazyVideo } from '@/components/ui/LazyVideo'
 import { FOCUS_RING } from '@/lib/focus'
 import { trackEvent } from '@/utils/analytics'
 import type { ResponsivePicture } from '@/types/images'
@@ -24,6 +25,8 @@ import { HomeNumbers } from './HomeNumbers'
 import { AgentDemo } from './AgentDemo'
 import { Voices } from './Voices'
 import './home.css'
+import { Money } from '@/context/CurrencyContext'
+import { CurrencyNote } from '@/components/CurrencyControls'
 
 /* ------------------------------------------------------------------ data */
 
@@ -183,7 +186,7 @@ function Capabilities() {
 function BuiltFor() {
   return (
     <div className="mb-8 flex flex-wrap items-center gap-x-5 gap-y-3 md:mb-10">
-      <span className="text-xs" style={{ color: '#6B7583' }}>Built for</span>
+      <span className="text-xs" style={{ color: '#626c7a' }}>Built for</span>
       {CLIENTS.map((c) => (
         <span key={c.name} className="inline-flex items-center gap-2 text-sm font-semibold tracking-[-0.01em]">
           <img src={c.logo} alt="" width={24} height={24} loading="lazy" decoding="async" className="h-6 w-6 rounded-md object-cover" />
@@ -198,15 +201,10 @@ function WorkMedia({ item }: { item: WorkItem }) {
   if (item.video) {
     return (
       <div className="hm-work-media" style={{ background: '#0B1220', display: 'grid', placeItems: 'center' }}>
-        <video
+        <LazyVideo
           src={item.video.src}
           poster={item.video.poster}
-          muted
-          loop
-          playsInline
-          autoPlay
-          preload="metadata"
-          aria-label={`Screen recording of the ${item.name} store`}
+          label={`Screen recording of the ${item.name} store`}
           style={{ height: '88%', aspectRatio: '9 / 16', borderRadius: 16, objectFit: 'cover', boxShadow: '0 0 0 1px #23272E' }}
         />
       </div>
@@ -240,7 +238,7 @@ function WorkCard({ item }: { item: WorkItem }) {
             <div className="hm-work-stats">
               {item.stats.map((s) => (
                 <div key={s.label}>
-                  <b>{s.value}</b>
+                  <b><Money>{s.value}</Money></b>
                   <span>{s.label}</span>
                 </div>
               ))}
@@ -321,7 +319,7 @@ function PlaamExample() {
         <div className="po-bar">
           <p>
             <span>Hosting and infrastructure</span>
-            <b>₹2,999<small>/month</small></b>
+            <b><Money>₹2,999</Money><small>/month</small></b>
           </p>
           <span className="po-track">
             <span className="po-fill po-fill--cost" style={{ '--w': `${share}%` } as CSSProperties} />
@@ -330,7 +328,7 @@ function PlaamExample() {
         <div className="po-bar">
           <p>
             <span>Sales the store brings in</span>
-            <b>₹1.7L+<small>/month</small></b>
+            <b><Money>₹1.7L+</Money><small>/month</small></b>
           </p>
           <span className="po-track">
             <span className="po-fill po-fill--sales" style={{ '--w': '100%' } as CSSProperties} />
@@ -370,10 +368,10 @@ function Plans() {
                 </div>
                 <p className="mt-1 text-sm" style={{ color: featured ? '#A9B4C2' : '#4B5563' }}>{p.line}</p>
                 <p className="mt-6">
-                  <span className="hm-price">{p.price}</span>
-                  <span className="text-sm" style={{ color: featured ? '#A9B4C2' : '#6B7583' }}>/month</span>
+                  <span className="hm-price"><Money>{p.price}</Money></span>
+                  <span className="text-sm" style={{ color: featured ? '#A9B4C2' : '#626c7a' }}>/month</span>
                 </p>
-                <p className="mt-3 text-xs leading-5" style={{ color: featured ? '#A9B4C2' : '#6B7583' }}>Best for: {p.best}</p>
+                <p className="mt-3 text-xs leading-5" style={{ color: featured ? '#A9B4C2' : '#626c7a' }}>Best for: {p.best}</p>
                 <ul className="flex-1">
                   {p.items.map((it) => (
                     <li key={it} className="hm-check" style={{ color: featured ? '#F2F4F7' : '#0B1220' }}>{it}</li>
@@ -390,6 +388,7 @@ function Plans() {
             )
           })}
         </div>
+        <CurrencyNote className="mt-6" />
       </div>
     </section>
   )

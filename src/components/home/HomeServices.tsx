@@ -10,6 +10,7 @@ import workmitraShot from '@/assets/project-images/workmitra.webp?responsive'
 import markWhite from '@/assets/siliconscale-mark-white.svg'
 import { CtaButton } from './CtaButton'
 import './home.css'
+import { Money } from '@/context/CurrencyContext'
 
 /*
  * What we do — four services, scroll-driven.
@@ -294,10 +295,10 @@ export function HomeServices() {
                       <dt>Proof</dt>
                       <dd>
                         {!s.proof.href && !s.proof.to ? (
-                          <span className="sv-proof sv-proof--plain">{s.proof.text}</span>
+                          <span className="sv-proof sv-proof--plain"><Money>{s.proof.text}</Money></span>
                         ) : s.proof.href ? (
                           <a {...linkProps(s.proof.href)} className={`sv-proof ${FOCUS_RING}`}>
-                            {s.proof.text}
+                            <Money>{s.proof.text}</Money>
                             <ArrowIcon />
                           </a>
                         ) : (
@@ -306,7 +307,7 @@ export function HomeServices() {
                             onClick={() => trackEvent('cta_click', { location: `services_proof_${s.id}` })}
                             className={`sv-proof ${FOCUS_RING}`}
                           >
-                            {s.proof.text}
+                            <Money>{s.proof.text}</Money>
                             <ArrowIcon />
                           </Link>
                         )}

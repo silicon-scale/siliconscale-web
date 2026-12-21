@@ -121,7 +121,14 @@ function Canvas({ stage }: { stage: number }) {
 
           {/* 2 · design wipes over the wireframe */}
           <div className="hp-layer hp-design" data-on={on(2)}>
-            <OptimizedImage src={siriStore} alt="Finished Siri Bridal Bangles storefront design" fill loading="lazy" decoding="async" sizes="(max-width: 1023px) 92vw, 52vw" />
+            {/* The wipe is two opposite slides (clip moves right, picture moves left inside it):
+                transform only, so the browser never repaints the picture while it reveals. */}
+            <div className="hp-design-clip">
+              <div className="hp-design-img">
+                <OptimizedImage src={siriStore} alt="Finished Siri Bridal Bangles storefront design" fill loading="lazy" decoding="async" sizes="(max-width: 1023px) 92vw, 52vw" />
+              </div>
+            </div>
+            <span className="hp-design-edge" aria-hidden />
           </div>
 
           {/* 3 · build: code editor + checks */}
@@ -263,6 +270,40 @@ export function HomeProcess() {
     }
   }, [pinned])
 
+  // Phones and tablets: the page scrolls natively and the step crossing a line a little
+  // below mid-screen becomes the current one. No scroll listener, no pinning.
+  const flowRef = useRef<HTMLOListElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (pinned) return
+    const list = flowRef.current
+    if (!list || typeof IntersectionObserver === 'undefined') return
+    const items = Array.from(list.children)
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setStage(items.indexOf(entry.target))
+        }
+      },
+      { rootMargin: '-68% 0px -32% 0px' },
+    )
+    items.forEach((el) => io.observe(el))
+
+    // Each step is sized to fill the screen under the stuck canvas, so the canvas's
+    // real height is published to CSS and kept current as the screen changes.
+    const stageEl = stageRef.current
+    const flow = list.parentElement
+    let ro: ResizeObserver | undefined
+    if (stageEl && flow && typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(() => flow.style.setProperty('--hp-stage-h', `${Math.round(stageEl.offsetHeight)}px`))
+      ro.observe(stageEl)
+    }
+    return () => {
+      io.disconnect()
+      ro?.disconnect()
+    }
+  }, [pinned])
+
   const jumpTo = useCallback((i: number) => {
     const el = trackRef.current
     if (!el) return
@@ -281,7 +322,7 @@ export function HomeProcess() {
       </div>
       <div className="hp-head-aside">
         <p>Five steps, one team, and something you can click at every stage.</p>
-        <StepCta stage={pinned ? stage : 0} />
+        {pinned ? <StepCta stage={stage} /> : null}
         <small className="hp-cta-note">Takes about two minutes, no call needed to start.</small>
       </div>
     </div>
@@ -289,28 +330,54 @@ export function HomeProcess() {
 
   if (!pinned) {
     return (
-      <section aria-labelledby="hp-heading" className="hp hp--stacked hm-section">
+      <section aria-labelledby="hp-heading" className="hp hp--flow hm-section">
         <div className="hm-shell">
           {head}
-          <ol className="hp-stack">
-            {STAGES.map((s, i) => (
-              <li key={s.key} className="hp-stack-item">
-                <div className="hp-stack-copy">
-                  <p className="hp-num">
-                    <span>0{i + 1}</span>
-                    {s.tag}
-                  </p>
-                  <h3 className="hp-stage-title">{s.title}</h3>
-                  <p className="hp-stage-body">{s.body}</p>
-                  <p className="hp-get">
-                    <span>You get</span>
-                    <b>{s.get}</b>
-                  </p>
-                </div>
-                <Canvas stage={i} />
-              </li>
-            ))}
-          </ol>
+          <div className="hp-flow">
+            <div className="hp-flow-stage" ref={stageRef}>
+              <Canvas stage={stage} />
+              <div className="hp-flow-bar">
+                <span className="hp-flow-dots" aria-hidden>
+                  {STAGES.map((s, i) => (
+                    <i key={s.key} data-on={i < stage} data-now={i === stage} />
+                  ))}
+                </span>
+                <StepCta stage={stage} />
+              </div>
+            </div>
+            <ol className="hp-flow-steps" ref={flowRef}>
+              {STAGES.map((s, i) => (
+                <li key={s.key} className="hp-flow-step" data-state={i === stage ? 'on' : i < stage ? 'done' : 'next'}>
+                  <div className="hp-flow-copy">
+                    <p className="hp-num">
+                      <span>0{i + 1}</span>
+                      {s.tag}
+                    </p>
+                    <h3 className="hp-stage-title">{s.title}</h3>
+                    <p className="hp-stage-body">{s.body}</p>
+                  </div>
+                  <div className="hp-flow-foot">
+                    <p className="hp-get">
+                      <span>You get</span>
+                      <b>{s.get}</b>
+                    </p>
+                    {/* On a phone each step fills the screen under the canvas; this line closes it. */}
+                    {i < STAGES.length - 1 ? (
+                      <p className="hp-flow-next">
+                        <span>Next</span>
+                        <b>{STAGES[i + 1].tag}</b>
+                        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>
+                          <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </p>
+                    ) : (
+                      <p className="hp-flow-next hp-flow-next--end">Takes about two minutes, no call needed to start.</p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
     )

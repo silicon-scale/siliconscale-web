@@ -18,6 +18,7 @@ import pavanCut from '@/assets/team/pavan.webp'
 import maniCut from '@/assets/team/mani.webp'
 import { CtaButton } from '@/components/home/CtaButton'
 import '@/components/home/home.css'
+import { Money } from '@/context/CurrencyContext'
 
 /*
  * About — the story, told through what we actually shipped.
@@ -61,7 +62,7 @@ function Trio() {
         </div>
       ))}
       <div className="ab-trio-stat">
-        <b>₹18L+</b>
+        <b><Money>₹18L+</Money></b>
         <small>sold on stores we built, 1,800+ orders</small>
       </div>
     </div>
@@ -127,7 +128,7 @@ const CHAPTERS: Chapter[] = [
       <>
         Lavvi launched in August. WorkMitra now has 100+ customers using it every day in Kakinada.
         Siri Bridal Bangles went live in December. Across the stores we built, customers have bought
-        more than ₹18 lakh worth of products.
+        more than <Money>₹18 lakh</Money> worth of products.
       </>
     ),
     visual: <Trio />,
@@ -241,7 +242,7 @@ export default function About() {
             <dl className="ab-hero-stats">
               <div>
                 <dt>Sold on stores we built</dt>
-                <dd>₹18L+</dd>
+                <dd><Money>₹18L+</Money></dd>
               </div>
               <div>
                 <dt>Orders placed</dt>

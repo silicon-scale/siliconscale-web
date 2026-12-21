@@ -11,6 +11,8 @@ import {
   resolveStaticPageSeo,
 } from "./lib/server/route-meta.js"
 import { getSiteUrl } from "./lib/server/site.js"
+import { hreflangTags, isLocalizedPath, localePath, splitLocale, type Locale } from "./lib/server/locales.js"
+import { LOCALE_META } from "./lib/server/locale-meta.js"
 import { STATIC_POSTS, mergePublished, staticPostBySlug } from "./lib/server/static-posts.js"
 import {
   NOT_FOUND_CONTENT,
@@ -154,6 +156,32 @@ function htmlResponse(html: string, status = 200): Response {
   })
 }
 
+/** Language alternates for pages that exist in every language. */
+function withHreflang(html: string, path: string): string {
+  if (!isLocalizedPath(path)) return html
+  return html.replace("</head>", `  ${hreflangTags(path, getSiteUrl())}\n  </head>`)
+}
+
+/** A translated page: same shell, with that language's title, text and address. */
+async function localizedPage(request: Request, locale: Locale, path: string, fullPath: string): Promise<Response> {
+  const base = resolveStaticPageSeo(path)
+  if (!base) return notFound(request)
+  const shell = await loadShellHtml(request)
+  if (!shell) return spaFallback(request)
+  const tr = LOCALE_META[locale]?.[path]
+  const meta = {
+    ...base,
+    title: tr?.title ?? base.title,
+    description: tr?.description ?? base.description,
+    canonicalPath: localePath(locale, path),
+  }
+  const content = prerenderedFor(fullPath) || prerenderedFor(path)
+  const html = withHreflang(injectPrerender(injectPageSeoHtml(shell, meta, getSiteUrl()), content), path)
+    .replace(/<html lang="[^"]*"/, `<html lang="${locale}"`)
+    .replace(/(<meta property="og:locale" content=")[^"]*"/, `$1${locale}_IN"`)
+  return htmlResponse(html)
+}
+
 /** A real 404 for paths no page answers; React still shows its not-found page. */
 async function notFound(request: Request): Promise<Response> {
   const shell = await loadShellHtml(request)
@@ -189,6 +217,15 @@ export default async function middleware(request: Request): Promise<Response> {
       : url.pathname
 
   try {
+    // Another language: /te/… Pages without a translation go to their English address.
+    const { locale, path: basePath } = splitLocale(pathname)
+    if (locale) {
+      if (!isLocalizedPath(basePath)) {
+        return Response.redirect(new URL(basePath + url.search, request.url).toString(), 302)
+      }
+      return localizedPage(request, locale, basePath, localePath(locale, basePath))
+    }
+
     // Admin — noindex
     if (pathname === "/admin" || pathname.startsWith("/admin/")) {
       const shell = await loadShellHtml(request)
@@ -237,7 +274,7 @@ export default async function middleware(request: Request): Promise<Response> {
         const posts = await fetchPublishedList().catch(() => null)
         if (posts) content = renderBlogIndex(posts)
       }
-      return htmlResponse(injectPrerender(injectPageSeoHtml(shell, staticMeta, getSiteUrl()), content))
+      return htmlResponse(withHreflang(injectPrerender(injectPageSeoHtml(shell, staticMeta, getSiteUrl()), content), pathname))
     }
 
     return notFound(request)

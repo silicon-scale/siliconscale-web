@@ -15,6 +15,7 @@ import {
   PROJECT_SCREENSHOT_CONTAIN_CLASS,
   ProjectScreenshotContainmentStyles,
 } from '@/components/work/ProjectScreenshotContainment'
+import { Money } from '@/context/CurrencyContext'
 
 function BrowserMockup({
   project,
@@ -447,7 +448,7 @@ export function WorkProjectCard({
         </div>
         {project.statOverlay ? (
           <div className="work-stat-overlay">
-            <p className="work-stat-value">{project.statOverlay.value}</p>
+            <p className="work-stat-value"><Money>{project.statOverlay.value}</Money></p>
             <p className="work-stat-label">{project.statOverlay.label}</p>
           </div>
         ) : null}

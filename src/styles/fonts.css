@@ -47,3 +47,37 @@
 @import "@fontsource/instrument-serif/latin-ext-400.css";
 @import "@fontsource/instrument-serif/latin-400-italic.css";
 @import "@fontsource/instrument-serif/latin-ext-400-italic.css";
+
+/*
+ * Telugu. Sora has no Telugu letters, so they are set in Anek Telugu, a
+ * geometric family that sits well beside it. Each file carries a unicode-range
+ * for the Telugu block only: browsers download it only on pages that show Telugu.
+ */
+@import '@fontsource/anek-telugu/telugu-400.css';
+@import '@fontsource/anek-telugu/telugu-500.css';
+@import '@fontsource/anek-telugu/telugu-600.css';
+
+/*
+ * Metric-matched fallbacks for Sora. Until Sora arrives, text is set in the
+ * system sans scaled to Sora's width and line box, so nothing moves when the
+ * real font swaps in (Sora is about 14% wider than Arial). Measured from the
+ * font files with letter-frequency weighting.
+ */
+@font-face {
+  font-family: 'Sora Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Roboto'), local('Liberation Sans');
+  font-weight: 100 500;
+  size-adjust: 113.6%;
+  ascent-override: 85.38%;
+  descent-override: 25.53%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Sora Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Neue Bold'), local('Roboto Bold'), local('Liberation Sans Bold'), local('Arial');
+  font-weight: 501 900;
+  size-adjust: 106.49%;
+  ascent-override: 91.09%;
+  descent-override: 27.23%;
+  line-gap-override: 0%;
+}

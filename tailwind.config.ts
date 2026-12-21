@@ -35,10 +35,10 @@ export default {
         1200: "1200ms",
       },
       fontFamily: {
-        sans: ["Open Sans", "sans-serif"],
+        sans: ["Open Sans", "Anek Telugu", "sans-serif"],
         bagel: ["Bagel Fat One", "cursive"],
-        sora: ["Sora", "system-ui", "sans-serif"],
-        syne: ["Sora", "system-ui", "sans-serif"],
+        sora: ["Sora", "Anek Telugu", "Sora Fallback", "system-ui", "sans-serif"],
+        syne: ["Sora", "Anek Telugu", "Sora Fallback", "system-ui", "sans-serif"],
         "dm-mono": ["DM Mono", "ui-monospace", "monospace"],
         editorial: ["Instrument Serif", "Georgia", "Times New Roman", "serif"],
       },

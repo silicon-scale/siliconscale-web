@@ -14,6 +14,8 @@ import type { Post } from '@/types/post'
 import { Byline, PostCover, tagLabel } from '@/components/blog/BlogBits'
 import { CtaButton } from '@/components/home/CtaButton'
 import '@/components/home/home.css'
+import { useMoney } from '@/context/CurrencyContext'
+import { annotateHtmlMoney } from '@/lib/currency'
 
 marked.setOptions({ gfm: true, breaks: false })
 
@@ -222,7 +224,9 @@ export default function BlogPost() {
     }
   }, [post])
 
-  const { html, headings } = useMemo(() => renderPost(post?.content ?? ''), [post])
+  const { currency } = useMoney()
+  const { html: baseHtml, headings } = useMemo(() => renderPost(post?.content ?? ''), [post])
+  const html = useMemo(() => annotateHtmlMoney(baseHtml, currency), [baseHtml, currency])
 
   if (loading) {
     return (

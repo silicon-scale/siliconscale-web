@@ -7,6 +7,7 @@ import {
   STATIC_SITEMAP_LASTMOD,
 } from "../lib/server/route-meta.js"
 import { getSiteUrl } from "../lib/server/site.js"
+import { LOCALES, LOCALIZED_PATHS, localePath } from "../lib/server/locales.js"
 
 function xmlEscape(value: string): string {
   return value
@@ -67,6 +68,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           staticPriority[path] ?? "0.5",
         ),
       )
+    }
+
+    // Translated pages, each at its own address.
+    for (const locale of LOCALES) {
+      for (const path of LOCALIZED_PATHS) {
+        entries.push(urlEntry(`${siteUrl}${localePath(locale, path)}`, STATIC_SITEMAP_LASTMOD, path === "/" ? "0.8" : "0.6"))
+      }
     }
 
     // Case studies

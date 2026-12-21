@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useMemo, type CSSProperties } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import { CtaButton } from '@/components/home/CtaButton'
@@ -10,23 +10,32 @@ import { SERVICE_PAGES } from '../../lib/server/service-pages'
 import '@/components/home/home.css'
 import '@/components/agent/live-agent.css'
 import './service-landing.css'
+import { useMoney } from '@/context/CurrencyContext'
+import { useI18n } from '@/i18n/I18nContext'
+import { CurrencyNote } from '@/components/CurrencyControls'
 
 /** Splits the h1 so the marked words sit on the Signal Blue band. */
-function Headline({ text, mark }: { text: string; mark: string }) {
+function Headline({ text: sourceText, mark: sourceMark }: { text: string; mark: string }) {
+  // Headline and highlighted phrase are translated together so the highlight still lands inside it.
+  const { t } = useI18n()
+  const text = t(sourceText)
+  const mark = t(sourceMark)
   const at = text.lastIndexOf(mark)
   if (at < 0) return <>{text}</>
   return (
-    <>
+    <span data-no-i18n>
       {text.slice(0, at)}
       <span className="hm-mark">{mark}</span>
       {text.slice(at + mark.length)}
-    </>
+    </span>
   )
 }
 
 export default function ServiceLandingPage() {
   const { slug = '' } = useParams()
-  const page = SERVICE_PAGES[slug]
+  const { mAll } = useMoney()
+  const source = SERVICE_PAGES[slug]
+  const page = useMemo(() => (source ? mAll(source) : source), [source, mAll])
   if (!page) return <NotFound />
 
   return (
@@ -94,6 +103,7 @@ export default function ServiceLandingPage() {
                 </li>
               ))}
             </ul>
+            <CurrencyNote className="mt-6" />
           </div>
         </section>
       )}

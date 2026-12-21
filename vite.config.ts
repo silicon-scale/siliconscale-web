@@ -33,6 +33,59 @@ function apiRoutesRequireVercelDev(): Plugin {
 }
 
 // https://vitejs.dev/config/
+/**
+ * Each page's code lives in its own file, which the browser normally discovers
+ * only after the main script has run. This adds a few lines to index.html that
+ * start fetching the right page file straight away, in parallel with the main
+ * script, so inner pages paint sooner.
+ */
+const ROUTE_ENTRIES: [pattern: string, source: string][] = [
+  ["^/$", "components/home/HomeSections.tsx"],
+  ["^/services$", "components/ServicesPage.tsx"],
+  ["^/services/[^/]+$", "components/ServiceLandingPage.tsx"],
+  ["^/work$", "components/Work.tsx"],
+  ["^/work/[^/]+$", "components/WorkCaseStudy.tsx"],
+  ["^/blog$", "pages/Blog.tsx"],
+  ["^/blog/[^/]+$", "pages/BlogPost.tsx"],
+  ["^/about$", "components/About.tsx"],
+  ["^/team$", "components/Team.tsx"],
+  ["^/contact$", "components/Contact.tsx"],
+  ["^/whatsapp-agent$", "components/agent/WhatsAppAgentPage.tsx"],
+];
+
+function routePreload(): Plugin {
+  return {
+    name: "ss-route-preload",
+    apply: "build",
+    transformIndexHtml: {
+      order: "post",
+      handler(html, ctx) {
+        if (!ctx.bundle) return html;
+        const chunks = Object.values(ctx.bundle).filter((c) => c.type === "chunk");
+        const table: [string, string[], string[]][] = [];
+        for (const [pattern, source] of ROUTE_ENTRIES) {
+          const chunk = chunks.find(
+            (c) => c.type === "chunk" && (c.facadeModuleId ?? "").replace(/\\/g, "/").endsWith(`/src/${source}`),
+          );
+          if (!chunk || chunk.type !== "chunk") continue;
+          const css = Array.from(
+            (chunk as unknown as { viteMetadata?: { importedCss?: Set<string> } }).viteMetadata?.importedCss ?? [],
+          );
+          table.push([pattern, [chunk.fileName], css]);
+        }
+        if (!table.length) return html;
+        const script =
+          `<script>(function(){try{var p=location.pathname.replace(/^\\/(te|hi)(?=\\/|$)/,"").replace(/\\/+$/,"")||"/",t=${JSON.stringify(table)};` +
+          `for(var i=0;i<t.length;i++){if(new RegExp(t[i][0]).test(p)){` +
+          `t[i][1].forEach(function(f){var l=document.createElement("link");l.rel="modulepreload";l.href="/"+f;document.head.appendChild(l)});` +
+          `t[i][2].forEach(function(f){var l=document.createElement("link");l.rel="preload";l.as="style";l.href="/"+f;document.head.appendChild(l)});` +
+          `break}}}catch(e){}})();</script>`;
+        return html.replace("</head>", `  ${script}\n  </head>`);
+      },
+    },
+  };
+}
+
 export default defineConfig({
   server: {
     host: "::",
@@ -54,6 +107,7 @@ export default defineConfig({
     chunkSizeWarningLimit: 1000,
   },
   plugins: [
+    routePreload(),
     apiRoutesRequireVercelDev(),
     imagetools({
       // `?responsive` imports → AVIF+WebP variants at 800/1400/2000w consumed

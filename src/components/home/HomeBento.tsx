@@ -10,6 +10,7 @@ import workmitraLogo from '@/assets/clients/workmitra.webp'
 import ddenLogo from '@/assets/clients/dden.webp'
 import { CtaButton } from './CtaButton'
 import './home.css'
+import { useMoney } from '@/context/CurrencyContext'
 
 /*
  * "Built for businesses that need it to actually work."
@@ -130,6 +131,7 @@ function ProgressCard({ run, loop }: { run: boolean; loop: boolean }) {
 const ROI = { shopify: 2300, care: 2999, monthlySales: 183000 } as const
 
 function RoiCard({ run }: { run: boolean }) {
+  const { m, symbol } = useMoney()
   const cost = ROI.shopify + ROI.care
   const multiple = Math.floor(ROI.monthlySales / cost)
   const sales = useCount(ROI.monthlySales / 1000, run, 1600, 0)
@@ -140,26 +142,26 @@ function RoiCard({ run }: { run: boolean }) {
       <header className="hb-head">
         <p className="hb-eyebrow">Plaam, an average month</p>
         <h3 className="hb-title">
-          ₹1 in, about <span className="hb-roi-x">₹{x}</span> back in sales.
+          {symbol}1 in, about <span className="hb-roi-x">{symbol}{x}</span> back in sales.
         </h3>
       </header>
       <div className="hb-roi-rows">
         <div className="hb-roi-row">
           <span className="hb-roi-label">
             Runs the store
-            <b>₹{cost.toLocaleString('en-IN')}</b>
+            <b>{m(`₹${cost.toLocaleString('en-IN')}`)}</b>
           </span>
           <span className="hb-roi-track">
             <span className="hb-roi-fill hb-roi-fill--cost" style={{ '--w': `${Math.max(costShare, 2.5)}%` } as CSSProperties} />
           </span>
           <span className="hb-roi-split">
-            Shopify ₹{ROI.shopify.toLocaleString('en-IN')} + our Care plan ₹{ROI.care.toLocaleString('en-IN')}
+            {m(`Shopify ₹${ROI.shopify.toLocaleString('en-IN')} + our Care plan ₹${ROI.care.toLocaleString('en-IN')}`)}
           </span>
         </div>
         <div className="hb-roi-row">
           <span className="hb-roi-label">
             Sells
-            <b>₹{Number(sales) >= 100 ? `${(Number(sales) / 100).toFixed(1)}L` : `${sales}K`}+</b>
+            <b>{m(`₹${Number(sales) >= 100 ? `${(Number(sales) / 100).toFixed(1)}L` : `${sales}K`}+`)}</b>
           </span>
           <span className="hb-roi-track">
             <span className="hb-roi-fill" style={{ '--w': '100%' } as CSSProperties} />
@@ -329,7 +331,7 @@ export function HomeBento() {
   const loop = visible && !reduced
 
   return (
-    <section ref={ref} aria-labelledby="hb-heading" className="hm-section hb" data-in={run}>
+    <section ref={ref} aria-labelledby="hb-heading" className="hm-section hb hw" data-in={run}>
       <div className="hm-shell">
         <div className="mb-10 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div>
@@ -344,25 +346,19 @@ export function HomeBento() {
           </p>
         </div>
 
-        <div className="hb-grid">
-          <div className="hb-a">
-            <WholeThingCard />
-          </div>
-          <div className="hb-b">
-            <ProgressCard run={run} loop={loop} />
-          </div>
-          <div className="hb-c">
-            <RoiCard run={run} />
-          </div>
-          <div className="hb-d">
-            <SearchCard />
-          </div>
-          <div className="hb-e">
-            <CareCard loop={loop} />
-          </div>
-          <div className="hb-f">
-            <FounderCard />
-          </div>
+        {/* A sheet, not a grid of boxes: one lead statement, three proofs on a shared
+            panel (a swipe row on phones), then what happens after launch. */}
+        <div className="hw-lead">
+          <WholeThingCard />
+        </div>
+        <div className="hw-proofs" role="group" aria-label="How a project runs, with proof">
+          <ProgressCard run={run} loop={loop} />
+          <RoiCard run={run} />
+          <SearchCard />
+        </div>
+        <div className="hw-after">
+          <CareCard loop={loop} />
+          <FounderCard />
         </div>
       </div>
     </section>

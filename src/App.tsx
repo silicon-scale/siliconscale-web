@@ -13,6 +13,9 @@ import { ConsentBanner } from "./components/ConsentBanner"
 import { syncDocumentSeoForPath } from "./lib/document-seo"
 import { PerfDebugOverlay } from "./components/PerfDebugOverlay"
 import { LenisProvider, useLenis } from "./providers/LenisProvider"
+import { detectPreferReducedEffects } from "./hooks/usePreferReducedEffects"
+import { useI18n } from "./i18n/I18nContext"
+import { CursorLabel } from "./components/ui/CursorLabel"
 
 const HomeSections = lazy(() =>
   import("./components/home/HomeSections").then((m) => ({ default: m.HomeSections })),
@@ -50,14 +53,41 @@ function scheduleIdle(cb: () => void, timeout = 400): () => void {
   return () => clearTimeout(t)
 }
 
+const INTRO_SEEN_KEY = "ss-intro-seen"
+
+/**
+ * The intro plays once per browser session, on the homepage, on devices that can
+ * afford it. Everywhere else (inner pages, return visits, phones and low-powered
+ * computers) the page shows straight away, because a curtain there only delays
+ * what the visitor came for.
+ */
+function shouldPlayIntro(pathname: string): boolean {
+  if (pathname !== "/") return false
+  try {
+    if (window.sessionStorage.getItem(INTRO_SEEN_KEY) === "1") return false
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (detectPreferReducedEffects(reduced)) return false
+    if (document.documentElement.classList.contains("fx-lite")) return false
+    window.sessionStorage.setItem(INTRO_SEEN_KEY, "1")
+  } catch {
+    return false
+  }
+  return true
+}
+
 function isAdminPath(pathname: string): boolean {
   return pathname === "/admin" || pathname.startsWith("/admin/")
 }
 
 function RouteFallback() {
   return (
-    <div className="flex min-h-[40vh] items-center justify-center px-4" role="status">
-      <p className="text-sm text-white/45">Loading…</p>
+    <div className="rf" role="status">
+      <span className="rf-tiles" aria-hidden>
+        <i />
+        <i />
+        <i />
+      </span>
+      <span className="sr-only">Loading…</span>
     </div>
   )
 }
@@ -151,15 +181,18 @@ function AppContent() {
         Skip to main content
       </a>
       {!admin ? <Navbar /> : null}
+      {!admin ? <CursorLabel /> : null}
 
       <main className="relative" id="main-content">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}
-            initial={{ opacity: 0, y: admin ? 0 : 20 }}
+            initial={{ opacity: 0, y: admin ? 0 : 14 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: admin ? 0 : -20 }}
-            transition={{ duration: admin ? 0.15 : 0.4, ease: "easeInOut" }}
+            // Leaving is quick and plain, arriving eases out: the wait between pages is
+            // the part people feel, so the old page clears in a sixth of a second.
+            exit={{ opacity: 0, transition: { duration: admin ? 0.12 : 0.16, ease: [0.4, 0, 1, 1] } }}
+            transition={{ duration: admin ? 0.15 : 0.42, ease: [0.22, 1, 0.36, 1] }}
             className="min-h-screen"
             layout={false}
           >
@@ -330,15 +363,17 @@ function AppContent() {
 }
 
 export default function App() {
-  const [loaderMounted, setLoaderMounted] = useState(
-    () => !isAdminPath(window.location.pathname),
-  )
-  const [loaderVisible, setLoaderVisible] = useState(
-    () => !isAdminPath(window.location.pathname),
-  )
+  const { locale } = useI18n()
+  const [playIntro] = useState(() => shouldPlayIntro(window.location.pathname))
+  const [loaderMounted, setLoaderMounted] = useState(playIntro)
+  const [loaderVisible, setLoaderVisible] = useState(playIntro)
+  // Without the intro, start at stage 1: the page entrance runs on the next frames.
   const [mountStage, setMountStage] = useState<0 | 1 | 2 | 3>(() =>
-    isAdminPath(window.location.pathname) ? 3 : 0,
+    isAdminPath(window.location.pathname) ? 3 : playIntro ? 0 : 1,
   )
+  useEffect(() => {
+    if (!playIntro) document.documentElement.classList.add("no-intro")
+  }, [playIntro])
 
   useEffect(() => {
     if (mountStage !== 1) return
@@ -359,6 +394,7 @@ export default function App() {
 
   return (
     <Router
+      basename={locale ? `/${locale}` : undefined}
       future={{
         v7_startTransition: true,
         v7_relativeSplatPath: true,
