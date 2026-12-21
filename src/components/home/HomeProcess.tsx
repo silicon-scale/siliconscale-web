@@ -121,7 +121,14 @@ function Canvas({ stage }: { stage: number }) {
 
           {/* 2 · design wipes over the wireframe */}
           <div className="hp-layer hp-design" data-on={on(2)}>
-            <OptimizedImage src={siriStore} alt="Finished Siri Bridal Bangles storefront design" fill loading="lazy" decoding="async" sizes="(max-width: 1023px) 92vw, 52vw" />
+            {/* The wipe is two opposite slides (clip moves right, picture moves left inside it):
+                transform only, so the browser never repaints the picture while it reveals. */}
+            <div className="hp-design-clip">
+              <div className="hp-design-img">
+                <OptimizedImage src={siriStore} alt="Finished Siri Bridal Bangles storefront design" fill loading="lazy" decoding="async" sizes="(max-width: 1023px) 92vw, 52vw" />
+              </div>
+            </div>
+            <span className="hp-design-edge" aria-hidden />
           </div>
 
           {/* 3 · build: code editor + checks */}
@@ -263,6 +270,26 @@ export function HomeProcess() {
     }
   }, [pinned])
 
+  // Phones and tablets: the page scrolls natively and the step crossing a line a little
+  // below mid-screen becomes the current one. No scroll listener, no pinning.
+  const flowRef = useRef<HTMLOListElement>(null)
+  useEffect(() => {
+    if (pinned) return
+    const list = flowRef.current
+    if (!list || typeof IntersectionObserver === 'undefined') return
+    const items = Array.from(list.children)
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setStage(items.indexOf(entry.target))
+        }
+      },
+      { rootMargin: '-58% 0px -42% 0px' },
+    )
+    items.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [pinned])
+
   const jumpTo = useCallback((i: number) => {
     const el = trackRef.current
     if (!el) return
@@ -281,7 +308,7 @@ export function HomeProcess() {
       </div>
       <div className="hp-head-aside">
         <p>Five steps, one team, and something you can click at every stage.</p>
-        <StepCta stage={pinned ? stage : 0} />
+        {pinned ? <StepCta stage={stage} /> : null}
         <small className="hp-cta-note">Takes about two minutes, no call needed to start.</small>
       </div>
     </div>
@@ -289,13 +316,24 @@ export function HomeProcess() {
 
   if (!pinned) {
     return (
-      <section aria-labelledby="hp-heading" className="hp hp--stacked hm-section">
+      <section aria-labelledby="hp-heading" className="hp hp--flow hm-section">
         <div className="hm-shell">
           {head}
-          <ol className="hp-stack">
-            {STAGES.map((s, i) => (
-              <li key={s.key} className="hp-stack-item">
-                <div className="hp-stack-copy">
+          <div className="hp-flow">
+            <div className="hp-flow-stage">
+              <Canvas stage={stage} />
+              <div className="hp-flow-bar">
+                <span className="hp-flow-dots" aria-hidden>
+                  {STAGES.map((s, i) => (
+                    <i key={s.key} data-on={i < stage} data-now={i === stage} />
+                  ))}
+                </span>
+                <StepCta stage={stage} />
+              </div>
+            </div>
+            <ol className="hp-flow-steps" ref={flowRef}>
+              {STAGES.map((s, i) => (
+                <li key={s.key} className="hp-flow-step" data-state={i === stage ? 'on' : i < stage ? 'done' : 'next'}>
                   <p className="hp-num">
                     <span>0{i + 1}</span>
                     {s.tag}
@@ -306,11 +344,10 @@ export function HomeProcess() {
                     <span>You get</span>
                     <b>{s.get}</b>
                   </p>
-                </div>
-                <Canvas stage={i} />
-              </li>
-            ))}
-          </ol>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
     )

@@ -2444,15 +2444,22 @@
 .hp-wire > :nth-child(7) { transition-delay: 0.42s; }
 .hp-wire > :nth-child(n + 8) { transition-delay: 0.55s; }
 
-/* 2 design wipe */
-.hp-design {
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 1.2s cubic-bezier(0.76, 0, 0.24, 1), transform 0.9s var(--hp-ease), border-radius 0.9s var(--hp-ease), box-shadow 0.9s;
-  transform-origin: 0 50%;
+/* 2 design wipe — transform only: the clip slides in from the left while the
+ * picture slides the opposite way inside it, so the image stays put and is
+ * revealed left to right without a single repaint. */
+.hp-design { transform-origin: 0 50%; transition: transform 0.9s var(--hp-ease); }
+.hp-design-clip, .hp-design-img {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transition: transform 1.1s cubic-bezier(0.76, 0, 0.24, 1);
 }
-.hp-design[data-on='true'] { clip-path: inset(0 0 0 0); }
+.hp-design-clip { transform: translate3d(-100.5%, 0, 0); }
+.hp-design-img { transform: translate3d(100.5%, 0, 0); }
+.hp-design[data-on='true'] .hp-design-clip, .hp-design[data-on='true'] .hp-design-img { transform: none; }
 .hp-design img, .hp-design picture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-.hp-design::after {
+.hp-design-edge { position: absolute; inset: 0; opacity: 0; transform: translate3d(-100.5%, 0, 0); pointer-events: none; }
+.hp-design-edge::after {
   content: '';
   position: absolute;
   top: 0;
@@ -2461,11 +2468,15 @@
   width: 0.5cqw;
   background: #8fabd4;
   box-shadow: 0 0 3cqw 1cqw rgba(143, 171, 212, 0.6);
-  opacity: 0;
 }
-.hp-canvas[data-stage='2'] .hp-design::after { animation: hp-wipe-edge 1.2s cubic-bezier(0.76, 0, 0.24, 1) both; }
-@keyframes hp-wipe-edge { 0% { opacity: 1; right: 100%; } 90% { opacity: 1; right: 0; } 100% { opacity: 0; right: 0; } }
+.hp-canvas[data-stage='2'] .hp-design-edge { animation: hp-wipe-edge 1.1s cubic-bezier(0.76, 0, 0.24, 1) both; }
+@keyframes hp-wipe-edge {
+  0% { opacity: 1; transform: translate3d(-100.5%, 0, 0); }
+  90% { opacity: 1; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0; transform: translate3d(0, 0, 0); }
+}
 .hp-canvas[data-stage='3'] .hp-design { transform: translate(5%, 6%) scale(0.5); border-radius: 1.6cqw; box-shadow: 0 3cqw 6cqw -3cqw rgba(11, 18, 32, 0.4); overflow: hidden; }
+.fx-lite .hp-design-edge { display: none; }
 
 /* 3 build */
 .hp-code {
@@ -4483,3 +4494,199 @@ html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 6.5rem; scr
 @keyframes rf-show { to { opacity: 1; } }
 @keyframes rf-tile { 0%, 100% { opacity: 0.35; transform: skewX(-14deg) translateY(0); } 40% { opacity: 1; transform: skewX(-14deg) translateY(-22%); } }
 @media (prefers-reduced-motion: reduce) { .rf-tiles i { animation: none; } }
+
+/* =====================================================================
+ * Process section, phones and tablets — the same single canvas as desktop.
+ * It stays in view (stuck under the menu bar on phones, beside the steps on
+ * tablets) and moves through its five stages as each step scrolls past.
+ * Native scrolling throughout; stage changes are opacity and transform only.
+ * ===================================================================== */
+.hp--flow .hp-head-aside .hp-cta-note { display: none; }
+.hp-flow { margin-top: 2rem; }
+.hp-flow-stage {
+  position: sticky;
+  top: 68px;
+  z-index: 5;
+  margin-inline: calc(var(--pad-x) * -1);
+  padding: 0.7rem var(--pad-x) 0.8rem;
+  background: #f4f6f9;
+  box-shadow: 0 1px 0 #d9dfe7;
+}
+.hp-flow-stage .hp-caption { display: none; }
+.hp-flow-stage .hp-frame { box-shadow: 0 0 0 1px rgba(11, 18, 32, 0.08), 0 14px 26px -20px rgba(11, 18, 32, 0.55); }
+.hp-flow-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.7rem; }
+.hp-flow-dots { display: inline-flex; flex: none; gap: 0.3rem; }
+.hp-flow-dots i { width: 1.05rem; height: 0.32rem; border-radius: 1px; background: #d9dfe7; transform: skewX(-14deg); transition: background-color 0.3s ease-out, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.hp-flow-dots i[data-on='true'] { background: #0b1220; }
+.hp-flow-dots i[data-now='true'] { background: #8fabd4; transform: skewX(-14deg) scaleY(1.7); }
+.hp-flow-bar .hp-cta { min-width: 0; height: 2.75rem; gap: 0.55rem; font-size: 0.8rem; }
+.hp-flow-bar .hp-cta-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.hp-flow-bar .hp-cta-tile { width: 2.15rem; height: 2.15rem; }
+.hp-flow-bar .hp-cta-arrow { margin-right: 0.35rem; }
+.hp-flow-steps { display: grid; }
+.hp-flow-step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 46svh;
+  padding-block: 1.5rem;
+  opacity: 0.3;
+  transition: opacity 0.35s ease-out;
+}
+.hp-flow-step[data-state='on'] { opacity: 1; }
+.hp-flow-step .hp-stage-title { margin-top: 0.9rem; }
+.hp-flow-step:last-child { min-height: 38svh; }
+/* short screens (a phone held sideways): no room to hold the canvas in view */
+@media (max-height: 620px) {
+  .hp-flow-stage { position: static; }
+  .hp-flow-step { min-height: 0; opacity: 1; }
+}
+@media (min-width: 768px) {
+  .hp-flow { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 3rem; align-items: start; margin-top: 3rem; }
+  .hp-flow-stage { order: 2; top: 6.5rem; margin-inline: 0; padding: 0; background: none; box-shadow: none; }
+  .hp-flow-stage .hp-caption { display: block; }
+  .hp-flow-stage .hp-frame { box-shadow: 0 0 0 1px rgba(11, 18, 32, 0.06), 0 6cqw 12cqw -6cqw rgba(11, 18, 32, 0.45); }
+  .hp-flow-bar { margin-top: 1rem; }
+  .hp-flow-step { min-height: 56svh; }
+}
+@media (min-width: 768px) and (max-height: 620px) { .hp-flow-stage { position: sticky; } .hp-flow-step { min-height: 70svh; opacity: 0.3; } .hp-flow-step[data-state='on'] { opacity: 1; } }
+
+/* desktop pin: keep each column's reflow and repaint to itself */
+.hp--pinned .hp-side, .hp--pinned .hp-stage-col { contain: layout; }
+
+/* Leaving a stage clears at once; only arriving is staggered. Without this the
+ * last stage's cards lingered over the next one for up to two seconds. */
+.hp-brief:not([data-on='true']) .hp-tick,
+.hp-code:not([data-on='true']) .hp-line,
+.hp-code:not([data-on='true']) .hp-checks li,
+.hp-live:not([data-on='true']) .hp-order,
+.hp-live:not([data-on='true']) .hp-chart,
+.hp-live:not([data-on='true']) .hp-chart-line { transition-delay: 0s !important; transition-duration: 0.18s !important; }
+
+/* phone bar: room for the whole button label */
+@media (max-width: 767px) {
+  .hp-flow-dots { gap: 0.22rem; }
+  .hp-flow-dots i { width: 0.8rem; }
+  .hp-flow-bar .hp-cta-arrow { display: none; }
+  .hp-flow-bar .hp-cta { padding-right: 1rem; }
+  .hp-flow-step { min-height: 36svh; padding-block: 1.25rem; justify-content: flex-start; }
+  .hp-flow-step:last-child { min-height: 0; padding-bottom: 0; }
+}
+@media (min-width: 768px) { .hp-flow-step { min-height: min(52svh, 25rem); } }
+
+/* =====================================================================
+ * "Built for businesses that need it to actually work." — the sheet.
+ * Mobile first. One dark lead band with the build line running across it,
+ * three proofs that share a single panel (a swipe row on phones), then two
+ * notes on what happens after launch. One Signal Blue moment: the return.
+ * ===================================================================== */
+.hw-lead, .hw-proofs, .hw-after { margin-top: 0.75rem; }
+.hw .hb-card { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity 0.7s var(--hb-ease), transform 0.8s var(--hb-ease); }
+.hw[data-in='true'] .hb-card { opacity: 1; transform: none; }
+.hw-proofs > .hb-card:nth-child(1) { transition-delay: 0.1s; }
+.hw-proofs > .hb-card:nth-child(2) { transition-delay: 0.18s; }
+.hw-proofs > .hb-card:nth-child(3) { transition-delay: 0.26s; }
+.hw-after > .hb-card { transition-delay: 0.3s; }
+.hw-after > .hb-card:nth-child(2) { transition-delay: 0.38s; }
+@media (hover: hover) { .hw-proofs > .hb-card:hover { box-shadow: none; } }
+
+/* --- lead band: the build line runs left to right on every screen --- */
+.hw-lead .hb-whole { min-height: 0; gap: 1.75rem; padding: 1.5rem 1.25rem 1.5rem; }
+.hw-lead .hb-whole::after { display: none; }
+.hw-lead .hb-pipe { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: 0; }
+.hw-lead .hb-pipe::before { left: 10%; right: 10%; top: 1.1rem; bottom: auto; width: auto; height: 1px; }
+.hw-lead .hb-pipe-step {
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: #a9b4c2;
+  transform: translate3d(0, 10px, 0);
+}
+.hw-lead .hb-pipe-step:last-of-type { color: #f2f4f7; }
+.hw-lead .hb-pipe-step { z-index: 1; }
+.hw-lead .hb-pipe-pulse {
+  display: block;
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: calc(1.1rem - 1px);
+  height: 3px;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hw-lead .hb-pipe-pulse::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 16%;
+  background: linear-gradient(90deg, transparent, #8fabd4 70%, #d6e2f3);
+  transform: translate3d(-100%, 0, 0);
+  animation: hw-run 7.5s linear infinite;
+  animation-play-state: paused;
+}
+.hw[data-in='true'] .hb-pipe-pulse::after { animation-play-state: running; }
+/* the comet reaches each tile as that tile lights (tiles light 1.5s apart) */
+@keyframes hw-run {
+  0% { transform: translate3d(-100%, 0, 0); opacity: 1; }
+  80% { transform: translate3d(525%, 0, 0); opacity: 1; }
+  84%, 100% { transform: translate3d(625%, 0, 0); opacity: 0; }
+}
+.hw-lead .hb-title--xl { font-size: clamp(1.9rem, 7.4vw, 3.4rem); max-width: 12ch; }
+.hw-lead .hb-proof { margin: 0; }
+
+/* --- proofs: one shared panel with hairline dividers, stacked on phones --- */
+.hw-proofs {
+  display: grid;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 1px 0 rgba(11, 18, 32, 0.04), 0 24px 48px -36px rgba(11, 18, 32, 0.28);
+}
+.hw-proofs > .hb-card { border-radius: 0; box-shadow: none; }
+.hw-proofs > .hb-card + .hb-card { border-top: 1px solid #e3e8ef; }
+.hw-proofs > .hb-conv, .hw-proofs > .hb-conv + .hb-card { border-top: 0; }
+.hw-proofs .hb-search { display: flex; gap: 0; }
+.hw-proofs .hb-serp { margin-top: 1.25rem; }
+
+.hw-after { display: grid; gap: 0.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hw .hb-card { opacity: 1; transform: none; transition: none; }
+  .hw-lead .hb-pipe-pulse { display: none; }
+}
+
+@media (min-width: 768px) {
+  .hw-lead, .hw-proofs, .hw-after { margin-top: 1rem; }
+  .hw-lead .hb-whole {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-areas: 'copy pipe' 'copy proof';
+    align-items: end;
+    gap: 2rem 3rem;
+    padding: 2.25rem 2.25rem 2.25rem 2.5rem;
+  }
+  .hw-lead .hb-whole-copy { grid-area: copy; align-self: end; }
+  .hw-lead .hb-pipe { grid-area: pipe; align-self: start; }
+  .hw-lead .hb-proof { grid-area: proof; align-self: end; }
+  .hw-lead .hb-pipe-step { font-size: 0.78rem; }
+
+  /* one shared panel, hairline dividers, the return in Signal Blue */
+  .hw-proofs { grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr); border-radius: 28px; }
+  .hw-proofs > .hb-card { padding: 2rem; }
+  .hw-proofs > .hb-card + .hb-card { border-top: 0; }
+  .hw-proofs > .hb-search { grid-column: 1 / -1; border-top: 1px solid #e3e8ef; }
+  .hw-after { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1rem; }
+}
+
+@media (min-width: 1100px) {
+  .hw-lead .hb-whole { padding: 3rem 3rem 3rem 3.25rem; gap: 2.5rem 4.5rem; }
+  .hw-proofs { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.25fr); }
+  .hw-proofs > .hb-card { padding: 2.25rem; }
+  .hw-proofs > .hb-search { grid-column: auto; border-top: 0; border-left: 1px solid #e3e8ef; }
+}

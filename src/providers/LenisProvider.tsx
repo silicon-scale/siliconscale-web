@@ -53,7 +53,9 @@ export function LenisProvider({ children }: LenisProviderProps) {
       }
 
       const instance = new Lenis({
-        duration: 1.15,
+        // lerp tracks the wheel frame by frame; a fixed long duration made the page
+        // keep gliding after the hand stopped, which reads as lag on a trackpad.
+        lerp: 0.14,
         smoothWheel: true,
         touchMultiplier: 1.4,
         // No scroll snapping, pinning, or section hijacking.

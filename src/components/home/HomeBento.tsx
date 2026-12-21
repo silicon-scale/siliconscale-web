@@ -331,7 +331,7 @@ export function HomeBento() {
   const loop = visible && !reduced
 
   return (
-    <section ref={ref} aria-labelledby="hb-heading" className="hm-section hb" data-in={run}>
+    <section ref={ref} aria-labelledby="hb-heading" className="hm-section hb hw" data-in={run}>
       <div className="hm-shell">
         <div className="mb-10 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div>
@@ -346,25 +346,19 @@ export function HomeBento() {
           </p>
         </div>
 
-        <div className="hb-grid">
-          <div className="hb-a">
-            <WholeThingCard />
-          </div>
-          <div className="hb-b">
-            <ProgressCard run={run} loop={loop} />
-          </div>
-          <div className="hb-c">
-            <RoiCard run={run} />
-          </div>
-          <div className="hb-d">
-            <SearchCard />
-          </div>
-          <div className="hb-e">
-            <CareCard loop={loop} />
-          </div>
-          <div className="hb-f">
-            <FounderCard />
-          </div>
+        {/* A sheet, not a grid of boxes: one lead statement, three proofs on a shared
+            panel (a swipe row on phones), then what happens after launch. */}
+        <div className="hw-lead">
+          <WholeThingCard />
+        </div>
+        <div className="hw-proofs" role="group" aria-label="How a project runs, with proof">
+          <ProgressCard run={run} loop={loop} />
+          <RoiCard run={run} />
+          <SearchCard />
+        </div>
+        <div className="hw-after">
+          <CareCard loop={loop} />
+          <FounderCard />
         </div>
       </div>
     </section>
