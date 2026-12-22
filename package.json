@@ -14,7 +14,8 @@
     "posts": "node scripts/build-static-posts.mjs",
     "db:migrate": "node --import tsx --env-file=.env scripts/migrate.ts",
     "test:blog-smoke": "node --import tsx --env-file=.env.local --env-file=.env scripts/phase6-smoke.ts",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "i18n:check": "node scripts/i18n-check.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

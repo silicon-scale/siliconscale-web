@@ -4462,6 +4462,7 @@ a.wk-also-item:hover { box-shadow: inset 0 0 0 1px #4a6890; }
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  width: max-content;
   max-width: min(34rem, calc(100vw - 1.5rem));
   padding: 0.55rem 0.6rem 0.55rem 1rem;
   border: 1px solid #d9dfe7;
@@ -4496,10 +4497,12 @@ a.wk-also-item:hover { box-shadow: inset 0 0 0 1px #4a6890; }
 @media (hover: hover) { .lo-x:hover { background: #f4f6f9; color: #0b1220; } }
 .lo-go:focus-visible, .lo-x:focus-visible { outline: 2px solid #4a6890; outline-offset: 2px; }
 @media (max-width: 480px) {
-  .lo { top: 4.6rem; gap: 0.5rem; padding-inline-start: 0.8rem; font-size: 0.82rem; border-radius: 1.1rem; }
+  .lo { top: 4.6rem; left: 0.75rem; right: 0.75rem; width: auto; max-width: none; gap: 0.5rem; padding-inline-start: 0.9rem; font-size: 0.82rem; border-radius: 1.1rem; transform: translateY(-10px); }
+  .lo[data-shown='true'] { transform: none; }
+  .lo p { flex: 1; }
   .lo .nv-lang-tile { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .lo { transition: opacity 0.2s; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .lo { transition: opacity 0.2s; } }
 
 /*
  * Scripts other than Latin. The site's type is tuned for Sora: tight tracking,
@@ -4516,15 +4519,14 @@ html[data-script]:not([data-script='latin']) :is(h1, h2, h3, h4):not([data-no-i1
 html:is([data-script='telugu'], [data-script='devanagari'], [data-script='tamil']) :is(h1, h2, h3, h4):not([data-no-i18n] *) { line-height: 1.32 !important; }
 html:is([data-script='telugu'], [data-script='devanagari']) .hm-display { font-size: clamp(2.3rem, 6.4vw, 5.2rem) !important; line-height: 1.28 !important; }
 html[data-script='tamil'] .hm-display { font-size: clamp(2rem, 5.4vw, 4.4rem) !important; line-height: 1.3 !important; }
-html[data-script='tamil'] :is(h1, h2):not(.hm-display):not([data-no-i18n] *) { font-size: 0.86em; }
 html:is([data-script='telugu'], [data-script='devanagari'], [data-script='tamil']) .hr-line { padding-block: 0.16em; margin-block: -0.16em; }
 html:is([data-script='telugu'], [data-script='devanagari'], [data-script='tamil']) .hm-mark { padding-block: 0.06em; }
 
 /* Japanese and Korean: full-width glyphs, no italics, their own line-breaking. */
 html[data-script='cjk'] :is(h1, h2, h3, h4):not([data-no-i18n] *) { line-height: 1.34 !important; }
 html[data-script='cjk'] .hm-display { font-size: clamp(1.9rem, 4.5vw, 3.9rem) !important; line-height: 1.3 !important; }
-html[lang='ja'] :is(h1, h2, h3, .hm-lede) { word-break: auto-phrase; }
-html[data-script='cjk'] :is(h1, h2):not(.hm-display):not([data-no-i18n] *) { font-size: 0.9em; }
+/* Break Japanese between phrases, not inside a word (browsers without this fall back to breaking anywhere). */
+html[lang='ja'][data-script='cjk'] :is(h1, h2, h3, h4, p, li):not([data-no-i18n] *) { word-break: auto-phrase; }
 html[lang='ja'] body { line-break: strict; }
 html[lang='ja'] :is(h1, h2, h3, p, li):not([data-no-i18n] *) { overflow-wrap: anywhere; }
 html[lang='ko'] :is(h1, h2, h3, h4, p, li, a, button, span):not([data-no-i18n] *) { word-break: keep-all; overflow-wrap: break-word; }
@@ -4541,10 +4543,35 @@ html[data-script='arabic'] .hm-mark { padding-block: 0.08em; }
  * needs about twice the leading of Latin text and smaller headings. */
 html[data-script='nastaliq'] :is(h1, h2, h3, h4):not([data-no-i18n] *) { line-height: 1.9 !important; font-weight: 600; }
 html[data-script='nastaliq'] :is(p, li, dd, blockquote, label, a, button, span, small, td, th, figcaption):not([data-no-i18n] *) { line-height: 2.1; }
-html[data-script='nastaliq'] .hm-display { font-size: clamp(2rem, 5.2vw, 4.2rem) !important; line-height: 1.85 !important; }
-html[data-script='nastaliq'] :is(h1, h2):not(.hm-display):not([data-no-i18n] *) { font-size: 0.84em; }
+html[data-script='nastaliq'] .hm-display { font-size: clamp(1.9rem, 4.4vw, 3.5rem) !important; line-height: 1.8 !important; }
 html[data-script='nastaliq'] .hr-line { padding-block: 0.5em; margin-block: -0.5em; }
-html[data-script='nastaliq'] .hm-mark { padding-block: 0.3em; }
+html[data-script='nastaliq'] .hm-mark { padding-block: 0.12em; }
+
+/* Tamil, Japanese, Korean and Nastaliq set wider or taller than Sora at the same
+ * size, so page and section headings come down a step. */
+html:is([data-script='tamil'], [data-script='cjk'], [data-script='nastaliq']) .hm-h2 { font-size: clamp(1.8rem, 5.2vw, 3.7rem); }
+html:is([data-script='tamil'], [data-script='cjk'], [data-script='nastaliq']) .sp-title { font-size: clamp(2.1rem, 4.4vw, 3.9rem); }
+html:is([data-script='tamil'], [data-script='cjk'], [data-script='nastaliq']) .tm-title { font-size: clamp(2.3rem, 6.6vw, 5.5rem); }
+html:is([data-script='tamil'], [data-script='cjk'], [data-script='nastaliq']) .ab-title { font-size: clamp(2.3rem, 6.2vw, 5.4rem); }
+html:is([data-script='tamil'], [data-script='cjk'], [data-script='nastaliq']) .wk-title { font-size: clamp(2.3rem, 5.9vw, 5.2rem); }
+html:is([data-script='tamil'], [data-script='cjk'], [data-script='nastaliq']) .hp-title { font-size: clamp(1.95rem, 4.9vw, 4.1rem); }
+html:is([data-script='tamil'], [data-script='cjk'], [data-script='nastaliq']) .hc-title { font-size: clamp(1.95rem, 4.9vw, 3.8rem); }
+/* Heading widths are capped in "ch", the width of a Latin digit. A Japanese or
+ * Korean character is twice that, so the caps are doubled for them. */
+html[data-script='cjk'] :is(.hm-h2, .sp-title, .tm-title, .ab-title, .wk-title, .hp-title, .hc-title) { max-width: 20em; }
+html[data-script='cjk'] :is(.tm-title, .ab-title, .wk-title) { font-size: clamp(2rem, 4.6vw, 4rem); }
+html[data-script='cjk'] .sp-title { font-size: clamp(1.9rem, 3.8vw, 3.3rem); }
+html[data-script='cjk'] :is(.hm-h2, .hp-title, .hc-title) { font-size: clamp(1.75rem, 4.2vw, 3.2rem); }
+/* Tamil words run long: let them break rather than push past the screen. */
+html[data-script='tamil'] :is(p, li, dd):not([data-no-i18n] *) { overflow-wrap: anywhere; }
+/* Cookie choices wrap on phones when their labels are longer than the English ones. */
+@media (max-width: 480px) { html:not([lang='en']) .cb-actions { flex-wrap: wrap; } }
+
+/* Button labels roll inside a one-line window sized for Latin letters; taller scripts need a taller one. */
+html:is([data-script='telugu'], [data-script='devanagari'], [data-script='tamil']) .hm-cta-roll { height: 1.6em; line-height: 1.6em; }
+html[data-script='cjk'] .hm-cta-roll { height: 1.45em; line-height: 1.45em; }
+html[data-script='arabic'] .hm-cta-roll { height: 1.8em; line-height: 1.8em; }
+html[data-script='nastaliq'] .hm-cta-roll { height: 2.3em; line-height: 2.3em; }
 
 /* German and Dutch build long compound words: let headings hyphenate rather than overflow a phone. */
 html:is([lang='de'], [lang='nl']) :is(h1, h2, h3, h4) { hyphens: auto; overflow-wrap: break-word; }

@@ -3,7 +3,15 @@ import App from "./App.tsx";
 import { CurrencyProvider } from "./context/CurrencyContext";
 import { I18nProvider } from "./i18n/I18nContext";
 import type { Dictionary } from "./i18n/dom-key";
-import { LOCALE_INFO, splitLocale } from "../lib/server/locales";
+import {
+  LANG_COOKIE,
+  LOCALE_INFO,
+  isLocale,
+  isLocalizedPath,
+  localeForLanguageTag,
+  localePath,
+  splitLocale,
+} from "../lib/server/locales";
 import { setSeoLocale } from "./lib/document-seo";
 import { normKey } from "./i18n/dom-key";
 import "./styles/fonts.css";
@@ -13,7 +21,36 @@ const dictionaries = import.meta.glob<{ default: Dictionary }>("./i18n/locales/*
 // Fonts for scripts Sora does not cover. Latin-script languages have no file here.
 const scriptFonts = import.meta.glob("./i18n/fonts/*.css");
 
+/**
+ * The edge sends a first-time visitor to their language. A returning visitor is
+ * served from the offline cache without touching the edge, so the same rule is
+ * applied here: an earlier choice wins, otherwise the device's first language.
+ */
+function openInVisitorLanguage(): boolean {
+  try {
+    const { locale, path } = splitLocale(window.location.pathname);
+    if (locale || !isLocalizedPath(path) || navigator.webdriver) return false;
+    const chosen = document.cookie
+      .split(";")
+      .map((c) => c.trim().split("="))
+      .find(([k]) => k === LANG_COOKIE)?.[1];
+    let target: string | null = null;
+    if (chosen) {
+      target = chosen !== "en" && isLocale(chosen) ? chosen : null;
+    } else {
+      const wanted = localeForLanguageTag(navigator.languages?.[0] ?? navigator.language ?? "");
+      target = wanted && wanted !== "en" ? wanted : null;
+    }
+    if (!target || !isLocale(target)) return false;
+    window.location.replace(localePath(target, path) + window.location.search + window.location.hash);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function start() {
+  if (openInVisitorLanguage()) return;
   const root = document.getElementById("root")!;
   const { locale } = splitLocale(window.location.pathname);
   let dict: Dictionary | null = null;

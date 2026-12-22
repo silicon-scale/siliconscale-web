@@ -49,9 +49,10 @@
 @import "@fontsource/instrument-serif/latin-ext-400-italic.css";
 
 /*
- * Other scripts (Telugu, Devanagari, Tamil, Arabic, Japanese, Korean) are not
- * loaded here. Each language has a small file in src/i18n/fonts that defines
- * the 'SS Script' family, and only that language's pages load it.
+ * Other scripts (Telugu, Devanagari, Tamil, Arabic, Urdu) are not loaded here.
+ * Each has a small file in src/i18n/fonts that defines the 'SS Script' family,
+ * and only that language's pages load it. Japanese and Korean use the
+ * device's own fonts, as sites in those languages do.
  */
 
 /*

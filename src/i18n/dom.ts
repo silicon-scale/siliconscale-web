@@ -59,6 +59,8 @@ export function installDomTranslator(root: HTMLElement, dict: Dictionary, onMiss
       if (viaOrigin !== undefined) return done(localizeTranslated(viaOrigin, origin))
     }
     onMiss?.(key)
+    // A short untranslated figure such as "4–6h" or "$1.9K+" still has to read left to right.
+    if (rtl && key.length <= 20 && /\d/.test(key) && !/[\u0590-\u08FF]/.test(key)) return `\u2066${key}\u2069`
     return undefined
   }
 

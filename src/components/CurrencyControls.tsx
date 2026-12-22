@@ -31,7 +31,7 @@ export function CurrencyNote({ className = '' }: { className?: string }) {
   const { currency } = useMoney()
   const { t } = useI18n()
   if (currency === 'INR') return null
-  const text = t(RATE_NOTE).replace('{rate}', rateText(currency)).replace('{date}', t(RATES_AS_OF))
+  const text = t(RATE_NOTE).replace('{rate}', `\u2066${rateText(currency)}\u2069`).replace('{date}', t(RATES_AS_OF))
   return (
     <p className={`fx-note ${className}`} data-i18n-done>
       {text}
