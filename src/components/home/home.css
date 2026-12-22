@@ -4883,3 +4883,6 @@ html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 6.5rem; scr
 html:is([data-script='telugu'], [data-script='devanagari'], [data-script='tamil'], [data-script='arabic']) .hc-field :is(input, textarea) { padding-top: 1.7rem; }
 html[data-script='nastaliq'] .hc-field label { top: 0.55rem; line-height: 1.6; }
 html[data-script='nastaliq'] .hc-field :is(input, textarea) { padding-top: 2.5rem; line-height: 1.9; }
+
+/* Tamil step labels run long in the phone process bar: a size down keeps them whole. */
+html[data-script='tamil'] .hp-flow-bar .hp-cta-label { font-size: 0.8em; }
