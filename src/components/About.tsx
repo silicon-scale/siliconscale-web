@@ -331,6 +331,72 @@ export default function About() {
         </div>
       </section>
 
+      {/* ---------------------------------------------------------- facts */}
+      <section className="hm-section !pt-0" aria-labelledby="ab-facts">
+        <div className="hm-shell">
+          <div className="ab-facts">
+            <div>
+              <p className="hm-kicker">At a glance</p>
+              <h2 id="ab-facts" className="ab-people-title">
+                SiliconScale Tech, in plain facts.
+              </h2>
+              <p className="hm-lede mt-4 !text-[0.95rem]">
+                SiliconScale Tech is a commerce engineering studio and registered Shopify Partner based in
+                Nellore, Andhra Pradesh. It builds headless Shopify stores, custom web platforms and AI
+                agents for growing businesses, and runs them after launch on Store Ops monthly plans.
+              </p>
+            </div>
+            <dl className="ab-facts-list">
+              <div>
+                <dt>What it is</dt>
+                <dd>Commerce engineering studio and registered Shopify Partner</dd>
+              </div>
+              <div>
+                <dt>Based in</dt>
+                <dd>Nellore, Andhra Pradesh, India</dd>
+              </div>
+              <div>
+                <dt>Founders</dt>
+                <dd>Pavan Sohith, Founder &amp; CEO, and Mani Jhaneswar, Co‑Founder</dd>
+              </div>
+              <div>
+                <dt>Registered</dt>
+                <dd>As a business in May 2026. MSME (Udyam) registered micro enterprise</dd>
+              </div>
+              <div>
+                <dt>What it builds</dt>
+                <dd>Headless Shopify stores, custom web platforms and AI agents, including WhatsApp ordering agents</dd>
+              </div>
+              <div>
+                <dt>After launch</dt>
+                <dd>
+                  <Money>Store Ops plans: Care ₹2,999, Growth ₹5,499 and Partner ₹7,499 a month</Money>
+                </dd>
+              </div>
+              <div>
+                <dt>Live work</dt>
+                <dd>
+                  <Link to="/work/plaam" className={FOCUS_RING}>Plaam</Link>,{' '}
+                  <a href="https://www.lavvistore.com/" target="_blank" rel="noopener" className={FOCUS_RING}>Lavvi</a>,{' '}
+                  <a href="https://www.siribridalbangles.in/" target="_blank" rel="noopener" className={FOCUS_RING}>Siri Bridal Bangles</a>,{' '}
+                  <a href="https://www.workmitra.in/" target="_blank" rel="noopener" className={FOCUS_RING}>WorkMitra</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Works with</dt>
+                <dd>Businesses across India and abroad, online</dd>
+              </div>
+              <div>
+                <dt>Contact</dt>
+                <dd>
+                  <a href="mailto:contact@siliconscale.dev" className={FOCUS_RING}>contact@siliconscale.dev</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
       {/* ------------------------------------------------------------ CTA */}
       <section className="hm-section !pt-0" aria-labelledby="ab-cta">
         <div className="hm-shell">

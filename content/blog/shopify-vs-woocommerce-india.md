@@ -1,5 +1,6 @@
 ---
 date: 2026-12-22 09:00
+updated: 2026-12-22 18:00
 cover: /blog/shopify-vs-woocommerce-india/cover-woo.jpg
 slug: shopify-vs-woocommerce-india
 title: "Shopify or WooCommerce for an Indian store: the costs, side by side"
@@ -20,7 +21,7 @@ We build on Shopify, so weigh our view with that in mind. Every price below come
 | What it is | A hosted store platform you pay for monthly | A free plugin that turns a WordPress site into a store |
 | Monthly platform cost | ₹1,499 on Basic, billed yearly, plus GST | ₹0 for the plugin |
 | Hosting | Included in the plan | You buy it separately |
-| Payments in India | Razorpay or another provider, because Shopify Payments is not available to Indian businesses | Razorpay or another provider, through a plugin |
+| Payments in India | Razorpay or another provider, because [Shopify Payments is not available](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries) to Indian businesses | Razorpay or another provider, through a plugin |
 | Extra fee on online payments | 2% on Basic, 1% on Grow, 0.6% on Advanced | None from WooCommerce |
 | Updates and security | Shopify handles the platform | You update WordPress, the theme and every plugin |
 | Who keeps it running | Shopify runs the platform; you run the store | You, a developer or your host |
@@ -31,7 +32,7 @@ We build on Shopify, so weigh our view with that in mind. Every price below come
 
 **WooCommerce** is free to install. You pay for hosting, a domain, and any paid plugins you need for things like subscriptions or advanced shipping. In India, managed WooCommerce hosting from Hostinger starts at ₹199 a month on a four-year term and renews at ₹649 a month.
 
-**Both** pay the payment gateway. Razorpay's standard rate is 2% of each domestic payment plus 18% GST on that fee, with no setup or yearly fee, on Shopify and WooCommerce alike.
+**Both** pay the payment gateway. Razorpay's standard rate is 2% of each domestic payment plus 18% GST on that fee, with no setup or yearly fee, on Shopify and WooCommerce alike. See [Razorpay on Shopify](/blog/razorpay-shopify-india) for how the two fees add up on one order.
 
 ## A worked example: ₹2 lakh of online sales a month
 
@@ -50,7 +51,7 @@ On these numbers, WooCommerce costs about ₹5,700 a month less, and almost all 
 
 - **Cash on delivery.** If half your orders are COD, Shopify's fee applies only to the other half, and the gap roughly halves.
 - **Grow.** Shopify's Grow plan costs more but cuts the fee to 1%. In our [Shopify pricing guide](/blog/shopify-store-cost-india) we show it pays for itself from about ₹4.1 lakh of online sales a month.
-- **Upkeep.** The WooCommerce column has no line for keeping the site updated and secure. If you pay someone for that, add it. Paid plugins add more.
+- **Upkeep.** The WooCommerce column has no line for keeping the site updated and secure. If you pay someone for that, add it. Paid plugins add more. For what upkeep costs on the Shopify side, see [Shopify maintenance cost in India](/blog/shopify-maintenance-cost-india).
 
 ## When Shopify is the better choice
 
@@ -72,6 +73,24 @@ Moving a store means moving products, customers and order history, and keeping y
 
 If you are deciding between the two, [tell us what you sell](/contact). We will say which we would pick for your store and why, even if the answer is WooCommerce. If you choose Shopify, our [Shopify development](/services/shopify-development) page shows how we build and run stores.
 
+## Common questions
+
+### Is WooCommerce really free?
+
+The plugin is free. You still pay for hosting, a domain and any paid plugins, and someone has to keep WordPress, the theme and every plugin updated.
+
+### Is Shopify or WooCommerce cheaper in India?
+
+On ₹2 lakh of online sales a month, our worked example comes to ₹11,209 on Shopify Basic and ₹5,486 on WooCommerce, before upkeep and paid plugins. Almost all of the gap is Shopify's 2% fee on online payments.
+
+### Can I use Razorpay with both Shopify and WooCommerce?
+
+Yes. Razorpay's standard rate is 2% of each domestic payment plus 18% GST on that fee, on Shopify and WooCommerce alike. On Shopify, Shopify's own fee is added on top.
+
+### Can I move from WooCommerce to Shopify later?
+
+Yes. A move means moving products, customers and order history, and redirecting old page addresses so you keep your search traffic. Test payments and order emails before you switch the domain.
+
 ## Sources
 
 - [Shopify India pricing](https://www.shopify.in/pricing)
@@ -80,3 +99,4 @@ If you are deciding between the two, [tell us what you sell](/contact). We will 
 - [Razorpay for WooCommerce plugin](https://wordpress.org/plugins/woo-razorpay/)
 - [Hostinger: is WooCommerce free?](https://www.hostinger.com/au/tutorials/is-woocommerce-free/)
 - [Zoutons: Hostinger WooCommerce hosting prices in India, read 8 November 2026](https://zoutons.com/news/hostinger-woocommerce-hosting-price-india-2026)
+- [Shopify Help Center: supported countries for Shopify Payments](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries)

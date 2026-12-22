@@ -1,5 +1,6 @@
 ---
 date: 2026-12-19 09:45
+updated: 2026-12-22 18:00
 cover: /blog/whatsapp-ordering-agent-shopify/cover-whatsapp.jpg
 slug: whatsapp-ordering-agent-shopify
 title: How a WhatsApp ordering agent takes an order on Shopify, step by step
@@ -11,7 +12,7 @@ meta_description: How an AI WhatsApp agent sends the catalogue, checks live stoc
 
 A lot of Indian shoppers would rather send a WhatsApp message than browse a website. "Is this in stock?", "Send a photo", "What is the price for 3?" Every one of those messages is a sale waiting for a reply. When replies take hours, the customer buys somewhere else.
 
-Plaam, a craft and jewellery store we work with, started exactly there: every order came through WhatsApp, and the team could not keep up. We built them a website. Then we built something for the customers who still want to order in the chat: a WhatsApp agent that answers, takes the order and gets paid, without anyone typing.
+[Plaam](/work/plaam), a craft and jewellery store we work with, started exactly there: every order came through WhatsApp, and the team could not keep up. We built them a website. Then we built something for the customers who still want to order in the chat: a WhatsApp agent that answers, takes the order and gets paid, without anyone typing.
 
 Here is what happens in a conversation, step by step.
 
@@ -35,7 +36,7 @@ When the customer has chosen, the agent repeats the order back: items, quantitie
 
 ## 5. Payment happens in the chat
 
-After the customer confirms, the agent sends a Razorpay payment link. The customer pays by UPI, card or netbanking without leaving WhatsApp.
+After the customer confirms, the agent sends a [Razorpay payment link](https://razorpay.com/docs/payments/payment-links/). The customer pays by UPI, card or netbanking without leaving WhatsApp.
 
 ## 6. The paid order lands in Shopify
 
@@ -47,17 +48,41 @@ Some conversations need a human: a custom request, a complaint, a bulk order. Th
 
 ## What a store needs to run one
 
-- **A Shopify store.** Products, prices and stock come from it.
-- **A phone number for WhatsApp.** It runs on WhatsApp's official Business API through Meta. The number cannot also be on the regular WhatsApp app, so most stores use a separate number.
-- **A Razorpay account** for payment links.
+- **A Shopify store.** Products, prices and stock come from it. If you do not have one yet, see [what a Shopify store costs in India](/blog/shopify-store-cost-india).
+- **A phone number for WhatsApp.** It runs on WhatsApp's official Business API through Meta. Meta's [rules for business phone numbers](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers/) say a number registered there cannot also be used on the regular WhatsApp app, so most stores use a separate number.
+- **A Razorpay account** for payment links. The fees are the same as on a website order; see [Razorpay on Shopify](/blog/razorpay-shopify-india).
 - **A few store rules.** Delivery charges, cash on delivery, return policy and the languages to reply in.
 
 ## Is it a chatbot?
 
 Not in the old sense. Older WhatsApp bots work from menus: press 1 for catalogue, press 2 for order status. Customers who type a real question get stuck. This agent reads the message as written, in any of those languages, and decides what to do: look up a product, send a photo, add to the order or hand over to a person.
 
+## Common questions
+
+### What does a store need before it can use a WhatsApp ordering agent?
+
+A Shopify store, a phone number for WhatsApp's Business API, a Razorpay account for payment links, and a few store rules such as delivery charges and the languages to reply in.
+
+### Can the agent use my existing WhatsApp number?
+
+Usually not. A number registered on WhatsApp's Business API cannot also be used on the regular WhatsApp app, so most stores use a separate number for the agent.
+
+### Which languages does the agent reply in?
+
+English, Telugu, Hindi and Tamil, in the language and script the customer uses. That includes Telugu typed in English letters.
+
+### What happens when the agent cannot handle a conversation?
+
+The store's team can read every chat, step in and reply themselves. The agent stays quiet in that chat.
+
 ## Try it
 
 You can chat with the same agent on a demo store, place an order and pay in Razorpay test mode, on our [WhatsApp agent demo](/whatsapp-agent). Every step runs in real systems.
 
 If your customers already order on WhatsApp, [tell us about your store](/contact?service=ai-agents). We will tell you honestly whether an agent would save your team time.
+
+## Sources
+
+- [Meta: WhatsApp Business Platform, business phone numbers](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers/)
+- [Razorpay: Payment Links](https://razorpay.com/docs/payments/payment-links/)
+- [Plaam case study](/work/plaam)

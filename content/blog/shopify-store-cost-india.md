@@ -1,5 +1,6 @@
 ---
 date: 2026-12-19 10:00
+updated: 2026-12-22 18:00
 cover: /blog/shopify-store-cost-india/cover-cost.jpg
 slug: shopify-store-cost-india
 title: "Shopify pricing in India (2026): what a store really costs"
@@ -9,7 +10,7 @@ meta_title: "Shopify Pricing in India (2026): Plans, Fees, Build Cost"
 meta_description: Shopify pricing in India for 2026: plan prices in rupees, payment fees, the build and monthly upkeep. With the real numbers from a live store.
 ---
 
-Most quotes for a Shopify store in India show one number: the build fee. That is only one of four costs, and it is not always the biggest. A store also pays Shopify every month, pays a fee on every sale and needs someone to keep it running.
+A Shopify store in India has four costs: the Shopify plan (Basic is ₹1,499 a month on yearly billing, plus GST), payment fees of about 4.4% of online sales on Basic, the build, and upkeep after launch. Most quotes show only one of them, the build fee, and it is not always the biggest.
 
 This guide walks through Shopify pricing in India and the other three costs, with current prices, so you can compare quotes properly. If you are still choosing a platform, see [Shopify or WooCommerce for an Indian store](/blog/shopify-vs-woocommerce-india).
 
@@ -29,7 +30,7 @@ Most new stores start on Basic. The plan includes hosting, the checkout and the 
 
 ## 2. Payment fees on every sale
 
-Shopify Payments is not available to businesses based in India, so Indian stores connect a provider such as Razorpay. That creates two fees on each online payment:
+[Shopify Payments is not available](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries) to businesses based in India, so Indian stores connect a provider such as Razorpay. Our guide to [Razorpay on Shopify](/blog/razorpay-shopify-india) covers the setup and the checks before launch. That creates two fees on each online payment:
 
 1. **The payment gateway's fee.** Razorpay's standard rate is 2% of each domestic payment, plus 18% GST on that fee. There is no setup or yearly fee.
 2. **Shopify's third-party fee.** Because you are not on Shopify Payments, Shopify charges the percentage in the table above.
@@ -65,7 +66,7 @@ Published starting prices from Indian Shopify agencies run from about ₹50,000 
 
 ## 4. Running the store
 
-A live store needs looking after: backups, app and security updates, fixes, new banners for every sale, and someone watching speed and search. You can do this yourself, hire someone, or pay an agency monthly.
+A live store needs looking after: backups, app and security updates, fixes, new banners for every sale, and someone watching speed and search. You can do this yourself, hire someone, or pay an agency monthly. We compare what agencies charge in [Shopify maintenance cost in India](/blog/shopify-maintenance-cost-india).
 
 For a real example: Plaam, a craft and jewellery store we built, spends ₹2,999 a month on hosting and infrastructure and sells ₹1.7 lakh+ a month. About 17% of its visitors buy, against 1–3% for a typical online store.
 
@@ -91,7 +92,25 @@ For a new store on Basic, plan for:
 - upkeep, either your time or a monthly plan;
 - any paid apps.
 
-If you want a quote for your store, [tell us what you sell](/contact). We will say honestly whether Shopify is the right fit, and what it would cost to build and run.
+If you want a quote for your store, [tell us what you sell](/contact). We will say honestly whether Shopify is the right fit, and what it would cost to build and run. Our [Shopify development](/services/shopify-development) page shows how a project runs.
+
+## Common questions
+
+### Is Shopify free in India?
+
+No. New stores get a 3-day free trial and then pay ₹20 a month for the first 3 months. After that, Basic costs ₹1,499 a month on yearly billing or ₹1,994 on monthly billing, plus 18% GST.
+
+### Does Shopify charge a fee on every sale in India?
+
+Yes, on online payments. Indian stores take payments through a provider such as Razorpay, so Shopify adds its own fee of 2% on Basic, 1% on Grow and 0.6% on Advanced, on top of the provider's fee. Cash on delivery orders skip both, because no payment gateway handles them.
+
+### Which Shopify plan should a new Indian store start on?
+
+Basic. Grow costs ₹4,100 a month more and cuts Shopify's fee from 2% to 1%, so it pays for itself only from about ₹4.1 lakh of online sales a month.
+
+### What does a Shopify store cost each month after launch?
+
+The Shopify plan, payment fees, any paid apps and upkeep. As a real example, Plaam spends ₹2,999 a month on hosting and infrastructure and sells ₹1.7 lakh+ a month. Our Store Ops plans cost ₹2,999, ₹5,499 and ₹7,499 a month.
 
 ## Sources
 
@@ -99,3 +118,4 @@ If you want a quote for your store, [tell us what you sell](/contact). We will s
 - [Razorpay payment gateway pricing](https://razorpay.com/pricing)
 - [Razorpay: pricing for Shopify stores in India](https://razorpay.com/blog/razorpay-shopify-payment-gateway-pricing-explained/)
 - [Razorpay: payment gateway pricing and fees](https://razorpay.com/blog/razorpay-payment-gateway-pricing-explained/)
+- [Shopify Help Center: supported countries for Shopify Payments](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries)

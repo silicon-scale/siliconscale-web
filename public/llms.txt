@@ -15,6 +15,7 @@ Key facts:
 - [Shopify development](https://siliconscale.dev/services/shopify-development): Shopify and headless Shopify stores for Indian brands, with UPI, cash on delivery and Razorpay.
 - [Headless Shopify development](https://siliconscale.dev/services/headless-shopify): Custom React storefronts on Shopify's checkout, inventory and admin.
 - [Store Ops plans](https://siliconscale.dev/services/store-ops): Monthly plans for live stores: Care ₹2,999, Growth ₹5,499, Partner ₹7,499 a month.
+- [Shopify developer in Nellore](https://siliconscale.dev/services/shopify-developer-nellore): Shopify stores for businesses in Nellore, Andhra Pradesh and Telangana.
 - [WhatsApp ordering agent](https://siliconscale.dev/whatsapp-agent): An AI agent that takes orders in WhatsApp chat and records them in Shopify, with a live demo.
 - [Custom platforms](https://siliconscale.dev/services#development): Booking systems, marketplaces, admin dashboards and internal tools.
 - [Integrations](https://siliconscale.dev/services#integrations): Razorpay, UPI, CRMs, shipping and other business systems.
@@ -23,7 +24,8 @@ Key facts:
 
 - [Shopify pricing in India](https://siliconscale.dev/blog/shopify-store-cost-india): Plan prices, payment fees, the build and upkeep, in rupees.
 - [Shopify or WooCommerce for an Indian store](https://siliconscale.dev/blog/shopify-vs-woocommerce-india): Monthly costs side by side, with a worked example.
-- [Headless Shopify: when it is worth it](https://siliconscale.dev/blog/headless-shopify-when-its-worth-it)
+- [Shopify maintenance cost in India](https://siliconscale.dev/blog/shopify-maintenance-cost-india): Published agency ranges, Store Ops prices and what a live store spends each month.
+- [Headless Shopify: when it is worth it](https://siliconscale.dev/blog/headless-shopify-when-its-worth-it): Theme against headless, with the numbers from two headless stores.
 - [Razorpay on Shopify in India](https://siliconscale.dev/blog/razorpay-shopify-india): Fees, setup and launch checks.
 - [WhatsApp ordering agent for Shopify](https://siliconscale.dev/blog/whatsapp-ordering-agent-shopify): How the agent takes an order, step by step.
 
@@ -34,7 +36,7 @@ Key facts:
 
 ## Company
 
-- [About](https://siliconscale.dev/about): How the studio started and how it works.
+- [About](https://siliconscale.dev/about): How the studio started and how it works, with the studio's facts in one table.
 - [Team](https://siliconscale.dev/team): Pavan Sohith (Founder & CEO) and Mani Jhaneswar (Co-Founder).
 - [Contact](https://siliconscale.dev/contact): Project enquiries. Email contact@siliconscale.dev.
 - [Blog](https://siliconscale.dev/blog): Notes on Shopify builds, commerce and AI agents.

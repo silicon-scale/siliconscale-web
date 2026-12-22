@@ -1,5 +1,6 @@
 ---
 date: 2026-12-22 16:00
+updated: 2026-12-22 18:00
 cover: /blog/shopify-maintenance-cost-india/cover-maintenance.jpg
 slug: shopify-maintenance-cost-india
 title: "Shopify maintenance cost in India (2026): what you pay each month"
@@ -57,8 +58,8 @@ Plaam, a craft and jewellery store we built, spends ₹2,999 a month on hosting 
 
 A maintenance plan sits on top of costs every Shopify store has:
 
-- **The Shopify plan.** Basic is ₹1,499 a month on yearly billing, plus GST.
-- **Payment fees.** About 4.4% of online sales on Basic, when you use Razorpay.
+- **The Shopify plan.** Basic is ₹1,499 a month on yearly billing, plus GST, on [Shopify's India pricing page](https://www.shopify.in/pricing).
+- **Payment fees.** About 4.4% of online sales on Basic, when you use Razorpay. [Razorpay on Shopify](/blog/razorpay-shopify-india) shows how that adds up.
 - **Paid apps.** Charged separately, on top of the plan.
 - **A rebuild.** A new design or a move to [headless](/blog/headless-shopify-when-its-worth-it) is a project with its own quote.
 
@@ -75,8 +76,33 @@ A lower monthly price is not cheaper if it covers less. Ask each agency the same
 
 For us, the answer to the last one is simple. The Shopify store is in your name, and for headless stores the code lives in your own repository.
 
+## Common questions
+
+### Does Shopify maintain my store for me?
+
+Shopify looks after its own platform: the checkout, the admin and the servers behind a theme store. Theme and app updates, fixes, content edits and watching the store are yours, and a headless store also needs its own hosting.
+
+### Is hosting included in a Shopify maintenance plan?
+
+For a theme store, hosting is part of the Shopify plan. A headless store has its own frontend, which someone has to host. Our Store Ops plans include hosting.
+
+### Do maintenance plans include new features?
+
+Usually only the higher plans. On Store Ops, Growth adds new pages, offers and banners each month, and Partner adds new features every month.
+
+### Who owns the store if I stop the maintenance plan?
+
+You should. With us, the Shopify store is in your name, and for headless stores the code lives in your own repository.
+
 ## Does every store need a maintenance plan?
 
 No. A small theme store whose prices and products rarely change can run for months with nobody touching it. A plan starts paying for itself when the store runs offers every month, depends on several apps, has its own frontend to host, or sells enough that an hour of failed checkouts costs real money.
 
 If you are not sure which side your store is on, [send us its address](/contact). We reply within 4 to 6 hours, and we will say so if you do not need a plan yet.
+
+## Sources
+
+- [Sell Technical: Shopify website maintenance cost in India](https://selltechnical.com/shopify-website-maintenance-cost-in-india/)
+- [Scallar: Shopify website maintenance cost in India](https://scallar.in/blog/shopify-website-maintenance-cost-india)
+- [The Brightpreneur: Shopify store maintenance](https://thebrightpreneur.com/blogs/shopify-store-maintenance/)
+- [Shopify India pricing](https://www.shopify.in/pricing)
