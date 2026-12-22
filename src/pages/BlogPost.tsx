@@ -293,7 +293,7 @@ export default function BlogPost() {
             </div>
             <div className="tm-in" style={{ '--d': '0.2s' } as CSSProperties}>
               {post.excerpt ? <p className="bp-deck">{post.excerpt}</p> : null}
-              <Byline post={post} />
+              <Byline post={post} showUpdated />
             </div>
           </div>
           <figure className="bp-cover tm-in" style={{ '--d': '0.28s' } as CSSProperties}>

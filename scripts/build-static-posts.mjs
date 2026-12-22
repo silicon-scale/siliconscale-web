@@ -8,7 +8,7 @@
  * Run after adding or editing a post:  npm run posts
  *
  * Front matter (simple `key: value` lines; tags as [a, b]):
- *   slug, title, excerpt, date (YYYY-MM-DD, optionally HH:MM IST), cover, tags, meta_title, meta_description
+ *   slug, title, excerpt, date (YYYY-MM-DD, optionally HH:MM IST), updated (same format, optional), cover, tags, meta_title, meta_description
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 
@@ -42,8 +42,14 @@ function parse(file) {
   for (const k of ["slug", "title", "excerpt", "date"]) {
     if (!meta[k]) throw new Error(`${file}: front matter needs ${k}`)
   }
-  const [day, time = "09:00"] = meta.date.split(" ")
-  const at = new Date(`${day}T${time}:00+05:30`).toISOString()
+  const toIso = (value) => {
+    const [day, time = "09:00"] = value.split(" ")
+    return new Date(`${day}T${time}:00+05:30`).toISOString()
+  }
+  const at = toIso(meta.date)
+  // `updated` is set when the post's text changes after publishing.
+  const updatedAt = meta.updated ? toIso(meta.updated) : at
+  if (updatedAt < at) throw new Error(`${file}: updated is before date`)
   return {
     id: `static-${meta.slug}`,
     slug: meta.slug,
@@ -58,7 +64,7 @@ function parse(file) {
     meta_description: meta.meta_description || null,
     published_at: at,
     created_at: at,
-    updated_at: at,
+    updated_at: updatedAt,
   }
 }
 

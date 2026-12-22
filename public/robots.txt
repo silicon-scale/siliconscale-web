@@ -1,3 +1,12 @@
+# siliconscale.dev
+# Every public page is open to search engines and to AI assistants.
+# Only the admin area is closed.
+
+User-agent: *
+Allow: /
+Disallow: /admin
+
+# Search engines
 User-agent: Googlebot
 Allow: /
 Disallow: /admin
@@ -6,14 +15,39 @@ User-agent: Bingbot
 Allow: /
 Disallow: /admin
 
+# AI search and assistants. Named so the choice is explicit: these may read
+# the site to answer questions and to cite it.
+# OpenAI: ChatGPT search, user requests, model training
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+
+# Anthropic: Claude search, user requests, model training
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+
+# Perplexity
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin
+
+# Google's Gemini and Apple's AI features
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin
+
+# Link previews
 User-agent: Twitterbot
 Allow: /
 
 User-agent: facebookexternalhit
 Allow: /
-
-User-agent: *
-Allow: /
-Disallow: /admin
 
 Sitemap: https://siliconscale.dev/sitemap.xml

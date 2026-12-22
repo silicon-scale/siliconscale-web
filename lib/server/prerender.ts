@@ -56,14 +56,19 @@ export function renderBlogPost(post: {
   excerpt?: string
   content?: string
   published_at?: string | null
+  updated_at?: string | null
 }): string {
-  const date = post.published_at
-    ? `<p><time datetime="${escapeHtml(post.published_at)}">${new Date(post.published_at).toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      })}</time></p>`
+  // Dates are shown as the calendar day in India, whatever zone the edge runs in.
+  const fmt = (iso: string) =>
+    new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" })
+  const published = post.published_at
+    ? `<time datetime="${escapeHtml(post.published_at)}">${fmt(post.published_at)}</time>`
     : ""
+  const updated =
+    post.published_at && post.updated_at && fmt(post.updated_at) !== fmt(post.published_at) && post.updated_at > post.published_at
+      ? `. Updated <time datetime="${escapeHtml(post.updated_at)}">${fmt(post.updated_at)}</time>`
+      : ""
+  const date = published ? `<p>By SiliconScale Tech, ${published}${updated}</p>` : ""
   // Drop raw HTML in the markdown; crawlers only need the text and structure.
   const body = post.content
     ? String(

@@ -2,6 +2,8 @@ import {
   CASE_STUDY_SEO,
   STATIC_ROUTE_SEO,
 } from "@/data/seo-routes"
+import { resolveCaseStudySeo, resolveStaticPageSeo } from "../../lib/server/route-meta"
+import { blogPostJsonLd } from "../../lib/server/post-schema"
 import { LOCALES, isLocalizedPath, localePath, type Locale } from "../../lib/server/locales"
 
 const SITE_URL = "https://siliconscale.dev"
@@ -42,8 +44,17 @@ function upsertLink(rel: string, href: string): void {
   el.setAttribute("href", href)
 }
 
+/**
+ * Remove the structured data of the page being left: the blocks the edge
+ * sent with the first response (`ss-seo-jsonld`) and the ones set here on
+ * earlier navigations. The new page's blocks are added straight after, from
+ * the same builders the edge uses, so a page never carries another page's
+ * schema or two copies of its own.
+ */
 function clearSeoJsonLd(): void {
-  document.querySelectorAll('script[type="application/ld+json"][id^="ss-client-jsonld"]').forEach((n) => n.remove())
+  document
+    .querySelectorAll('script[type="application/ld+json"][id^="ss-client-jsonld"], script[type="application/ld+json"][id="ss-seo-jsonld"]')
+    .forEach((n) => n.remove())
   const legacy = document.getElementById("blog-article-jsonld")
   legacy?.remove()
 }
@@ -161,6 +172,7 @@ export function syncDocumentSeoForPath(pathname: string): void {
         canonicalPath: `/work/${slug}`,
         ogType: "article",
         ogImage: DEFAULT_OG,
+        jsonLd: resolveCaseStudySeo(slug, SITE_URL)?.jsonLd,
       })
       return
     }
@@ -179,6 +191,7 @@ export function syncDocumentSeoForPath(pathname: string): void {
       canonicalPath: staticEntry.path,
       ogType: staticEntry.ogType ?? "website",
       ogImage: staticEntry.ogImagePath ? `${SITE_URL}${staticEntry.ogImagePath}` : DEFAULT_OG,
+      jsonLd: resolveStaticPageSeo(path, SITE_URL)?.jsonLd,
     })
   }
 }
@@ -243,38 +256,19 @@ export function applyBlogPostDocumentSeo(post: ClientPostSeo): () => void {
     ogImage: image,
   })
 
-  const blogPosting: Record<string, unknown> = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: title,
+  const blocks = blogPostJsonLd({
+    siteUrl: SITE_URL,
+    slug: post.slug,
+    title,
     description,
-    image: [image],
-    datePublished: published,
-    dateModified: modified,
-    author: {
-      "@type": "Organization",
-      name: "SiliconScale",
-      url: SITE_URL,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "SiliconScale",
-      url: SITE_URL,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/android-chrome-512x512.png`,
-      },
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": pageUrl,
-    },
-  }
-  if (words) blogPosting.wordCount = words
-  if (tags.length) blogPosting.articleSection = tags
-
-  upsertJsonLd("ss-client-jsonld-0", blogPosting)
-  upsertJsonLd("ss-client-jsonld-1", {
+    image,
+    published,
+    modified,
+    words,
+    tags,
+    content: post.content,
+  })
+  blocks.push({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -283,6 +277,7 @@ export function applyBlogPostDocumentSeo(post: ClientPostSeo): () => void {
       { "@type": "ListItem", position: 3, name: title, item: pageUrl },
     ],
   })
+  blocks.forEach((block, i) => upsertJsonLd(`ss-client-jsonld-${i}`, block))
 
   return () => {
     document.title = previousTitle

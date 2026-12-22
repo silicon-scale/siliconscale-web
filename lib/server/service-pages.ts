@@ -53,6 +53,10 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
     mark: "built to sell.",
     lede:
       "We are a registered Shopify Partner, creating, developing and managing stores. We design and build Shopify and headless Shopify stores with UPI, cash on delivery and Razorpay set up properly, then keep them running after launch.",
+    answer: {
+      q: "What does a Shopify store in India need before it can sell?",
+      a: "It needs four things set up: a Shopify plan, a payment provider such as Razorpay for UPI, cards and netbanking, cash on delivery, and shipping. Shopify Payments is not available to businesses based in India, so the payment provider is connected separately. We design and build the store, set these up and test a real order before launch.",
+    },
     includesHeading: "What we build",
     includes: [
       {
@@ -245,6 +249,10 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
     mark: "You keep selling.",
     lede:
       "Store Ops is our monthly plan for live Shopify stores and web platforms. We host, back up, watch and keep improving the store, so you hear about problems from us, not from a customer.",
+    answer: {
+      q: "How much does Shopify maintenance cost in India?",
+      a: "Our Store Ops plans cost ₹2,999, ₹5,499 and ₹7,499 a month. Care covers hosting, uptime checks, daily backups, updates and small edits. Growth adds new pages, offers and banners each month, speed and SEO upkeep and a monthly report. Partner adds new features every month, priority fixes and a monthly call with the founders.",
+    },
     includesHeading: "What every plan covers",
     includes: [
       { title: "Hosting and backups", text: "Hosting, uptime checks and daily backups." },

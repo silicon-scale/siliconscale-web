@@ -38,9 +38,20 @@ export function PostCover({ post, eager = false, sizes }: { post: Post; eager?: 
   )
 }
 
-export function Byline({ post }: { post: Post }) {
+/** Calendar day in India, so a same-day edit is not shown as an update. */
+function istDay(value: string | null): string {
+  if (!value) return ''
+  const t = new Date(value).getTime()
+  return Number.isNaN(t) ? '' : new Date(t + 5.5 * 3600 * 1000).toISOString().slice(0, 10)
+}
+
+export function Byline({ post, showUpdated = false }: { post: Post; showUpdated?: boolean }) {
   const when = post.published_at ?? post.created_at
   const date = formatJournalDate(when)
+  const updated =
+    showUpdated && post.updated_at && istDay(post.updated_at) > istDay(when)
+      ? formatJournalDate(post.updated_at)
+      : ''
   return (
     <p className="bl-byline">
       <span className="bl-byline-mark" aria-hidden>
@@ -50,6 +61,11 @@ export function Byline({ post }: { post: Post }) {
       {date ? (
         <time dateTime={when} className="bl-byline-meta">
           {date.charAt(0) + date.slice(1).toLowerCase()}
+        </time>
+      ) : null}
+      {updated && post.updated_at ? (
+        <time dateTime={post.updated_at} className="bl-byline-meta">
+          Updated {updated.charAt(0) + updated.slice(1).toLowerCase()}
         </time>
       ) : null}
       <span className="bl-byline-meta">{readingLabel(post.reading_time_minutes)}</span>
