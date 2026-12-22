@@ -9,12 +9,10 @@ import plaamLogo from '@/assets/clients/plaam.webp'
 import lavviLogo from '@/assets/clients/lavvi.webp'
 import siriLogo from '@/assets/clients/siri.webp'
 import workmitraLogo from '@/assets/clients/workmitra.webp'
-import ddenLogo from '@/assets/clients/dden.webp'
 import plaamShot from '@/assets/case-studies/plaam/2.webp?responsive'
 import lavviShot from '@/assets/project-images/lavvi.webp?responsive'
 import siriShot from '@/assets/hero/siri-desktop-full.webp?responsive'
 import workmitraShot from '@/assets/project-images/workmitra.webp?responsive'
-import ddenShot from '@/assets/project-images/dden.webp?responsive'
 import './home.css'
 
 /*
@@ -98,21 +96,6 @@ const VOICES: Voice[] = [
     after: '',
     url: 'plaam.in',
     href: '/work/plaam',
-    internal: true,
-  },
-  {
-    id: 'dden',
-    line: 'Strong performance and clear communication.',
-    brand: 'DDEN',
-    name: 'Sriram',
-    role: 'CEO, DDEN',
-    logo: ddenLogo,
-    shot: ddenShot,
-    before: 'SiliconScale delivered a polished experience with ',
-    mark: 'strong performance and clear communication',
-    after: ' throughout.',
-    url: 'DDEN platform',
-    href: '/work/dden',
     internal: true,
   },
 ]

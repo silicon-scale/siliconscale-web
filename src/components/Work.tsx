@@ -17,7 +17,7 @@ import { Money } from '@/context/CurrencyContext'
 
 /*
  * Work — Plaam as the featured case study, then every live client project
- * with its real numbers, then the earlier work that got us here.
+ * with its real numbers and our own product, then the earlier work.
  */
 
 /** Only stores whose numbers come from Shopify analytics show stats. */
@@ -165,7 +165,7 @@ function SiriPhone({ p }: { p: Project }) {
   )
 }
 
-function ClientCard({ p, i }: { p: Project; i: number }) {
+function ProjectCard({ p, i }: { p: Project; i: number }) {
   const [ref, on] = useInView<HTMLLIElement>()
   const results = VERIFIED_STATS.has(p.id) ? realResults(p, 3) : EXTRA_STATS[p.id] ?? []
   const caseStudy = projectHasCaseStudy(p)
@@ -184,8 +184,9 @@ function ClientCard({ p, i }: { p: Project; i: number }) {
       </div>
       <div className="wk-card-body">
         <p className="wk-card-meta">
+          {p.isOwnProduct ? <span>Our own product</span> : null}
           <span>{p.tag}</span>
-          {year ? <span>{year}</span> : null}
+          {year ? <span className={p.isOwnProduct ? 'max-sm:hidden' : undefined}>{year}</span> : null}
         </p>
         <h3 className="wk-card-title">{p.title === 'LavviStore' ? 'Lavvi' : p.title}</h3>
         <p className="wk-card-desc">{p.description}</p>
@@ -201,7 +202,7 @@ function ClientCard({ p, i }: { p: Project; i: number }) {
         ) : p.statOverlay?.value === 'Live' ? (
           <p className="wk-live">
             <span className="sv-live" />
-            {p.id === 'workmitra' ? 'Live and taking bookings' : 'Live and taking orders'}
+            {p.isOwnProduct ? `Live at ${url}` : p.id === 'workmitra' ? 'Live and taking bookings' : 'Live and taking orders'}
           </p>
         ) : null}
         <div className="wk-card-links">
@@ -215,7 +216,12 @@ function ClientCard({ p, i }: { p: Project; i: number }) {
             </Link>
           ) : null}
           {url ? (
-            <a href={p.websiteUrl} target="_blank" rel="noopener noreferrer" className={`wk-visit ${FOCUS_RING}`}>
+            <a
+              href={p.websiteUrl}
+              target="_blank"
+              rel={p.isOwnProduct ? 'noopener' : 'noopener noreferrer'}
+              className={`wk-visit ${FOCUS_RING}`}
+            >
               {url}
               <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden>
                 <path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -260,10 +266,9 @@ function EarlierRow({ p }: { p: Project }) {
 
 function WorkListing() {
   const featured = PROJECTS.find((p) => p.id === 'plaam')!
-  const ORDER = ['lavvi', 'siri-bridal-bangles', 'workmitra']
-  const clients = ORDER.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean) as Project[]
+  const ORDER = ['lavvi', 'siri-bridal-bangles', 'workmitra', 'medfarer'] // stores first, our own product last
+  const listed = ORDER.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean) as Project[]
   const earlier = [
-    ...PROJECTS.filter((p) => p.id === 'dden'),
     ...INDEPENDENT_PROJECTS,
     ...PROJECTS.filter((p) => p.isSample),
   ]
@@ -293,7 +298,7 @@ function WorkListing() {
               </div>
               <div>
                 <dt>Brands live</dt>
-                <dd>5</dd>
+                <dd>4</dd>
               </div>
             </dl>
           </div>
@@ -304,18 +309,18 @@ function WorkListing() {
         <Featured p={featured} />
       </div>
 
-      {/* ------------------------------------------------------- clients */}
+      {/* -------------------------------------- clients, then our product */}
       <section className="hm-section" aria-labelledby="wk-clients">
         <div className="hm-shell">
           <div className="wk-head">
-            <p className="hm-kicker">Client work</p>
+            <p className="hm-kicker">More work</p>
             <h2 id="wk-clients" className="hm-h2 mt-5">
-              More brands we’ve built for.
+              More of what we’ve built.
             </h2>
           </div>
           <ul className="wk-grid">
-            {clients.map((p, i) => (
-              <ClientCard key={p.id} p={p} i={i} />
+            {listed.map((p, i) => (
+              <ProjectCard key={p.id} p={p} i={i} />
             ))}
           </ul>
         </div>

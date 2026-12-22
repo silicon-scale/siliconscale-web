@@ -1,6 +1,6 @@
 # SEO progress
 
-Last updated: 18 December 2026.
+Last updated: 22 December 2026.
 
 ## Checklist
 
@@ -34,6 +34,14 @@ Last updated: 18 December 2026.
 - [x] Google Business Profile created (18 Dec): SiliconScale Tech, Web Designer + Software company + E-commerce service, service areas Nellore / Andhra Pradesh / Telangana, address hidden, phone, UTM-tagged website, description, opening date May 2026. Not public until verified.
 
 - [x] Google Ads search campaign "Search | Shopify development | India" (18–28 Dec, ₹500 total, max ₹30 CPC, Search network only, India, 17 Shopify-hiring keywords, 27 negatives, lands on /services). Paid traffic: report it separately from organic.
+
+### Done on 22 December 2026 (branch `ai-seo`, not yet live)
+- [x] AI search audit against eleven techniques; method and off-site plan in `AI_SEO.md`
+- [x] Structured data: one shared builder for edge and browser; BlogPosting with `about`, `citation` and FAQPage; Article on case studies; ItemList on /work; Service on /whatsapp-agent; co-founder Person; organisation `sameAs`, `memberOf`, `contactPoint` and service catalogue
+- [x] Six guides: answer-first openings, "Common questions" sections, vendor sources, links between guides and to their pillar page, `updated` dates
+- [x] Short-answer passages on the Shopify development and Store Ops pages
+- [x] About page: the studio in plain facts
+- [x] robots.txt names the search and AI crawlers; llms.txt lists every guide and service page
 
 ### Pending
 - [ ] Google Business Profile: verify (mailing address + Google's video/postcard step), then add the logo and opening hours

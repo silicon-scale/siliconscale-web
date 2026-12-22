@@ -7,6 +7,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { FOCUS_RING } from '@/lib/focus'
 import { linkProps } from '@/lib/anchor'
 import { trackEvent } from '@/utils/analytics'
+import medfarerLogo from '@/assets/project-images/medfarer-logo.webp'
 import { CtaButton } from '@/components/home/CtaButton'
 import { AgentVisual, CareVisual, PlatformVisual, StoreVisual } from '@/components/home/HomeServices'
 import { AgentDemo } from '@/components/home/AgentDemo'
@@ -119,6 +120,7 @@ const SERVICES: Service[] = [
     bestFor: 'Service businesses, marketplaces and teams running on spreadsheets.',
     proof: [
       { label: 'WorkMitra', value: 'Used by 100+ customers every day', href: 'https://www.workmitra.in/' },
+      { label: 'MedFarer', value: 'Our own product, built from brand to launch', href: 'https://medfarer.com' },
     ],
     ask: 'Ask about a platform',
     Visual: PlatformVisual,
@@ -535,6 +537,27 @@ export default function ServicesPage() {
             </p>
           </div>
           <div className="sp-also-card">
+            <p className="hm-kicker">Built by us</p>
+            <h2 className="sp-also-title">Our own products</h2>
+            <div className="mt-5 flex items-center gap-3">
+              <img src={medfarerLogo} alt="MedFarer logo" width={44} height={44} loading="lazy" decoding="async" className="rounded-xl" />
+              <h3 className="hm-h3">MedFarer</h3>
+            </div>
+            <p>
+              Shows patients coming to India for treatment the whole cost of the trip, with flights, visa and stay,
+              before they book. We took it from name and logo to launch, and we run it.
+            </p>
+            <a
+              href="https://medfarer.com"
+              target="_blank"
+              rel="noopener"
+              className={`hm-link mt-5 inline-block ${FOCUS_RING}`}
+              onClick={() => trackEvent('project_click', { project_name: 'MedFarer', surface: 'services' })}
+            >
+              Visit medfarer.com
+            </a>
+          </div>
+          <div className="sp-also-card min-[900px]:col-span-2">
             <p className="hm-kicker">Built with</p>
             <ul className="sp-stack">
               {STACK.map((t) => (

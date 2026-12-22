@@ -1,5 +1,6 @@
 ---
 date: 2026-12-19 09:15
+updated: 2026-12-22 18:00
 cover: /blog/razorpay-shopify-india/cover-razorpay.jpg
 slug: razorpay-shopify-india
 title: "Razorpay on Shopify in India: fees, setup and checks before launch"
@@ -9,7 +10,7 @@ meta_title: "Razorpay on Shopify: Fees, Setup and Launch Checks"
 meta_description: How Razorpay works with Shopify in India: the fees on each order, how to connect it in the Shopify admin, test mode, COD and the checks before launch.
 ---
 
-If your business is in India, Shopify's own payment system is not available to you. Every Indian Shopify store connects a separate payment provider to take UPI, cards and netbanking. Razorpay is the one we set up most often.
+If your business is in India, Shopify's own payment system, Shopify Payments, [is not available to you](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries). Every Indian Shopify store connects a separate payment provider to take UPI, cards and netbanking. Razorpay is the one we set up most often.
 
 Here is what it costs, how to connect it and what we test before a store takes real money.
 
@@ -59,9 +60,27 @@ It takes less than an hour, and it is far cheaper than finding a broken checkout
 
 ## When to change plans
 
-Shopify's fee is the part you can reduce. Moving from Basic to Grow costs ₹4,100 more a month and halves Shopify's fee from 2% to 1%. That pays for itself once online sales pass about ₹4.1 lakh a month.
+Shopify's fee is the part you can reduce. Moving from Basic to Grow costs ₹4,100 more a month and halves Shopify's fee from 2% to 1%. That pays for itself once online sales pass about ₹4.1 lakh a month. If you are still choosing a platform, [Shopify or WooCommerce for an Indian store](/blog/shopify-vs-woocommerce-india) compares the monthly costs.
 
-If you want Razorpay set up and tested on your store, or a store built around it, [tell us about your store](/contact).
+If you want Razorpay set up and tested on your store, or a store built around it, [tell us about your store](/contact). Our [Shopify development](/services/shopify-development) page shows how we build stores, and the same Razorpay account can take payments in chat through a [WhatsApp ordering agent](/blog/whatsapp-ordering-agent-shopify).
+
+## Common questions
+
+### Can I use Shopify Payments in India?
+
+No. Shopify Payments is not available to businesses based in India, so every Indian Shopify store connects a separate provider such as Razorpay.
+
+### What does Razorpay charge on a Shopify order?
+
+Razorpay's standard fee is 2% of each domestic payment, plus 18% GST on the fee. Shopify adds its own fee of 2% on Basic, 1% on Grow or 0.6% on Advanced. On a ₹1,000 order on Basic that comes to about ₹43.60, before GST on Shopify's fee.
+
+### Is there a setup fee for Razorpay?
+
+No. Razorpay charges no setup fee and no yearly fee on its standard plan.
+
+### Can a Shopify store offer cash on delivery with Razorpay?
+
+Yes. Shopify has a built-in manual cash on delivery option, and Razorpay offers its own COD app for Shopify. Set an order limit, a fee and a confirmation check before launch.
 
 ## Sources
 
@@ -70,3 +89,4 @@ If you want Razorpay set up and tested on your store, or a store built around it
 - [Razorpay: Shopify integration steps](https://razorpay.com/docs/payments/payment-gateway/ecommerce-plugins/shopify/integration-steps)
 - [Razorpay: COD app for Shopify](https://razorpay.com/docs/payments/payment-gateway/ecommerce-plugins/shopify-cod.md)
 - [Shopify India pricing](https://www.shopify.in/pricing)
+- [Shopify Help Center: supported countries for Shopify Payments](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries)

@@ -7,7 +7,6 @@ import plaamLogo from '@/assets/clients/plaam.webp'
 import lavviLogo from '@/assets/clients/lavvi.webp'
 import siriLogo from '@/assets/clients/siri.webp'
 import workmitraLogo from '@/assets/clients/workmitra.webp'
-import ddenLogo from '@/assets/clients/dden.webp'
 import './home.css'
 import { Money } from '@/context/CurrencyContext'
 import { Marked } from '@/i18n/Marked'
@@ -81,7 +80,6 @@ const BRANDS = [
   { name: 'Lavvi', logo: lavviLogo, href: 'https://www.lavvistore.com/' },
   { name: 'Siri Bridal Bangles', logo: siriLogo, href: 'https://www.siribridalbangles.in/' },
   { name: 'WorkMitra', logo: workmitraLogo, href: 'https://www.workmitra.in/' },
-  { name: 'DDEN', logo: ddenLogo, href: '/work/dden' },
 ]
 
 function useInView<T extends Element>() {
@@ -119,7 +117,7 @@ function CountUp({ r, run }: { r: Receipt; run: boolean }) {
     const start = performance.now()
     const dur = 1400
     const tick = (t: number) => {
-      const p = Math.min(1, (t - start) / dur)
+      const p = Math.min(1, Math.max(0, (t - start) / dur))
       const eased = 1 - Math.pow(1 - p, 4)
       setN(r.to * eased)
       if (p < 1) raf = requestAnimationFrame(tick)

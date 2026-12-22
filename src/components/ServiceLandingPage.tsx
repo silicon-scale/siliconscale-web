@@ -49,6 +49,23 @@ export default function ServiceLandingPage() {
         </div>
       </section>
 
+      {page.answer && (
+        <section className="hm-section !pt-0" aria-labelledby="svl-answer">
+          <div className="hm-shell">
+            <div className="svl-answer">
+              <div>
+                <p className="svl-answer-tag">
+                  <span aria-hidden />
+                  Short answer
+                </p>
+                <h2 id="svl-answer">{page.answer.q}</h2>
+              </div>
+              <p className="svl-answer-text">{page.answer.a}</p>
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="hm-section !pt-0" aria-labelledby="svl-includes">
         <div className="hm-shell">
           <h2 id="svl-includes" className="hm-h3">
@@ -64,6 +81,34 @@ export default function ServiceLandingPage() {
           </div>
         </div>
       </section>
+
+      {page.costs && (
+        <section className="hm-section !pt-0" aria-labelledby="svl-costs">
+          <div className="hm-shell">
+            <h2 id="svl-costs" className="hm-h3">
+              {page.costs.heading}
+            </h2>
+            <table className="svl-costs">
+              <thead>
+                <tr>
+                  <th scope="col">What you pay for</th>
+                  <th scope="col">What it costs</th>
+                </tr>
+              </thead>
+              <tbody>
+                {page.costs.rows.map((r) => (
+                  <tr key={r.item}>
+                    <th scope="row">{r.item}</th>
+                    <td>{r.cost}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {page.costs.note && <p className="svl-costs-note">{page.costs.note}</p>}
+            <CurrencyNote className="mt-3" />
+          </div>
+        </section>
+      )}
 
       {page.plans && (
         <section className="hm-section !pt-0" aria-labelledby="svl-plans">

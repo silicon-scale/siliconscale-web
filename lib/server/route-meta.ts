@@ -1,3 +1,4 @@
+import { entityByName, entityThing } from "./entities.js"
 import { SERVICE_PAGES } from "./service-pages.js"
 import { getSiteUrl } from "./site.js"
 
@@ -126,32 +127,34 @@ for (const page of Object.values(SERVICE_PAGES)) {
 /** Lean SEO fields for case studies (edge-safe — no image imports). */
 export const CASE_STUDY_SEO: Record<
   string,
-  { title: string; description: string; headline?: string }
+  {
+    title: string
+    description: string
+    headline?: string
+    /** The business the work was built for, named in the Article schema. */
+    client?: { name: string; url?: string }
+  }
 > = {
-  dden: {
-    title: "DDEN: Fashion-Tech Platform Case Study | SiliconScale",
-    description:
-      "How SiliconScale built DDEN from scratch — a LinkedIn-style platform for fashion designers, with three portals and 100MB+ 3D files.",
-    headline: "DDEN — Fashion-Tech Platform",
-  },
   plaam: {
     title: "Plaam: Headless Shopify Case Study | SiliconScale",
     description:
       "From WhatsApp orders to a headless Shopify storefront — PLAAM’s craft & jewellery catalog, built for how customers actually shop.",
     headline: "PLAAM — Craft & Jewellery Store",
+    client: { name: "Plaam", url: "https://www.plaam.in/" },
   },
   "micronano-rnd": {
     title: "Micro-Nano R&D Booking Platform Case Study | SiliconScale",
     description:
       "A solo-built booking, payment, and invoicing platform for Parul University’s Micro-Nano R&D Center — end to end.",
     headline: "Micro-Nano R&D Booking Platform",
+    client: { name: "Micro-Nano R&D Center, Parul University" },
   },
 }
 
 export const CASE_STUDY_SLUGS = Object.keys(CASE_STUDY_SEO)
 
 /** Stable lastmod for static marketing URLs (YYYY-MM-DD). Bump when content materially changes. */
-export const STATIC_SITEMAP_LASTMOD = "2026-12-18"
+export const STATIC_SITEMAP_LASTMOD = "2026-12-23"
 
 /** Founder profile — keep in sync with src/components/Team.tsx and index.html. */
 export const FOUNDER = {
@@ -163,6 +166,31 @@ export const FOUNDER = {
   imagePath: "/team/pavan-sohith.webp",
   sameAs: ["https://www.linkedin.com/in/pavansohith/", "https://github.com/pavansohith"],
 } as const
+
+/** Co-founder profile — keep in sync with src/components/Team.tsx. */
+export const CO_FOUNDER = {
+  name: "Mani Jhaneswar",
+  jobTitle: "Co-Founder",
+  description:
+    "Mani leads creative direction and product design, turning brands into storefronts and interfaces that feel considered, from the first screen to the checkout.",
+} as const
+
+export function coFounderId(siteUrl = getSiteUrl()): string {
+  return `${siteUrl}/team#mani-jhaneswar`
+}
+
+export function coFounderPersonJsonLd(siteUrl = getSiteUrl()) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": coFounderId(siteUrl),
+    name: CO_FOUNDER.name,
+    jobTitle: CO_FOUNDER.jobTitle,
+    description: CO_FOUNDER.description,
+    url: `${siteUrl}/team`,
+    worksFor: { "@id": organizationId(siteUrl) },
+  }
+}
 
 export function founderId(siteUrl = getSiteUrl()): string {
   return `${siteUrl}/team#pavan-sohith`
@@ -227,13 +255,38 @@ export function organizationJsonLd(siteUrl = getSiteUrl()) {
     logo: `${siteUrl}/android-chrome-512x512.png`,
     image: defaultOgImage(siteUrl),
     email: "contact@siliconscale.dev",
-    foundingDate: "2026-05-29",
+    // Started in May 2025; registered with Udyam in May 2026 (shown on /about).
+    foundingDate: "2025-05",
     priceRange: "₹₹",
-    founder: {
-      "@type": "Person",
-      "@id": founderId(siteUrl),
-      name: FOUNDER.name,
-      jobTitle: FOUNDER.jobTitle,
+    founder: [
+      {
+        "@type": "Person",
+        "@id": founderId(siteUrl),
+        name: FOUNDER.name,
+        jobTitle: FOUNDER.jobTitle,
+      },
+      {
+        "@type": "Person",
+        "@id": coFounderId(siteUrl),
+        name: CO_FOUNDER.name,
+        jobTitle: CO_FOUNDER.jobTitle,
+      },
+    ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: "contact@siliconscale.dev",
+      url: `${siteUrl}/contact`,
+      availableLanguage: ["English", "Telugu"],
+    },
+    memberOf: {
+      "@type": "ProgramMembership",
+      programName: "Shopify Partner Program",
+      hostingOrganization: {
+        "@type": "Organization",
+        name: "Shopify",
+        sameAs: ["https://en.wikipedia.org/wiki/Shopify", "https://www.shopify.com/"],
+      },
     },
     address: {
       "@type": "PostalAddress",
@@ -247,21 +300,114 @@ export function organizationJsonLd(siteUrl = getSiteUrl()) {
       { "@type": "Place", name: "Worldwide" },
     ],
     knowsAbout: [
+      ...["Shopify", "Headless commerce", "Razorpay", "WhatsApp", "Unified Payments Interface"]
+        .map(entityByName)
+        .filter((e): e is NonNullable<typeof e> => Boolean(e))
+        .map(entityThing),
       "Shopify development",
-      "Headless Shopify",
       "Shopify Storefront API",
       "E-commerce conversion optimisation",
       "Custom web application development",
       "AI agents",
       "WhatsApp automation",
-      "Razorpay integration",
     ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "SiliconScale Tech services",
+      itemListElement: Object.values(SERVICE_PAGES)
+        .filter((page) => !page.areaServed)
+        .map((page) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            "@id": `${siteUrl}/services/${page.slug}#service`,
+            name: page.name,
+            url: `${siteUrl}/services/${page.slug}`,
+          },
+        })),
+    },
+    // The studio's own profiles. Add one here only when the profile is live
+    // and uses the same name, descriptor and website as this page.
     sameAs: [
-      "https://www.instagram.com/siliconscale",
       "https://www.linkedin.com/company/siliconscale",
+      "https://www.instagram.com/siliconscale",
       "https://www.facebook.com/siliconscale",
       "https://x.com/siliconscale",
+      "https://siliconscale.substack.com/",
+      "https://www.fiverr.com/siliconscale",
     ],
+  }
+}
+
+/** The WhatsApp ordering agent, for /whatsapp-agent. */
+export function whatsappAgentServiceJsonLd(siteUrl = getSiteUrl()) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${siteUrl}/whatsapp-agent#service`,
+    name: "WhatsApp ordering agent for Shopify",
+    serviceType: "AI agent development",
+    description:
+      "An AI agent that answers customers on WhatsApp from the store's live Shopify catalogue, takes the order in the chat, sends a Razorpay payment link and records the paid order in Shopify.",
+    url: `${siteUrl}/whatsapp-agent`,
+    provider: { "@id": organizationId(siteUrl) },
+    areaServed: [
+      { "@type": "Country", name: "India" },
+      { "@type": "Place", name: "Worldwide" },
+    ],
+    about: ["WhatsApp", "Shopify", "Razorpay"]
+      .map(entityByName)
+      .filter((e): e is NonNullable<typeof e> => Boolean(e))
+      .map(entityThing),
+  }
+}
+
+/** Client stores and platforms shown on /work, in page order, then our own product. */
+const WORK_ITEMS: { name: string; description: string; url: string }[] = [
+  {
+    name: "Plaam",
+    description: "Headless Shopify store for jewellery-making and craft materials, live since May 2026.",
+    url: "/work/plaam",
+  },
+  {
+    name: "Lavvi",
+    description: "Headless Shopify storefront for handmade jewellery-making materials, live since August 2026.",
+    url: "https://www.lavvistore.com/",
+  },
+  {
+    name: "Siri Bridal Bangles",
+    description: "Shopify storefront for a bridal bangles brand, live since December 2026, with Razorpay checkout.",
+    url: "https://www.siribridalbangles.in/",
+  },
+  {
+    name: "WorkMitra",
+    description: "Home services booking platform in Kakinada, used by 100+ customers every day.",
+    url: "https://www.workmitra.in/",
+  },
+  {
+    name: "MedFarer",
+    description:
+      "Medical travel platform that shows the whole cost of a treatment trip to India. SiliconScale Tech's own product, live since December 2026.",
+    url: "https://medfarer.com/",
+  },
+]
+
+export function workListJsonLd(siteUrl = getSiteUrl()) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Stores and platforms built by SiliconScale Tech",
+    itemListElement: WORK_ITEMS.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "CreativeWork",
+        name: item.name,
+        description: item.description,
+        url: item.url.startsWith("/") ? `${siteUrl}${item.url}` : item.url,
+        creator: { "@id": organizationId(siteUrl) },
+      },
+    })),
   }
 }
 
@@ -383,13 +529,24 @@ function staticPageJsonLd(
     ),
   ]
   if (path === "/team") {
-    blocks.push(founderProfilePageJsonLd(siteUrl), founderPersonJsonLd(siteUrl), organizationJsonLd(siteUrl))
+    blocks.push(
+      founderProfilePageJsonLd(siteUrl),
+      founderPersonJsonLd(siteUrl),
+      coFounderPersonJsonLd(siteUrl),
+      organizationJsonLd(siteUrl),
+    )
   }
   if (path === "/about") {
     blocks.push(organizationJsonLd(siteUrl), founderPersonJsonLd(siteUrl))
   }
   if (path === "/services") {
     blocks.push(servicesJsonLd(siteUrl), organizationJsonLd(siteUrl))
+  }
+  if (path === "/work") {
+    blocks.push(workListJsonLd(siteUrl))
+  }
+  if (path === "/whatsapp-agent") {
+    blocks.push(whatsappAgentServiceJsonLd(siteUrl))
   }
   return blocks
 }
@@ -413,8 +570,42 @@ export function resolveCaseStudySeo(slug: string, siteUrl = getSiteUrl()): PageS
         ],
         siteUrl,
       ),
+      caseStudyArticleJsonLd(slug, siteUrl),
     ],
   }
+}
+
+/** A case study as an Article by the studio, about the client it was built for. */
+function caseStudyArticleJsonLd(slug: string, siteUrl: string): Record<string, unknown> {
+  const entry = CASE_STUDY_SEO[slug]
+  const pageUrl = `${siteUrl}/work/${slug}`
+  const organization = {
+    "@type": "Organization",
+    "@id": organizationId(siteUrl),
+    name: "SiliconScale Tech",
+    url: `${siteUrl}/`,
+  }
+  const article: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${pageUrl}#article`,
+    headline: entry.headline || entry.title,
+    description: entry.description,
+    image: [defaultOgImage(siteUrl)],
+    inLanguage: "en-IN",
+    author: organization,
+    publisher: organization,
+    isPartOf: { "@id": `${siteUrl}/#website` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+  }
+  if (entry.client) {
+    article.about = {
+      "@type": "Organization",
+      name: entry.client.name,
+      ...(entry.client.url ? { url: entry.client.url } : {}),
+    }
+  }
+  return article
 }
 
 /** Breadcrumbs, the Service and its FAQ for a /services/:slug page. */
@@ -431,10 +622,12 @@ export function servicePageJsonLd(slug: string, siteUrl = getSiteUrl()): Record<
     description: page.description,
     url: `${siteUrl}${path}`,
     provider: { "@id": organizationId(siteUrl) },
-    areaServed: [
-      { "@type": "Country", name: "India" },
-      { "@type": "Place", name: "Worldwide" },
-    ],
+    areaServed: page.areaServed
+      ? page.areaServed.map((name) => ({ "@type": name === "India" ? "Country" : "Place", name }))
+      : [
+          { "@type": "Country", name: "India" },
+          { "@type": "Place", name: "Worldwide" },
+        ],
   }
   if (page.plans?.length) {
     service.hasOfferCatalog = {

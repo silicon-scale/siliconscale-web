@@ -1,5 +1,6 @@
 ---
 date: 2026-12-19 09:30
+updated: 2026-12-22 18:00
 cover: /blog/headless-shopify-when-its-worth-it/cover-headless.jpg
 slug: headless-shopify-when-its-worth-it
 title: "Headless Shopify: when it is worth it, and when a theme is enough"
@@ -9,7 +10,7 @@ meta_title: "Headless Shopify: When It's Worth It (With Real Numbers)"
 meta_description: What headless Shopify means, when it beats a theme, and when it doesn't. A plain guide for Indian brands, with numbers from two live headless stores.
 ---
 
-Headless Shopify means keeping Shopify for everything behind the scenes and building the shop window yourself. Shopify still runs the checkout, payments, inventory, orders and the admin your team uses. The pages customers browse are a separate website that reads products from Shopify.
+Headless Shopify means keeping Shopify for everything behind the scenes and building the shop window yourself. Shopify still runs the checkout, payments, inventory, orders and the admin your team uses. The pages customers browse are a separate website that reads products from Shopify. Shopify documents this setup in its [guide to headless storefronts](https://shopify.dev/docs/storefronts/headless).
 
 That sounds like a technical detail. In practice it decides how your store looks, how fast it loads and what it costs to change. Here is how we decide, after building two headless stores that now sell every day.
 
@@ -72,14 +73,33 @@ Shopify offers Hydrogen, its own React framework for headless stores, with hosti
 
 1. Which Shopify apps do we use today, and will each one work on a headless store?
 2. Who will make small changes after launch, and how fast?
-3. Where will the frontend be hosted, and what does that cost a month?
+3. Where will the frontend be hosted, and what does that cost a month? Our guide to [Shopify maintenance cost in India](/blog/shopify-maintenance-cost-india) covers hosting and upkeep.
 4. How will search engines see the pages? (Each page should load real text, a title and a description without waiting for JavaScript.)
 5. What happens if we stop working with the agency? The code and accounts should be yours.
 
 If you are weighing a theme against headless for your store, [tell us what you sell](/contact). We will tell you which we would build and why, even if the answer is a theme. See how we build [headless Shopify stores](/services/headless-shopify), and for the full cost picture, see [Shopify pricing in India](/blog/shopify-store-cost-india).
+
+## Common questions
+
+### Does a headless store still use Shopify's checkout?
+
+Yes. Shopify still runs the checkout, payments, inventory, orders and the admin. Headless replaces only the pages customers browse.
+
+### Is headless Shopify more expensive than a theme?
+
+The build costs more. The Shopify plan and payment fees are the same as for a theme store, and the frontend needs its own hosting: Plaam spends ₹2,999 a month on hosting and infrastructure.
+
+### Do Shopify apps work on a headless store?
+
+Apps that work in the Shopify admin keep working. Apps that add things to your pages usually need custom work, so list the apps you rely on before you decide.
+
+### Can I start with a theme and go headless later?
+
+Yes. Your products, customers and orders stay in Shopify, so the move replaces only the pages.
 
 ## Sources
 
 - [Plaam case study](/work/plaam)
 - [Shopify Hydrogen](https://hydrogen.shopify.dev/)
 - [Shopify Storefront API](https://shopify.dev/docs/api/storefront)
+- [Shopify: headless storefronts](https://shopify.dev/docs/storefronts/headless)

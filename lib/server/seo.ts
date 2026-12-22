@@ -1,4 +1,5 @@
 import { getSiteUrl } from "./site.js"
+import { blogPostJsonLd } from "./post-schema.js"
 import {
   breadcrumbJsonLd,
   defaultOgImage,
@@ -130,7 +131,7 @@ function injectJsonLdBlocks(html: string, blocks: Record<string, unknown>[]): st
   let next = stripInjectedJsonLd(html)
   // Also strip legacy Article-only injection without id
   next = next.replace(
-    /<script type="application\/ld\+json">[\s\S]*?"@type"\s*:\s*"(Article|BlogPosting|Organization|ProfessionalService|WebSite|BreadcrumbList|Person|ProfilePage)"[\s\S]*?<\/script>\s*/gi,
+    /<script type="application\/ld\+json">[\s\S]*?"@type"\s*:\s*"(Article|BlogPosting|FAQPage|Organization|ProfessionalService|WebSite|BreadcrumbList|Person|ProfilePage)"[\s\S]*?<\/script>\s*/gi,
     "",
   )
   return next.replace(/<\/head>/i, `    ${scripts}\n  </head>`)
@@ -187,38 +188,18 @@ export function injectBlogSeoHtml(html: string, post: BlogSeoFields): string {
     { name: seo.title, path: `/blog/${post.slug}` },
   ])
 
-  const blogPosting: Record<string, unknown> = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: seo.title,
+  const blocks = blogPostJsonLd({
+    siteUrl: seo.siteUrl,
+    slug: post.slug,
+    title: seo.title,
     description: seo.description,
-    image: [seo.image],
-    datePublished: seo.published,
-    dateModified: seo.modified,
-    author: {
-      "@type": "Organization",
-      "@id": `${seo.siteUrl}/#organization`,
-      name: "SiliconScale Tech",
-      url: seo.siteUrl,
-    },
-    publisher: {
-      "@type": "Organization",
-      "@id": `${seo.siteUrl}/#organization`,
-      name: "SiliconScale Tech",
-      url: seo.siteUrl,
-      logo: {
-        "@type": "ImageObject",
-        url: `${seo.siteUrl}/android-chrome-512x512.png`,
-      },
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": seo.pageUrl,
-    },
-  }
-
-  if (seo.words) blogPosting.wordCount = seo.words
-  if (seo.sections.length) blogPosting.articleSection = seo.sections
+    image: seo.image,
+    published: seo.published,
+    modified: seo.modified,
+    words: seo.words,
+    tags: seo.sections,
+    content: post.content,
+  })
 
   return injectPageSeoHtml(html, {
     title: fullTitle,
@@ -226,7 +207,7 @@ export function injectBlogSeoHtml(html: string, post: BlogSeoFields): string {
     canonicalPath: `/blog/${post.slug}`,
     ogType: "article",
     ogImage: seo.image,
-    jsonLd: [blogPosting, breadcrumbs],
+    jsonLd: [...blocks, breadcrumbs],
   })
 }
 

@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
 
 import { CtaButton } from '@/components/home/CtaButton'
 import { trackEvent } from '@/utils/analytics'
@@ -100,6 +101,11 @@ export default function WhatsAppAgentPage() {
             </CtaButton>
             <p className="sp-hero-note">Built on your own Shopify store, payments and WhatsApp number.</p>
           </div>
+          <p className="mt-8">
+            <Link to="/blog/whatsapp-ordering-agent-shopify" className={`hm-link ${FOCUS_RING}`}>
+              How the agent takes an order, step by step
+            </Link>
+          </p>
         </div>
       </section>
     </div>

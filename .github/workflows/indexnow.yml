@@ -1,0 +1,27 @@
+# After every production release, tell Bing, Yandex, Seznam and Naver (IndexNow)
+# that the site changed, so they recrawl within minutes instead of days.
+# Google does not use IndexNow; it reads the sitemap.
+#
+# Vercel reports each deployment to GitHub; this runs when a Production one
+# succeeds. The key in scripts/indexnow.mjs is public by design and is checked
+# against https://siliconscale.dev/<key>.txt, so no secret is needed.
+name: Tell search engines about a release
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Submit the live sitemap to IndexNow
+        run: node scripts/indexnow.mjs

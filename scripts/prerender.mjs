@@ -27,11 +27,11 @@ const ROUTES = [
   "/services/shopify-development",
   "/services/headless-shopify",
   "/services/store-ops",
+  "/services/shopify-developer-nellore",
   "/privacy",
   "/terms",
   "/cookies",
   "/work/plaam",
-  "/work/dden",
   "/work/micronano-rnd",
 ]
 const OUT = "lib/server/prerender-content.ts"

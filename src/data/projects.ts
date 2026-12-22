@@ -5,7 +5,6 @@
  * - All projects: challenge.heading/body, solution.heading/body,
  *   results (4× value/label/description except where noted),
  *   testimonial (optional), gallery (extra shots beyond hero image)
- * - DDEN: results×4 (placeholders), gallery extras, testimonial, hero assets
  * - MICRONANO R&D / RDC: independent work only (INDEPENDENT_PROJECTS)
  * - PLAAM: challenge, solution, result #4, testimonial, gallery extras
  *   (results 1–3 reuse existing live metrics: revenue / orders / conversion)
@@ -24,16 +23,11 @@ import plaam7 from '@/assets/case-studies/plaam/7.webp?responsive'
 import plaam8 from '@/assets/case-studies/plaam/8.webp?responsive'
 import plaam9 from '@/assets/case-studies/plaam/9.webp?responsive'
 
-// DDEN IMAGES
-
-
-
 // LAVVI IMAGES
 
 
 // 
 
-import ddenImage from '@/assets/project-images/dden.webp?responsive'
 import mnrdcImage from '@/assets/project-images/mnrdc.webp?responsive'
 import rdcImage from '@/assets/project-images/rdc.webp?responsive'
 import axelsImage from '@/assets/project-images/axels.webp?responsive'
@@ -41,6 +35,9 @@ import plaamImage from '@/assets/project-images/plaam.webp?responsive'
 import lavviImage from '@/assets/project-images/lavvi.webp?responsive'
 import siriImage from '@/assets/hero/siri-store.webp?responsive'
 import workmitraImage from '@/assets/project-images/workmitra.webp?responsive'
+import medfarerImage from '@/assets/project-images/medfarer.webp?responsive'
+import medfarerPrices from '@/assets/project-images/medfarer-prices.webp?responsive'
+import medfarerPhone from '@/assets/project-images/medfarer-phone.webp?responsive'
 
 import type { ResponsivePicture } from '@/types/images'
 
@@ -84,6 +81,8 @@ export type Project = {
   isSample?: boolean
   /** Solo / personal builds — not agency client engagements. */
   isIndependent?: boolean
+  /** Built, owned and run by SiliconScale Tech. Never list it as a client. */
+  isOwnProduct?: boolean
   /** When true, listing card links to `/work/:slug` and the case study page is available. */
   caseStudy?: boolean
   gallery: ResponsivePicture[]
@@ -161,69 +160,6 @@ function galleryFrom(
 }
 
 export const PROJECTS: Project[] = [
-  {
-    id: 'dden',
-    slug: 'dden',
-    title: 'DDEN',
-    tag: 'Fashion-Tech Platform',
-    services: 'UI/UX · BACKEND · DEVELOPMENT',
-    description:
-      'A LinkedIn-style platform where fashion designers showcase their work and get discovered by recruiters and brands.',
-    image: ddenImage,
-    imageAlt: 'DDEN app screens showing designer portfolios and profiles',
-    link: 'https://www.dden.in/',
-    websiteUrl: 'https://www.dden.in/',
-    year: PH('DDEN', 'year'),
-    tagline: PH('DDEN', 'tagline'),
-    caseStudy: true,
-    introHeadline: 'A LinkedIn for Fashion Designers — Built From Nothing but an Idea',
-    introBody: [
-      'DDEN started as a vision from a group of student founders: a platform where fashion designers could showcase their work the way developers showcase code — a portfolio, a feed, a professional identity — and where recruiters and brands could discover real talent through real work, not just a resume.',
-      "Siliconscale built DDEN from the ground up — UI/UX, architecture, and full backend — with no existing product to reference, no template to adapt. Just a founder's vision and a blank canvas.",
-    ],
-    gallery: galleryFrom(ddenImage),
-    challenge: {
-      heading: 'Challenges',
-      body: [
-        'There was no reference application to model DDEN after. We had to plan the entire product architecture from scratch — three distinct portals with three distinct user journeys: a client portal for designers and recruiters, an admin portal for internal operations, and a merchant portal for manufacturers fulfilling stitch orders. Every workflow between them had to be designed before a single line of code made sense.',
-        'The hardest technical problem was performance at scale. Designers upload 3D garment designs that regularly exceed 100MB per file. Storing and — more critically — fetching those files fast enough for a smooth browsing feed was a serious bottleneck, especially running on a single AWS S3 bucket and a single render server with no infrastructure budget for scaling horizontally.',
-      ],
-    },
-    solution: {
-      heading: 'Solutions',
-      body: [
-        'We designed and built all three portals as a connected system: users and recruiters browse and hire through the client portal, admins onboard and manage merchants and monitor platform health through the admin portal, and merchants — invited via email registration sent from the admin panel — manage incoming stitch orders through their own dedicated portal. When a stitch order comes in, our system routes it to the best-matched merchant based on our internal assignment logic.',
-        "To solve the 3D file performance problem, we identified which designs were being fetched most frequently and tagged them for aggressive caching — storing them client-side in IndexedDB on compatible devices for near-instant reloads. For devices that couldn't handle full-resolution files, we served compressed, lower-fidelity 3D models instead. Combined with Gzip and Brotli compression across the pipeline, this cut load times dramatically without needing to scale infrastructure spend.",
-      ],
-    },
-    results: [
-      {
-        value: '1,000+',
-        label: 'Students Onboarded',
-        description:
-          'Fashion design students actively using DDEN to build portfolios and get discovered by recruiters.',
-      },
-      {
-        value: '3',
-        label: 'Integrated Portals',
-        description:
-          'A unified system connecting designers, admins, and manufacturing partners in one workflow.',
-      },
-      {
-        value: '100MB+',
-        label: '3D Files Handled Per Design',
-        description:
-          'Optimized delivery of large-scale 3D garment files without compromising load speed.',
-      },
-      {
-        value: '0 → 1',
-        label: 'Built From Scratch',
-        description:
-          'No existing product to model — architecture, UI/UX, and backend designed and shipped from a blank slate.',
-        skipCountUp: true,
-      },
-    ],
-  },
   {
     id: 'plaam',
     slug: 'plaam',
@@ -366,6 +302,37 @@ export const PROJECTS: Project[] = [
     challenge: placeholderChallenge('WORKMITRA'),
     solution: placeholderSolution('WORKMITRA'),
     results: placeholderResults('WORKMITRA'),
+  },
+  {
+    id: 'medfarer',
+    slug: 'medfarer',
+    title: 'MedFarer',
+    description:
+      'A medical travel site for patients coming to India for treatment. It shows the whole cost of a trip, with flights, visa and stay, before anyone books. We did the name, the brand, the design and the build.',
+    image: medfarerImage,
+    imageAlt: 'MedFarer homepage: "Know the whole bill before you board." beside a sample trip estimate',
+    link: 'https://medfarer.com',
+    websiteUrl: 'https://medfarer.com',
+    tag: 'Medical Travel Platform',
+    year: '2026',
+    services: 'BRAND · UI/UX · PLATFORM · SEO',
+    statOverlay: { value: 'Live', label: 'Platform' },
+    isOwnProduct: true,
+    gallery: [medfarerImage, medfarerPrices, medfarerPhone],
+    // No case study page yet: leave `caseStudy` unset until these hold a full write-up.
+    challenge: {
+      heading: 'Challenges',
+      body: [
+        'Patients planning treatment abroad usually see a hospital price on its own. Flights, the visa and weeks of recovery are left for them to work out.',
+      ],
+    },
+    solution: {
+      heading: 'Solutions',
+      body: [
+        'We built a trip cost calculator for 18 treatments from 13 departure cities, price ranges for 36 treatments, and a directory of 43 hospitals and clinic networks. It runs on Next.js, with enquiries on Cloudflare Workers and D1.',
+      ],
+    },
+    results: [],
   },
   {
     id: 'axels',

@@ -7,7 +7,6 @@ import plaamLogo from '@/assets/clients/plaam.webp'
 import lavviLogo from '@/assets/clients/lavvi.webp'
 import siriLogo from '@/assets/clients/siri.webp'
 import workmitraLogo from '@/assets/clients/workmitra.webp'
-import ddenLogo from '@/assets/clients/dden.webp'
 import { CtaButton } from './CtaButton'
 import './home.css'
 import { useMoney } from '@/context/CurrencyContext'
@@ -74,7 +73,7 @@ function useCount(to: number, run: boolean, ms = 1400, decimals = 0) {
     let raf = 0
     const t0 = performance.now()
     const tick = (now: number) => {
-      const t = Math.min(1, (now - t0) / ms)
+      const t = Math.min(1, Math.max(0, (now - t0) / ms))
       setV(to * (1 - (1 - t) ** 3))
       if (t < 1) raf = requestAnimationFrame(tick)
     }
@@ -296,12 +295,12 @@ function WholeThingCard() {
       </div>
       <div className="hb-proof">
         <div className="hb-proof-logos" aria-hidden>
-          {[plaamLogo, lavviLogo, siriLogo, workmitraLogo, ddenLogo].map((src) => (
+          {[plaamLogo, lavviLogo, siriLogo, workmitraLogo].map((src) => (
             <img key={src} src={src} alt="" width={36} height={36} loading="lazy" decoding="async" />
           ))}
         </div>
         <p className="hb-proof-line">
-          Plaam, Lavvi, Siri Bridal Bangles, WorkMitra and DDEN run on what we built.
+          Plaam, Lavvi, Siri Bridal Bangles and WorkMitra run on what we built.
         </p>
       </div>
       <div className="hb-whole-copy">

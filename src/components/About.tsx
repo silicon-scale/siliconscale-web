@@ -8,13 +8,11 @@ import { OptimizedImage } from '@/components/OptimizedImage'
 import { FOCUS_RING } from '@/lib/focus'
 import { trackEvent } from '@/utils/analytics'
 import type { ResponsivePicture } from '@/types/images'
-import rdcShot from '@/assets/project-images/rdc.webp?responsive'
-import axelsShot from '@/assets/project-images/axels.webp?responsive'
-import mnrdcShot from '@/assets/project-images/mnrdc.webp?responsive'
 import plaamShot from '@/assets/case-studies/plaam/2.webp?responsive'
 import siriShot from '@/assets/hero/siri-desktop-full.webp?responsive'
 import workmitraShot from '@/assets/project-images/workmitra.webp?responsive'
 import lavviShot from '@/assets/project-images/lavvi.webp?responsive'
+import medfarerShot from '@/assets/project-images/medfarer.webp?responsive'
 import pavanCut from '@/assets/team/pavan.webp'
 import maniCut from '@/assets/team/mani.webp'
 import { CtaButton } from '@/components/home/CtaButton'
@@ -22,7 +20,7 @@ import '@/components/home/home.css'
 import { Money } from '@/context/CurrencyContext'
 
 /*
- * About — the story, told through what we actually shipped.
+ * About — who we are first, then the story told through what we actually shipped.
  * A progress rail fills as you read; each chapter reveals with its proof.
  */
 
@@ -70,23 +68,6 @@ function Trio() {
   )
 }
 
-function Early() {
-  const items: { src: ResponsivePicture; url: string }[] = [
-    { src: rdcShot, url: 'Parul University R&D Cell' },
-    { src: mnrdcShot, url: 'Lab booking system' },
-    { src: axelsShot, url: 'AXELS, practice store' },
-  ]
-  return (
-    <div className="ab-trio ab-early">
-      {items.map((it, i) => (
-        <div key={it.url} className="ab-trio-item" style={{ '--i': i } as CSSProperties}>
-          <Shot src={it.src} url={it.url} alt={`Screenshot of ${it.url}`} />
-        </div>
-      ))}
-    </div>
-  )
-}
-
 function Next() {
   return (
     <div className="ab-next">
@@ -100,24 +81,13 @@ function Next() {
 
 const CHAPTERS: Chapter[] = [
   {
-    when: 'Before 2026',
-    title: 'Learning by building.',
+    when: 'May 2025 – May 2026',
+    title: 'The first store.',
     body: (
       <>
-        Before SiliconScale Tech had a name, we built for people who needed things to work: a website for Parul
-        University’s R&amp;D Cell, a lab booking system, a practice jewellery store to learn checkout end to end. The
-        lesson that stuck: people only care whether it works for them.
-      </>
-    ),
-    visual: <Early />,
-  },
-  {
-    when: 'May 2026',
-    title: 'SiliconScale Tech, officially.',
-    body: (
-      <>
-        We registered SiliconScale Tech as a business, became a Shopify Partner, and shipped our
-        first headless store. Plaam went live selling jewellery-making materials, and kept going.
+        We started in May 2025. A year later we registered SiliconScale Tech as a business, became a Shopify
+        Partner and shipped our first headless store. Plaam went live selling jewellery-making materials, and
+        kept going.
       </>
     ),
     visual: <Shot src={plaamShot} url="plaam.in" alt="Plaam storefront" />,
@@ -133,6 +103,18 @@ const CHAPTERS: Chapter[] = [
       </>
     ),
     visual: <Trio />,
+  },
+  {
+    when: 'December 2026',
+    title: 'A product of our own.',
+    body: (
+      <>
+        MedFarer is ours, from the name to the code: a medical travel site that shows patients the whole cost
+        of treatment in India before they book. We built it the way we build for clients, and we run it
+        ourselves.
+      </>
+    ),
+    visual: <Shot src={medfarerShot} url="medfarer.com" alt="MedFarer website" />,
   },
   {
     when: 'Now',
@@ -232,13 +214,12 @@ export default function About() {
         <div className="hm-shell">
           <p className="hm-kicker tm-in">About</p>
           <h1 id="ab-heading" className="ab-title tm-in" style={{ '--d': '0.08s' } as CSSProperties}>
-            <Marked>{'From a university lab to stores [[that sell.]]'}</Marked>
+            <Marked>{'The studio behind stores [[that sell.]]'}</Marked>
           </h1>
           <div className="ab-hero-row tm-in" style={{ '--d': '0.18s' } as CSSProperties}>
             <p className="hm-lede">
-              SiliconScale Tech builds the stores, platforms and automations that businesses run on. We
-              didn’t start as an agency. We started by building things for people who needed them to
-              work, and we still build that way.
+              SiliconScale Tech builds the stores, platforms and automations that businesses run on, and
+              looks after them once they are live. The people you talk to are the people who build it.
             </p>
             <dl className="ab-hero-stats">
               <div>
@@ -251,9 +232,38 @@ export default function About() {
               </div>
               <div>
                 <dt>Brands live</dt>
-                <dd>5</dd>
+                <dd>4</dd>
               </div>
             </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------- people */}
+      <section className="hm-section !pt-0" aria-labelledby="ab-people">
+        <div className="hm-shell">
+          <div className="ab-people">
+            <div className="ab-people-faces" aria-hidden>
+              <span data-tone="blue">
+                <img src={pavanCut} alt="Pavan Sohith, Founder and CEO of SiliconScale Tech" width={900} height={1100} loading="lazy" />
+              </span>
+              <span data-tone="ink">
+                <img src={maniCut} alt="Mani Jhaneswar, Co-Founder of SiliconScale Tech" width={900} height={1100} loading="lazy" />
+              </span>
+            </div>
+            <div>
+              <p className="hm-kicker">The people</p>
+              <h2 id="ab-people" className="ab-people-title">
+                Founder-led, start to finish.
+              </h2>
+              <p className="hm-lede mt-4 !text-[0.95rem]">
+                Pavan Sohith leads engineering and Mani Jhaneswar leads design. You work with both of
+                us, directly.
+              </p>
+              <Link to="/team" className={`hm-link mt-6 inline-block ${FOCUS_RING}`}>
+                Meet the team
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -303,31 +313,78 @@ export default function About() {
         </div>
       </section>
 
-      {/* ------------------------------------------------------- people */}
-      <section className="hm-section !pt-0" aria-labelledby="ab-people">
+      {/* ---------------------------------------------------------- facts */}
+      <section className="hm-section !pt-0" aria-labelledby="ab-facts">
         <div className="hm-shell">
-          <div className="ab-people">
-            <div className="ab-people-faces" aria-hidden>
-              <span data-tone="blue">
-                <img src={pavanCut} alt="Pavan Sohith, Founder and CEO of SiliconScale Tech" width={900} height={1100} loading="lazy" />
-              </span>
-              <span data-tone="ink">
-                <img src={maniCut} alt="Mani Jhaneswar, Co-Founder of SiliconScale Tech" width={900} height={1100} loading="lazy" />
-              </span>
-            </div>
+          <div className="ab-facts">
             <div>
-              <p className="hm-kicker">The people</p>
-              <h2 id="ab-people" className="ab-people-title">
-                Founder-led, start to finish.
+              <p className="hm-kicker">At a glance</p>
+              <h2 id="ab-facts" className="ab-people-title">
+                SiliconScale Tech, in plain facts.
               </h2>
               <p className="hm-lede mt-4 !text-[0.95rem]">
-                Pavan Sohith leads engineering and Mani Jhaneswar leads design. You work with both of
-                us, directly.
+                SiliconScale Tech is a commerce engineering studio and registered Shopify Partner based in
+                Nellore, Andhra Pradesh. It builds headless Shopify stores, custom web platforms and AI
+                agents for growing businesses, and runs them after launch on Store Ops monthly plans.
               </p>
-              <Link to="/team" className={`hm-link mt-6 inline-block ${FOCUS_RING}`}>
-                Meet the team
-              </Link>
             </div>
+            <dl className="ab-facts-list">
+              <div>
+                <dt>What it is</dt>
+                <dd>Commerce engineering studio and registered Shopify Partner</dd>
+              </div>
+              <div>
+                <dt>Based in</dt>
+                <dd>Nellore, Andhra Pradesh, India</dd>
+              </div>
+              <div>
+                <dt>Founders</dt>
+                <dd>Pavan Sohith, Founder &amp; CEO, and Mani Jhaneswar, Co‑Founder</dd>
+              </div>
+              <div>
+                <dt>Founded</dt>
+                <dd>May 2025</dd>
+              </div>
+              <div>
+                <dt>Registered</dt>
+                <dd>MSME (Udyam) registered micro enterprise since May 2026</dd>
+              </div>
+              <div>
+                <dt>What it builds</dt>
+                <dd>Headless Shopify stores, custom web platforms and AI agents, including WhatsApp ordering agents</dd>
+              </div>
+              <div>
+                <dt>After launch</dt>
+                <dd>
+                  <Money>Store Ops plans: Care ₹2,999, Growth ₹5,499 and Partner ₹7,499 a month</Money>
+                </dd>
+              </div>
+              <div>
+                <dt>Live work</dt>
+                <dd>
+                  <Link to="/work/plaam" className={FOCUS_RING}>Plaam</Link>,{' '}
+                  <a href="https://www.lavvistore.com/" target="_blank" rel="noopener" className={FOCUS_RING}>Lavvi</a>,{' '}
+                  <a href="https://www.siribridalbangles.in/" target="_blank" rel="noopener" className={FOCUS_RING}>Siri Bridal Bangles</a>,{' '}
+                  <a href="https://www.workmitra.in/" target="_blank" rel="noopener" className={FOCUS_RING}>WorkMitra</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Our own product</dt>
+                <dd>
+                  <a href="https://medfarer.com" target="_blank" rel="noopener" className={FOCUS_RING}>MedFarer</a>, a medical travel platform
+                </dd>
+              </div>
+              <div>
+                <dt>Works with</dt>
+                <dd>Businesses across India and abroad, online</dd>
+              </div>
+              <div>
+                <dt>Contact</dt>
+                <dd>
+                  <a href="mailto:contact@siliconscale.dev" className={FOCUS_RING}>contact@siliconscale.dev</a>
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
@@ -337,7 +394,7 @@ export default function About() {
         <div className="hm-shell">
           <div className="hm-dark tm-cta">
             <div>
-              <p className="hm-kicker">Chapter eight</p>
+              <p className="hm-kicker">Chapter five</p>
               <h2 id="ab-cta" className="tm-cta-title">
                 Your store could be the next one in this story.
               </h2>
