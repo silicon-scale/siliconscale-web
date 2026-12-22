@@ -89,7 +89,7 @@
  "Average monthly sales from launch to 8 Dec 2026, from Shopify. Sales, not profit; product and shipping costs are the store’s own.": "లాంచ్ నుంచి 8 డిసెంబర్ 2026 వరకు సగటు నెలవారీ అమ్మకాలు, Shopify నుంచి. ఇవి అమ్మకాలు, లాభం కాదు; ఉత్పత్తి, షిప్పింగ్ ఖర్చులు స్టోర్‌వే.",
  "Back to top": "పైకి వెళ్లండి",
  "Before 2026": "2026కు ముందు",
- "Before SiliconScale Tech had a name, we built for people who needed things to work: a website for Parul University’s R&D Cell, a lab booking system, a practice jewellery store to learn checkout end to end. The lesson that stuck: people only care whether it works for them.": "SiliconScale Techకు పేరు పెట్టక ముందే, పని చేసేది కావాలనుకున్న వాళ్ల కోసం నిర్మించాం: Parul University R&D Cell కోసం వెబ్‌సైట్, ల్యాబ్ బుకింగ్ సిస్టమ్, చెక్అవుట్‌ను మొదటి నుంచి చివరి వరకు నేర్చుకోవడానికి ఒక ప్రాక్టీస్ జ్యువెలరీ స్టోర్. అప్పుడు నేర్చుకున్న పాఠం: తమకు అది పని చేస్తుందా లేదా అన్నదే జనానికి ముఖ్యం.",
+ "Before SiliconScale Tech was a registered business, we built for people who needed things to work: a website for Parul University’s R&D Cell, a lab booking system, a practice jewellery store to learn checkout end to end. The lesson that stuck: people only care whether it works for them.": "SiliconScale Tech వ్యాపారంగా రిజిస్టర్ కాక ముందే, పని చేసేది కావాలనుకున్న వాళ్ల కోసం నిర్మించాం: Parul University R&D Cell కోసం వెబ్‌సైట్, ల్యాబ్ బుకింగ్ సిస్టమ్, చెక్అవుట్‌ను మొదటి నుంచి చివరి వరకు నేర్చుకోవడానికి ఒక ప్రాక్టీస్ జ్యువెలరీ స్టోర్. అప్పుడు నేర్చుకున్న పాఠం: తమకు అది పని చేస్తుందా లేదా అన్నదే జనానికి ముఖ్యం.",
  "Behind the scenes": "తెర వెనుక",
  "Behind the scenes, live": "తెర వెనుక, లైవ్‌గా",
  "Best for": "ఎవరికి సరిపోతుంది",
@@ -748,7 +748,7 @@
  "Based in": "కేంద్రం",
  "Nellore, Andhra Pradesh, India": "నెల్లూరు, ఆంధ్రప్రదేశ్, భారతదేశం",
  "Registered": "రిజిస్ట్రేషన్",
- "As a business in May 2026. MSME (Udyam) registered micro enterprise": "మే 2026లో వ్యాపారంగా రిజిస్టర్ అయింది. MSME (Udyam) రిజిస్టర్డ్ మైక్రో ఎంటర్‌ప్రైజ్",
+ "MSME (Udyam) registered micro enterprise since May 2026": "మే 2026 నుంచి MSME (Udyam) రిజిస్టర్డ్ మైక్రో ఎంటర్‌ప్రైజ్",
  "What it builds": "ఏం నిర్మిస్తుంది",
  "Headless Shopify stores, custom web platforms and AI agents, including WhatsApp ordering agents": "Headless Shopify స్టోర్లు, కస్టమ్ వెబ్ ప్లాట్‌ఫామ్‌లు, AI ఏజెంట్లు, WhatsApp ఆర్డరింగ్ ఏజెంట్లతో సహా",
  "After launch": "లాంచ్ తర్వాత",
@@ -757,5 +757,7 @@
  "Businesses across India and abroad, online": "భారతదేశం, విదేశాల్లోని వ్యాపారాలతో, ఆన్‌లైన్‌లో",
  "Store Ops plans: Care ₹2,999, Growth ₹5,499 and Partner ₹7,499 a month": "Store Ops ప్లాన్‌లు: Care నెలకు ₹2,999, Growth నెలకు ₹5,499, Partner నెలకు ₹7,499",
  "Pavan Sohith, Founder & CEO, and Mani Jhaneswar, Co‑Founder": "Pavan Sohith, ఫౌండర్ & CEO; Mani Jhaneswar, కో-ఫౌండర్",
- "How the agent takes an order, step by step": "ఏజెంట్ ఆర్డర్ ఎలా తీసుకుంటుందో, దశలవారీగా"
+ "How the agent takes an order, step by step": "ఏజెంట్ ఆర్డర్ ఎలా తీసుకుంటుందో, దశలవారీగా",
+ "Founded": "స్థాపన",
+ "May 2025": "మే 2025"
 }
