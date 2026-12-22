@@ -4592,6 +4592,9 @@ html[data-script='cjk'] .sp-title { font-size: clamp(1.9rem, 3.8vw, 3.3rem); }
 html[data-script='cjk'] :is(.hm-h2, .hp-title, .hc-title) { font-size: clamp(1.75rem, 4.2vw, 3.2rem); }
 /* Tamil words run long: let them break rather than push past the screen. */
 html[data-script='tamil'] :is(p, li, dd):not([data-no-i18n] *) { overflow-wrap: anywhere; }
+/* Headline figures never split. */
+:is(.ab-hero-stats, .wk-hero-stats, .tm-stats, .wk-feat-stats, .wk-card-stats) dd { white-space: nowrap; }
+@media (max-width: 359px) { html:is([data-script='tamil'], [data-script='nastaliq']) :is(.ab-hero-stats, .wk-hero-stats) { grid-template-columns: auto auto; gap: 1.25rem; } }
 /* Cookie choices wrap on phones when their labels are longer than the English ones. */
 @media (max-width: 480px) { html:not([lang='en']) .cb-actions { flex-wrap: wrap; } }
 
