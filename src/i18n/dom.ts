@@ -12,6 +12,7 @@
  * they are: they are pictures of English-language screens.
  */
 
+import { localizeTranslated, moneyOrigins } from '../lib/currency'
 import { normKey, type Dictionary } from './dom-key'
 
 export { normKey, type Dictionary }
@@ -20,20 +21,47 @@ export { normKey, type Dictionary }
 const MOCKUPS =
   '.hs-stage, .sv-scene, .sv-flow, .hp-canvas, .hp-orders, .hb-feed, .hb-flow-track, .hb-serp, .hb-pipe, ' +
   '.ad-phone, .ad-browser, .ad-log-list, .ad-thread, .la-text, .la-caption'
-const SKIP = `[data-no-i18n], script, style, svg, code, pre, textarea, noscript, ${MOCKUPS}`
+/* data-i18n-done marks text a component has already translated itself (headlines, menus). */
+const SKIP = `[data-no-i18n], [data-i18n-done], script, style, svg, code, pre, textarea, noscript, ${MOCKUPS}`
 const ATTRS = ['placeholder', 'aria-label', 'alt', 'title'] as const
 const LETTERS = /[A-Za-z]/
+
+/*
+ * In right-to-left text a figure such as "100+", "14–17%" or "$13K+" would have its
+ * sign flipped to the other side. Each is wrapped in isolate marks so it reads
+ * left to right, as a figure should.
+ */
+const LTR_RUN =
+  /(?:US\$|CA\$|MX\$|A\$|S\$|R\$|AED\s|SAR\s|Rs\s|[$€£¥₩₹])\s?\d[\d,.]*(?:\s?(?:lakh|crore|Cr|[KMLk])(?![a-z]))?\+?|\+?\d[\d,.\s]*(?:[–-]\d[\d,.]*)?[%+]+|\+\d[\d\s]{6,}/g
+const isolateLtr = (text: string) => text.replace(LTR_RUN, (m) => `\u2066${m.trimEnd()}\u2069${m.slice(m.trimEnd().length)}`)
 
 export function installDomTranslator(root: HTMLElement, dict: Dictionary, onMiss?: (key: string) => void) {
   const orig = new WeakMap<Text, string>()
   const written = new WeakMap<Text, string>()
   const attrOrig = new WeakMap<Element, Map<string, { orig: string; written: string }>>()
 
+  const rtl = document.documentElement.dir === 'rtl'
+  const done = (text: string) => (rtl ? isolateLtr(text) : text)
+
   const lookup = (key: string): string | undefined => {
-    if (!key || !LETTERS.test(key)) return undefined
+    if (!key) return undefined
+    if (!LETTERS.test(key)) {
+      // A bare figure: nothing to translate, but it may need its direction kept.
+      const fixed = rtl ? isolateLtr(key) : key
+      return fixed === key ? undefined : fixed
+    }
     const hit = dict[key]
-    if (hit === undefined) onMiss?.(key)
-    return hit
+    if (hit !== undefined) return done(hit)
+    // Prices already shown in the visitor's currency: find the rupee original,
+    // translate that, then convert the amounts inside the translation.
+    for (const origin of moneyOrigins(key)) {
+      const viaOrigin = dict[origin]
+      if (viaOrigin !== undefined) return done(localizeTranslated(viaOrigin, origin))
+    }
+    onMiss?.(key)
+    // A short untranslated figure such as "4–6h" or "$1.9K+" still has to read left to right.
+    if (rtl && key.length <= 20 && /\d/.test(key) && !/[\u0590-\u08FF]/.test(key)) return `\u2066${key}\u2069`
+    return undefined
   }
 
   const source = (t: Text): string => {
@@ -86,7 +114,7 @@ export function installDomTranslator(root: HTMLElement, dict: Dictionary, onMiss
 
   function translateAttrs(el: Element) {
     // A textarea's typed text is never touched, but its placeholder is part of the page.
-    if (el.closest(`[data-no-i18n], ${MOCKUPS}`)) return
+    if (el.closest(`[data-no-i18n], [data-i18n-done], ${MOCKUPS}`)) return
     for (const name of ATTRS) {
       const now = el.getAttribute(name)
       if (now === null) continue

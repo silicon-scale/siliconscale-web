@@ -1,0 +1,54 @@
+{
+ "te": {
+  "text": "ఈ సైట్ తెలుగులో కూడా ఉంది.",
+  "go": "తెలుగులో చదవండి"
+ },
+ "hi": {
+  "text": "यह साइट हिंदी में भी उपलब्ध है।",
+  "go": "हिंदी में पढ़ें"
+ },
+ "ta": {
+  "text": "இந்தத் தளம் தமிழிலும் உள்ளது.",
+  "go": "தமிழில் படிக்க"
+ },
+ "en-gb": {
+  "text": "This site is also available in UK English.",
+  "go": "Read in UK English"
+ },
+ "fr": {
+  "text": "Ce site est aussi disponible en français.",
+  "go": "Lire en français"
+ },
+ "es": {
+  "text": "Este sitio también está disponible en español.",
+  "go": "Leer en español"
+ },
+ "pt": {
+  "text": "Este site também está disponível em português.",
+  "go": "Ler em português"
+ },
+ "de": {
+  "text": "Diese Website gibt es auch auf Deutsch.",
+  "go": "Auf Deutsch lesen"
+ },
+ "nl": {
+  "text": "Deze site is er ook in het Nederlands.",
+  "go": "Lees in het Nederlands"
+ },
+ "ar": {
+  "text": "هذا الموقع متاح أيضًا باللغة العربية.",
+  "go": "القراءة بالعربية"
+ },
+ "ur": {
+  "text": "یہ سائٹ اردو میں بھی دستیاب ہے۔",
+  "go": "اردو میں پڑھیں"
+ },
+ "ja": {
+  "text": "このサイトは日本語でもご覧いただけます。",
+  "go": "日本語で読む"
+ },
+ "ko": {
+  "text": "이 사이트는 한국어로도 볼 수 있습니다.",
+  "go": "한국어로 보기"
+ }
+}

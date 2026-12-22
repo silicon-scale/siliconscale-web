@@ -1,4 +1,5 @@
 'use client'
+import { Marked } from '@/i18n/Marked'
 
 import { memo, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -201,7 +202,7 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
         ) : p.statOverlay?.value === 'Live' ? (
           <p className="wk-live">
             <span className="sv-live" />
-            {p.isOwnProduct ? `Live at ${url}` : <>Live and taking {p.id === 'workmitra' ? 'bookings' : 'orders'}</>}
+            {p.isOwnProduct ? `Live at ${url}` : p.id === 'workmitra' ? 'Live and taking bookings' : 'Live and taking orders'}
           </p>
         ) : null}
         <div className="wk-card-links">
@@ -279,7 +280,7 @@ function WorkListing() {
         <div className="hm-shell">
           <p className="hm-kicker tm-in">Work</p>
           <h1 id="work-heading" className="wk-title tm-in" style={{ '--d': '0.08s' } as CSSProperties}>
-            Stores and platforms, <span className="hm-mark">live and selling.</span>
+            <Marked>{'Stores and platforms, [[live and selling.]]'}</Marked>
           </h1>
           <div className="wk-hero-row tm-in" style={{ '--d': '0.18s' } as CSSProperties}>
             <p className="hm-lede">

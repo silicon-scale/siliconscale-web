@@ -1,4 +1,5 @@
 'use client'
+import { Marked } from '@/i18n/Marked'
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -213,7 +214,7 @@ export default function About() {
         <div className="hm-shell">
           <p className="hm-kicker tm-in">About</p>
           <h1 id="ab-heading" className="ab-title tm-in" style={{ '--d': '0.08s' } as CSSProperties}>
-            The studio behind stores <span className="hm-mark">that sell.</span>
+            <Marked>{'The studio behind stores [[that sell.]]'}</Marked>
           </h1>
           <div className="ab-hero-row tm-in" style={{ '--d': '0.18s' } as CSSProperties}>
             <p className="hm-lede">

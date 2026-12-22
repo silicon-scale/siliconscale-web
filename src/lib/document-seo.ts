@@ -4,7 +4,7 @@ import {
 } from "@/data/seo-routes"
 import { resolveCaseStudySeo, resolveStaticPageSeo } from "../../lib/server/route-meta"
 import { blogPostJsonLd } from "../../lib/server/post-schema"
-import { LOCALES, isLocalizedPath, localePath, type Locale } from "../../lib/server/locales"
+import { LOCALES, LOCALE_INFO, isLocalizedPath, localePath, type Locale } from "../../lib/server/locales"
 
 const SITE_URL = "https://siliconscale.dev"
 const DEFAULT_OG = `${SITE_URL}/og/siliconscale.png`
@@ -91,7 +91,7 @@ function syncHreflang(path: string | null): void {
     document.head.appendChild(link)
   }
   add("en", null)
-  LOCALES.forEach((l) => add(l, l))
+  LOCALES.forEach((l) => add(LOCALE_INFO[l].tag, l))
   add("x-default", null)
 }
 
@@ -129,6 +129,7 @@ function applyPageMeta(source: PageSeoMeta): void {
   upsertMeta("property", "og:image:width", "1200")
   upsertMeta("property", "og:image:height", "630")
   upsertMeta("property", "og:site_name", "SiliconScale Tech")
+  upsertMeta("property", "og:locale", LOCALE_INFO[seoLocale ?? "en"].og)
 
   upsertMeta("name", "twitter:card", "summary_large_image")
   upsertMeta("name", "twitter:title", meta.title)

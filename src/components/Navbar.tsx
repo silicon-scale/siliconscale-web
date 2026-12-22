@@ -4,7 +4,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Instagram, Linkedin, Menu, X } from 'lucide-react'
 import { useCallback, useEffect, useId, useRef, useState, type TransitionEvent } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { NavLanguage } from '@/components/CurrencyControls'
+import { LanguageSelect, NavLanguage } from '@/components/LanguageControls'
 import logo from '../assets/siliconscale-lockup.svg'
 import logoLight from '../assets/siliconscale-lockup-light.svg'
 import { CtaButton } from './home/CtaButton'
@@ -266,7 +266,7 @@ export function Navbar() {
 
             {/* Desktop links: CSS kills entrance under md; also skip mount when known-mobile. */}
             {!isMobile ? (
-              <div className="flex items-center space-x-5 lg:space-x-12 xl:space-x-16">
+              <div className="flex items-center gap-5 lg:gap-12 xl:gap-16">
                 {navLinks.map((link, index) => (
                   <div
                     key={link.name}
@@ -446,7 +446,7 @@ export function Navbar() {
                 >
                   Grow your business
                 </CtaButton>
-                <NavLanguage className="mm-lang" />
+                <LanguageSelect className="mm-lang" />
                 <a href="mailto:contact@siliconscale.dev" className={`mm-mail ${FOCUS_RING}`} onClick={closeMobileMenu}>
                   contact@siliconscale.dev
                 </a>
