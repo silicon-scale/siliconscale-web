@@ -32,7 +32,7 @@ Key facts:
 
 ## Work
 
-- [Case studies](https://siliconscale.dev/work): Plaam, DDEN and other stores and platforms with results.
+- [Case studies](https://siliconscale.dev/work): Plaam, Lavvi, Siri Bridal Bangles, WorkMitra and MedFarer, with results where we have them.
 - [Plaam case study](https://siliconscale.dev/work/plaam): From WhatsApp orders to a headless Shopify store for craft and jewellery-making materials.
 - [MedFarer](https://medfarer.com): SiliconScale Tech's own medical travel platform, taken from name and brand to launch. Trip cost calculator, treatment prices and a hospital directory.
 

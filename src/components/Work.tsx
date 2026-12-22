@@ -268,7 +268,6 @@ function WorkListing() {
   const ORDER = ['lavvi', 'siri-bridal-bangles', 'workmitra', 'medfarer'] // stores first, our own product last
   const listed = ORDER.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean) as Project[]
   const earlier = [
-    ...PROJECTS.filter((p) => p.id === 'dden'),
     ...INDEPENDENT_PROJECTS,
     ...PROJECTS.filter((p) => p.isSample),
   ]
@@ -298,7 +297,7 @@ function WorkListing() {
               </div>
               <div>
                 <dt>Brands live</dt>
-                <dd>5</dd>
+                <dd>4</dd>
               </div>
             </dl>
           </div>

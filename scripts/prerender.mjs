@@ -32,7 +32,6 @@ const ROUTES = [
   "/terms",
   "/cookies",
   "/work/plaam",
-  "/work/dden",
   "/work/micronano-rnd",
   // Telugu (keep in step with LOCALIZED_PATHS in lib/server/locales.ts)
   "/te",

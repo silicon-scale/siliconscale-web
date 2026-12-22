@@ -7,7 +7,6 @@ import plaamLogo from '@/assets/clients/plaam.webp'
 import lavviLogo from '@/assets/clients/lavvi.webp'
 import siriLogo from '@/assets/clients/siri.webp'
 import workmitraLogo from '@/assets/clients/workmitra.webp'
-import ddenLogo from '@/assets/clients/dden.webp'
 import './home.css'
 import { Money } from '@/context/CurrencyContext'
 
@@ -80,7 +79,6 @@ const BRANDS = [
   { name: 'Lavvi', logo: lavviLogo, href: 'https://www.lavvistore.com/' },
   { name: 'Siri Bridal Bangles', logo: siriLogo, href: 'https://www.siribridalbangles.in/' },
   { name: 'WorkMitra', logo: workmitraLogo, href: 'https://www.workmitra.in/' },
-  { name: 'DDEN', logo: ddenLogo, href: '/work/dden' },
 ]
 
 function useInView<T extends Element>() {
