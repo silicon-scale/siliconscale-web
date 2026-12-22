@@ -262,7 +262,8 @@ export function organizationJsonLd(siteUrl = getSiteUrl()) {
     logo: `${siteUrl}/android-chrome-512x512.png`,
     image: defaultOgImage(siteUrl),
     email: "contact@siliconscale.dev",
-    foundingDate: "2026-05-29",
+    // Started in May 2025; registered with Udyam in May 2026 (shown on /about).
+    foundingDate: "2025-05",
     priceRange: "₹₹",
     founder: [
       {

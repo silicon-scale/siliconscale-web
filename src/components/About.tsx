@@ -103,7 +103,7 @@ const CHAPTERS: Chapter[] = [
     title: 'Learning by building.',
     body: (
       <>
-        Before SiliconScale Tech had a name, we built for people who needed things to work: a website for Parul
+        Before SiliconScale Tech was a registered business, we built for people who needed things to work: a website for Parul
         University’s R&amp;D Cell, a lab booking system, a practice jewellery store to learn checkout end to end. The
         lesson that stuck: people only care whether it works for them.
       </>
@@ -360,8 +360,12 @@ export default function About() {
                 <dd>Pavan Sohith, Founder &amp; CEO, and Mani Jhaneswar, Co‑Founder</dd>
               </div>
               <div>
+                <dt>Founded</dt>
+                <dd>May 2025</dd>
+              </div>
+              <div>
                 <dt>Registered</dt>
-                <dd>As a business in May 2026. MSME (Udyam) registered micro enterprise</dd>
+                <dd>MSME (Udyam) registered micro enterprise since May 2026</dd>
               </div>
               <div>
                 <dt>What it builds</dt>
