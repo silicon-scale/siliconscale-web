@@ -200,7 +200,7 @@ export default function Team() {
               </div>
               <div>
                 <dt>Brands live</dt>
-                <dd>5</dd>
+                <dd>4</dd>
               </div>
             </dl>
             <div className="tm-stack">

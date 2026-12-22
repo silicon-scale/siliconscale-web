@@ -108,7 +108,7 @@ function CaseStudyBody({ p }: { p: Project }) {
   const running = RUNNING[p.id]
   const intro = (p.introBody ?? []).filter((t) => !isPlaceholder(t))
   // Only point onward to other e-commerce case studies.
-  const next = ALL_PROJECTS.filter((x) => x.slug !== p.slug && projectHasCaseStudy(x) && !x.isIndependent && x.id !== 'dden')
+  const next = ALL_PROJECTS.filter((x) => x.slug !== p.slug && projectHasCaseStudy(x) && !x.isIndependent)
   const nextOne = next[0]
 
   useEffect(() => {

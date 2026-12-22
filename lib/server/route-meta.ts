@@ -135,13 +135,6 @@ export const CASE_STUDY_SEO: Record<
     client?: { name: string; url?: string }
   }
 > = {
-  dden: {
-    title: "DDEN: Fashion-Tech Platform Case Study | SiliconScale",
-    description:
-      "How SiliconScale built DDEN from scratch — a LinkedIn-style platform for fashion designers, with three portals and 100MB+ 3D files.",
-    headline: "DDEN — Fashion-Tech Platform",
-    client: { name: "DDEN" },
-  },
   plaam: {
     title: "Plaam: Headless Shopify Case Study | SiliconScale",
     description:

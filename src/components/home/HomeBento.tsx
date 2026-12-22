@@ -7,7 +7,6 @@ import plaamLogo from '@/assets/clients/plaam.webp'
 import lavviLogo from '@/assets/clients/lavvi.webp'
 import siriLogo from '@/assets/clients/siri.webp'
 import workmitraLogo from '@/assets/clients/workmitra.webp'
-import ddenLogo from '@/assets/clients/dden.webp'
 import { CtaButton } from './CtaButton'
 import './home.css'
 import { useMoney } from '@/context/CurrencyContext'
@@ -295,12 +294,12 @@ function WholeThingCard() {
       </div>
       <div className="hb-proof">
         <div className="hb-proof-logos" aria-hidden>
-          {[plaamLogo, lavviLogo, siriLogo, workmitraLogo, ddenLogo].map((src) => (
+          {[plaamLogo, lavviLogo, siriLogo, workmitraLogo].map((src) => (
             <img key={src} src={src} alt="" width={36} height={36} loading="lazy" decoding="async" />
           ))}
         </div>
         <p className="hb-proof-line">
-          Plaam, Lavvi, Siri Bridal Bangles, WorkMitra and DDEN run on what we built.
+          Plaam, Lavvi, Siri Bridal Bangles and WorkMitra run on what we built.
         </p>
       </div>
       <div className="hb-whole-copy">

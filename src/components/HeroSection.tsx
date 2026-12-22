@@ -22,7 +22,6 @@ import siriStore from '@/assets/hero/siri-desktop.webp?responsive'
 import markWhite from '@/assets/siliconscale-mark-white.svg'
 import plaamLogo from '@/assets/clients/plaam.webp'
 import lavviLogo from '@/assets/clients/lavvi.webp'
-import ddenLogo from '@/assets/clients/dden.webp'
 import siriLogo from '@/assets/clients/siri.webp'
 import workmitraLogo from '@/assets/clients/workmitra.webp'
 import { CtaButton } from './home/CtaButton'
@@ -482,7 +481,7 @@ function HeroSectionComponent() {
 
           <div className="mt-10 flex items-center gap-4 sm:gap-5">
             <div className="hs-logos hr-pop" style={{ '--hd': '0.95s' } as CSSProperties} aria-hidden>
-              {[plaamLogo, lavviLogo, siriLogo, workmitraLogo, ddenLogo].map((src, i) => (
+              {[plaamLogo, lavviLogo, siriLogo, workmitraLogo].map((src, i) => (
                 <span
                   key={src}
                   className="hr-logo"
@@ -499,7 +498,7 @@ function HeroSectionComponent() {
               <strong className="block text-[0.98rem] font-semibold tracking-[-0.02em] sm:text-[1.05rem]" style={{ color: '#0B1220' }}>
                 Serving 2,900+ customers
               </strong>
-              Trusted by 5 growing brands
+              Trusted by 4 growing brands
             </p>
           </div>
         </div>
