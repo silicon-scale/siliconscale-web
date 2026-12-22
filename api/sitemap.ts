@@ -55,6 +55,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       "/services/shopify-development": "0.8",
       "/services/headless-shopify": "0.8",
       "/services/store-ops": "0.8",
+      "/services/shopify-developer-nellore": "0.7",
       "/privacy": "0.3",
       "/terms": "0.3",
     }

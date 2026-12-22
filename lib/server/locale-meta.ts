@@ -24,8 +24,8 @@ export const LOCALE_META: Record<Locale, Record<string, { title: string; descrip
       "description": "Shopify చెక్అవుట్, ఇన్వెంటరీ, అడ్మిన్‌పై కస్టమ్ React స్టోర్‌ఫ్రంట్‌లు, UPI, COD, Razorpayతో. మా headless స్టోర్లలో సందర్శకుల్లో 14–17% కొంటున్నారు."
     },
     "/services/store-ops": {
-      "title": "Shopify మెయింటెనెన్స్, Store Ops ప్లాన్లు | SiliconScale",
-      "description": "నెలకు ₹2,999 నుంచి Shopify మెయింటెనెన్స్: హోస్టింగ్, బ్యాకప్‌లు, అప్‌టైమ్ తనిఖీలు, అప్‌డేట్లు, సమస్యల పరిష్కారం, కొత్త ఆఫర్లు, వేగం, SEO నిర్వహణ, నెలవారీ రిపోర్ట్."
+      "title": "భారతదేశంలో Shopify మెయింటెనెన్స్, నెలకు ₹2,999 నుంచి | SiliconScale",
+      "description": "భారతదేశంలో నెలకు ₹2,999 నుంచి Shopify మెయింటెనెన్స్: హోస్టింగ్, బ్యాకప్‌లు, అప్‌టైమ్ తనిఖీలు, అప్‌డేట్లు, సమస్యల పరిష్కారం, కొత్త ఆఫర్లు, వేగం, SEO నిర్వహణ, నెలవారీ రిపోర్ట్."
     },
     "/whatsapp-agent": {
       "title": "WhatsApp ఆర్డరింగ్ ఏజెంట్: లైవ్ డెమో | SiliconScale",

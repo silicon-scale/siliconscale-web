@@ -151,7 +151,7 @@ export const CASE_STUDY_SEO: Record<
 export const CASE_STUDY_SLUGS = Object.keys(CASE_STUDY_SEO)
 
 /** Stable lastmod for static marketing URLs (YYYY-MM-DD). Bump when content materially changes. */
-export const STATIC_SITEMAP_LASTMOD = "2026-12-18"
+export const STATIC_SITEMAP_LASTMOD = "2026-12-22"
 
 /** Founder profile — keep in sync with src/components/Team.tsx and index.html. */
 export const FOUNDER = {
@@ -431,10 +431,12 @@ export function servicePageJsonLd(slug: string, siteUrl = getSiteUrl()): Record<
     description: page.description,
     url: `${siteUrl}${path}`,
     provider: { "@id": organizationId(siteUrl) },
-    areaServed: [
-      { "@type": "Country", name: "India" },
-      { "@type": "Place", name: "Worldwide" },
-    ],
+    areaServed: page.areaServed
+      ? page.areaServed.map((name) => ({ "@type": name === "India" ? "Country" : "Place", name }))
+      : [
+          { "@type": "Country", name: "India" },
+          { "@type": "Place", name: "Worldwide" },
+        ],
   }
   if (page.plans?.length) {
     service.hasOfferCatalog = {
