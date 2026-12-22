@@ -41,6 +41,9 @@ import plaamImage from '@/assets/project-images/plaam.webp?responsive'
 import lavviImage from '@/assets/project-images/lavvi.webp?responsive'
 import siriImage from '@/assets/hero/siri-store.webp?responsive'
 import workmitraImage from '@/assets/project-images/workmitra.webp?responsive'
+import medfarerImage from '@/assets/project-images/medfarer.webp?responsive'
+import medfarerPrices from '@/assets/project-images/medfarer-prices.webp?responsive'
+import medfarerPhone from '@/assets/project-images/medfarer-phone.webp?responsive'
 
 import type { ResponsivePicture } from '@/types/images'
 
@@ -84,6 +87,8 @@ export type Project = {
   isSample?: boolean
   /** Solo / personal builds — not agency client engagements. */
   isIndependent?: boolean
+  /** Built, owned and run by SiliconScale Tech. Never list it as a client. */
+  isOwnProduct?: boolean
   /** When true, listing card links to `/work/:slug` and the case study page is available. */
   caseStudy?: boolean
   gallery: ResponsivePicture[]
@@ -366,6 +371,37 @@ export const PROJECTS: Project[] = [
     challenge: placeholderChallenge('WORKMITRA'),
     solution: placeholderSolution('WORKMITRA'),
     results: placeholderResults('WORKMITRA'),
+  },
+  {
+    id: 'medfarer',
+    slug: 'medfarer',
+    title: 'MedFarer',
+    description:
+      'A medical travel site for patients coming to India for treatment. It shows the whole cost of a trip, with flights, visa and stay, before anyone books. We did the name, the brand, the design and the build.',
+    image: medfarerImage,
+    imageAlt: 'MedFarer homepage: "Know the whole bill before you board." beside a sample trip estimate',
+    link: 'https://medfarer.com',
+    websiteUrl: 'https://medfarer.com',
+    tag: 'Medical Travel Platform',
+    year: '2026',
+    services: 'BRAND · UI/UX · PLATFORM · SEO',
+    statOverlay: { value: 'Live', label: 'Platform' },
+    isOwnProduct: true,
+    gallery: [medfarerImage, medfarerPrices, medfarerPhone],
+    // No case study page yet: leave `caseStudy` unset until these hold a full write-up.
+    challenge: {
+      heading: 'Challenges',
+      body: [
+        'Patients planning treatment abroad usually see a hospital price on its own. Flights, the visa and weeks of recovery are left for them to work out.',
+      ],
+    },
+    solution: {
+      heading: 'Solutions',
+      body: [
+        'We built a trip cost calculator for 18 treatments from 13 departure cities, price ranges for 36 treatments, and a directory of 43 hospitals and clinic networks. It runs on Next.js, with enquiries on Cloudflare Workers and D1.',
+      ],
+    },
+    results: [],
   },
   {
     id: 'axels',

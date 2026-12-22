@@ -161,7 +161,7 @@ export const CASE_STUDY_SEO: Record<
 export const CASE_STUDY_SLUGS = Object.keys(CASE_STUDY_SEO)
 
 /** Stable lastmod for static marketing URLs (YYYY-MM-DD). Bump when content materially changes. */
-export const STATIC_SITEMAP_LASTMOD = "2026-12-22"
+export const STATIC_SITEMAP_LASTMOD = "2026-12-23"
 
 /** Founder profile — keep in sync with src/components/Team.tsx and index.html. */
 export const FOUNDER = {
@@ -369,7 +369,7 @@ export function whatsappAgentServiceJsonLd(siteUrl = getSiteUrl()) {
   }
 }
 
-/** Client stores and platforms shown on /work, in page order. */
+/** Client stores and platforms shown on /work, in page order, then our own product. */
 const WORK_ITEMS: { name: string; description: string; url: string }[] = [
   {
     name: "Plaam",
@@ -390,6 +390,12 @@ const WORK_ITEMS: { name: string; description: string; url: string }[] = [
     name: "WorkMitra",
     description: "Home services booking platform in Kakinada, used by 100+ customers every day.",
     url: "https://www.workmitra.in/",
+  },
+  {
+    name: "MedFarer",
+    description:
+      "Medical travel platform that shows the whole cost of a treatment trip to India. SiliconScale Tech's own product, live since December 2026.",
+    url: "https://medfarer.com/",
   },
 ]
 

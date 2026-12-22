@@ -15,6 +15,7 @@ import lavviLogo from '@/assets/clients/lavvi.webp'
 import siriLogo from '@/assets/clients/siri.webp'
 import workmitraLogo from '@/assets/clients/workmitra.webp'
 import workmitraShot from '@/assets/project-images/workmitra.webp?responsive'
+import medfarerShot from '@/assets/project-images/medfarer-card.webp?responsive'
 
 import { CtaButton } from './CtaButton'
 import { HomeBento } from './HomeBento'
@@ -48,6 +49,8 @@ type WorkItem = {
   video?: { src: string; poster: string }
   to?: string
   href?: string
+  /** Our own product, not a client's. Keep it out of CLIENTS. */
+  own?: boolean
 }
 
 const WORK: WorkItem[] = [
@@ -88,6 +91,15 @@ const WORK: WorkItem[] = [
     stats: [{ value: '100+', label: 'customers every day' }],
     shot: workmitraShot,
     href: 'https://www.workmitra.in/',
+  },
+  {
+    name: 'MedFarer',
+    kind: 'Treatment in India, with the whole trip priced before you book',
+    tags: ['Platform', 'Brand to launch'],
+    note: 'Our own product',
+    shot: medfarerShot,
+    href: 'https://medfarer.com',
+    own: true,
   },
 ]
 
@@ -268,7 +280,7 @@ function WorkCard({ item }: { item: WorkItem }) {
     )
   if (item.href)
     return (
-      <a href={item.href} target="_blank" rel="noopener noreferrer" onClick={track} className={`hm-work-card hm-card ${FOCUS_RING}`} aria-label={`${item.name}, opens the live store`}>
+      <a href={item.href} target="_blank" rel={item.own ? 'noopener' : 'noopener noreferrer'} onClick={track} className={`hm-work-card hm-card ${FOCUS_RING}`} aria-label={item.own ? `${item.name}, opens the live site` : `${item.name}, opens the live store`}>
         {body}
       </a>
     )
