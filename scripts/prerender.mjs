@@ -217,7 +217,11 @@ try {
       await new Promise((r) => setTimeout(r, 500))
       await scrollThrough(fast)
       await new Promise((r) => setTimeout(r, 500))
-      data.content[path] = await fast.evaluate(extract)
+      // Links to pages that exist in English only point straight at the English address.
+      data.content[path] = (await fast.evaluate(extract)).replace(
+        new RegExp(`href="/${code}(/[^"#?]*)`, "g"),
+        (m, inner) => (LOCALIZED_PATHS.includes(inner) ? m : `href="${inner}`),
+      )
       data.meta[path] = await fast.evaluate(() => ({
         title: document.title,
         description: document.querySelector('meta[name="description"]')?.getAttribute("content") ?? "",

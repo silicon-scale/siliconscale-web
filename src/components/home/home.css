@@ -4876,3 +4876,10 @@ html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 6.5rem; scr
 /* Email addresses and phone numbers are typed left to right in every language. */
 [dir='rtl'] input:is([type='email'], [type='tel'], [type='url']) { direction: ltr; text-align: right; }
 [dir='rtl'] input:is([type='email'], [type='tel'], [type='url'])::placeholder { direction: rtl; text-align: right; }
+
+/* Contact form: the small label inside each field sits at the start edge in
+ * either direction, and taller scripts get more room between label and text. */
+[dir='rtl'] .hc-field label { left: auto; right: 1rem; transform-origin: 100% 0; }
+html:is([data-script='telugu'], [data-script='devanagari'], [data-script='tamil'], [data-script='arabic']) .hc-field :is(input, textarea) { padding-top: 1.7rem; }
+html[data-script='nastaliq'] .hc-field label { top: 0.55rem; line-height: 1.6; }
+html[data-script='nastaliq'] .hc-field :is(input, textarea) { padding-top: 2.5rem; line-height: 1.9; }

@@ -15,6 +15,7 @@ import { PerfDebugOverlay } from "./components/PerfDebugOverlay"
 import { LenisProvider, useLenis } from "./providers/LenisProvider"
 import { detectPreferReducedEffects } from "./hooks/usePreferReducedEffects"
 import { useI18n } from "./i18n/I18nContext"
+import { isLocalizedPath } from "../lib/server/locales"
 import { CursorLabel } from "./components/ui/CursorLabel"
 import { LanguageOffer } from "./components/LanguageControls"
 
@@ -137,6 +138,33 @@ function DeferredFooter() {
 
 function AppContent() {
   const location = useLocation()
+  const { locale } = useI18n()
+
+  // The blog, case studies and legal pages exist in English only. From a
+  // translated page they open at their English address with a full page load,
+  // so they are never shown inside another language's layout.
+  useEffect(() => {
+    if (!locale) return
+    const prefix = `/${locale}`
+    const leave = (path: string) => window.location.assign(path)
+    if (!isLocalizedPath(location.pathname)) {
+      leave(location.pathname + location.search + location.hash)
+      return
+    }
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+      if (!a || a.target === '_blank' || a.origin !== window.location.origin) return
+      if (a.pathname !== prefix && !a.pathname.startsWith(`${prefix}/`)) return
+      const inner = a.pathname.slice(prefix.length) || '/'
+      if (isLocalizedPath(inner)) return
+      e.preventDefault()
+      e.stopPropagation()
+      leave(inner + a.search + a.hash)
+    }
+    document.addEventListener('click', onClick, true)
+    return () => document.removeEventListener('click', onClick, true)
+  }, [locale, location.pathname, location.search, location.hash])
   const lenis = useLenis()
   const admin = isAdminPath(location.pathname)
 
