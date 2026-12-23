@@ -5130,6 +5130,13 @@ html[data-script='tamil'] .hp-flow-bar .hp-cta-label { font-size: 0.8em; }
 @media (min-width: 700px) { .es-marks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; } }
 .es-marks figure { display: grid; place-items: center; aspect-ratio: 4 / 3; padding: 2rem; border-radius: 20px; position: relative; box-shadow: 0 0 0 1px rgba(20, 17, 15, 0.06); }
 .es-mark { width: min(46%, 15rem); height: auto; overflow: visible; }
+.es-mark--disc { width: min(34%, 11rem); }
+.es-bands { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); height: clamp(3.5rem, 8vw, 6rem); overflow: hidden; border-radius: 14px; }
+.es-bands i { display: block; }
+.es-chapter > .es-marks + .es-plate, .es-chapter > .es-palette + .es-plate { margin-top: -1rem; }
+@media (min-width: 1024px) { .es-chapter > .es-marks + .es-plate, .es-chapter > .es-palette + .es-plate { margin-top: -2.25rem; } }
+.wk-own + .wk-own { margin-top: 1.5rem; }
+@media (min-width: 1024px) { .wk-own + .wk-own { margin-top: 2.5rem; } }
 .es-marks figcaption { position: absolute; left: 1.25rem; bottom: 1.1rem; font-size: 0.8rem; opacity: 0.72; }
 .es-palette { display: grid; gap: 2rem; }
 .es-swatches h3 { font-size: 0.85rem; font-weight: 600; color: #0b1220; }
