@@ -2,22 +2,25 @@
 import { Marked } from '@/i18n/Marked'
 
 import { memo, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 import { OptimizedImage } from '@/components/OptimizedImage'
 import { CtaButton } from '@/components/home/CtaButton'
 import { FOCUS_RING } from '@/lib/focus'
 import { trackEvent } from '@/utils/analytics'
-import { INDEPENDENT_PROJECTS, PROJECTS, projectHasCaseStudy, type Project } from '@/data/projects'
+import { PROJECTS, projectHasCaseStudy, type Project } from '@/data/projects'
 import plaamCatalogue from '@/assets/case-studies/plaam/2.webp?responsive'
 import plaamProduct from '@/assets/case-studies/plaam/3.webp?responsive'
+import etceteraHome from '@/assets/project-images/etcetera.webp?responsive'
+import etceteraRoom from '@/assets/project-images/etcetera-room.webp?responsive'
+import etceteraPhone from '@/assets/project-images/etcetera-phone.webp?responsive'
 import type { ResponsivePicture } from '@/types/images'
 import '@/components/home/home.css'
 import { Money } from '@/context/CurrencyContext'
 
 /*
  * Work — Plaam as the featured case study, then every live client project
- * with its real numbers and our own product, then the earlier work.
+ * with its real numbers and our own product, then Etcetera, our own store.
  */
 
 /** Only stores whose numbers come from Shopify analytics show stats. */
@@ -234,31 +237,65 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
   )
 }
 
-function EarlierRow({ p }: { p: Project }) {
-  const caseStudy = projectHasCaseStudy(p)
-  const url = host(p.websiteUrl)
-  const label = p.isSample ? 'Practice store' : p.tag
-  const title = p.title === 'RDC' ? 'Parul University R&D Cell' : p.title
-  const inner = (
-    <>
-      <span className="wk-also-name">{title}</span>
-      <span className="wk-also-kind">{label}</span>
-    </>
-  )
+/* ------------------------------------------------------- our own store */
+
+const ETCETERA_URL = 'https://etcetera-store.vercel.app'
+const ETCETERA_PARTS = [
+  'Name, logo and brand kit',
+  '50 pieces across five rooms, with stock kept in Shopify',
+  'Checkout that records every order in Shopify',
+  'Every screen designed, down to sold out, offline and error',
+] as const
+
+function Etcetera() {
+  const [ref, on] = useInView<HTMLElement>()
   return (
-    <li>
-      {caseStudy ? (
-        <Link to={`/work/${p.slug}`} className={`wk-also-item ${FOCUS_RING}`}>
-          {inner}
-        </Link>
-      ) : url ? (
-        <a href={p.websiteUrl} target="_blank" rel="noopener noreferrer" className={`wk-also-item ${FOCUS_RING}`}>
-          {inner}
-        </a>
-      ) : (
-        <span className="wk-also-item">{inner}</span>
-      )}
-    </li>
+    <section ref={ref} id="etcetera" className="wk-own" data-on={on} aria-labelledby="wk-own-t">
+      <div className="wk-own-visual" aria-hidden>
+        <div className="wk-own-stage">
+          <Browser url="Etcetera" className="wk-own-browser">
+            <Shot src={etceteraHome} alt="Etcetera home page, with charms hanging from a brass rail" sizes="(max-width: 1023px) 90vw, 52vw" />
+          </Browser>
+          <div className="wk-own-room">
+            <Shot src={etceteraRoom} alt="Etcetera lockets room on a deep red wall" sizes="(max-width: 1023px) 46vw, 24vw" />
+          </div>
+          <div className="wk-own-phone">
+            <Shot src={etceteraPhone} alt="Etcetera product page on a phone: glass cherries hanging on a green wall" sizes="(max-width: 1023px) 30vw, 14vw" />
+          </div>
+        </div>
+      </div>
+      <div className="wk-own-copy">
+        <p className="hm-kicker">Where stores are going</p>
+        <h2 id="wk-own-t" className="wk-own-title">
+          Etcetera, the store we built for ourselves.
+        </h2>
+        <p className="wk-own-lead">We know how people like to shop, so we built the store we would want to shop in.</p>
+        <p className="wk-own-body">
+          Etcetera is our own concept store for small things: bag charms, phone charms, lockets and keyrings. Every
+          piece hangs like an exhibit in a gallery, and you can pick one up and swing it. It shows how we think
+          online stores should feel, and what we can build for your brand.
+        </p>
+        <ul className="wk-own-parts">
+          {ETCETERA_PARTS.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+        <div className="wk-own-actions">
+          <a
+            href={ETCETERA_URL}
+            target="_blank"
+            rel="noopener"
+            className={`hm-btn hm-btn--ink ${FOCUS_RING}`}
+            onClick={() => trackEvent('work_open', { slug: 'etcetera', from: 'own-store' })}
+          >
+            Visit Etcetera
+          </a>
+          <a href={`${ETCETERA_URL}/brand`} target="_blank" rel="noopener" className={`hm-link ${FOCUS_RING}`}>
+            See its brand kit
+          </a>
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -268,10 +305,13 @@ function WorkListing() {
   const featured = PROJECTS.find((p) => p.id === 'plaam')!
   const ORDER = ['lavvi', 'siri-bridal-bangles', 'workmitra', 'medfarer'] // stores first, our own product last
   const listed = ORDER.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean) as Project[]
-  const earlier = [
-    ...INDEPENDENT_PROJECTS,
-    ...PROJECTS.filter((p) => p.isSample),
-  ]
+
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (!hash) return
+    const t = window.setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' }), 450)
+    return () => window.clearTimeout(t)
+  }, [hash])
 
   return (
     <div className="hm wk" id="work">
@@ -326,24 +366,13 @@ function WorkListing() {
         </div>
       </section>
 
-      {/* ------------------------------------------------------ earlier */}
-      <section className="hm-section !pt-0" aria-labelledby="wk-earlier">
-        <div className="hm-shell">
-          <div className="wk-also">
-            <h2 id="wk-earlier" className="wk-also-title">
-              Also built
-            </h2>
-            <ul className="wk-also-list">
-              {earlier.map((p) => (
-                <EarlierRow key={p.id} p={p} />
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+      {/* ------------------------------------------------- our own store */}
+      <div className="hm-shell">
+        <Etcetera />
+      </div>
 
       {/* ------------------------------------------------------------ CTA */}
-      <section className="hm-section !pt-0" aria-labelledby="wk-cta">
+      <section className="hm-section" aria-labelledby="wk-cta">
         <div className="hm-shell">
           <div className="hm-dark tm-cta">
             <div>
