@@ -142,6 +142,12 @@ export const CASE_STUDY_SEO: Record<
     headline: "PLAAM — Craft & Jewellery Store",
     client: { name: "Plaam", url: "https://www.plaam.in/" },
   },
+  etcetera: {
+    title: "How Etcetera Was Designed: Brand and Headless Shopify Store | SiliconScale",
+    description:
+      "Etcetera is our own concept store. How we chose its name, mark, colours and type, and built it as a headless Shopify store where every piece hangs from a brass rail.",
+    headline: "How Etcetera was designed",
+  },
   "micronano-rnd": {
     title: "Micro-Nano R&D Booking Platform Case Study | SiliconScale",
     description:
@@ -154,7 +160,7 @@ export const CASE_STUDY_SEO: Record<
 export const CASE_STUDY_SLUGS = Object.keys(CASE_STUDY_SEO)
 
 /** Stable lastmod for static marketing URLs (YYYY-MM-DD). Bump when content materially changes. */
-export const STATIC_SITEMAP_LASTMOD = "2026-12-23"
+export const STATIC_SITEMAP_LASTMOD = "2026-12-24"
 
 /** Founder profile — keep in sync with src/components/Team.tsx and index.html. */
 export const FOUNDER = {

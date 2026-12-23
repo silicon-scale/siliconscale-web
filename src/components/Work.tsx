@@ -14,6 +14,11 @@ import plaamProduct from '@/assets/case-studies/plaam/3.webp?responsive'
 import etceteraHome from '@/assets/project-images/etcetera.webp?responsive'
 import etceteraRoom from '@/assets/project-images/etcetera-room.webp?responsive'
 import etceteraPhone from '@/assets/project-images/etcetera-phone.webp?responsive'
+import plateRooms from '@/assets/project-images/etcetera-story/plate-03.webp?responsive'
+import platePhones from '@/assets/project-images/etcetera-story/plate-05.webp?responsive'
+import plateBag from '@/assets/project-images/etcetera-story/plate-06.webp?responsive'
+import plateStates from '@/assets/project-images/etcetera-story/plate-07.webp?responsive'
+import { EtceteraFilm } from '@/components/work/EtceteraFilm'
 import type { ResponsivePicture } from '@/types/images'
 import '@/components/home/home.css'
 import { Money } from '@/context/CurrencyContext'
@@ -246,53 +251,73 @@ const ETCETERA_PARTS = [
   'Checkout that records every order in Shopify',
   'Every screen designed, down to sold out, offline and error',
 ] as const
+const ETCETERA_PLATES = [plateRooms, platePhones, plateBag, plateStates] as const
 
 function Etcetera() {
   const [ref, on] = useInView<HTMLElement>()
   return (
     <section ref={ref} id="etcetera" className="wk-own" data-on={on} aria-labelledby="wk-own-t">
-      <div className="wk-own-visual" aria-hidden>
-        <div className="wk-own-stage">
-          <Browser url="Etcetera" className="wk-own-browser">
-            <Shot src={etceteraHome} alt="Etcetera home page, with charms hanging from a brass rail" sizes="(max-width: 1023px) 90vw, 52vw" />
-          </Browser>
-          <div className="wk-own-room">
-            <Shot src={etceteraRoom} alt="Etcetera lockets room on a deep red wall" sizes="(max-width: 1023px) 46vw, 24vw" />
+      <div className="wk-own-top">
+        <div className="wk-own-visual" aria-hidden>
+          <div className="wk-own-stage">
+            <Browser url="Etcetera" className="wk-own-browser">
+              <Shot src={etceteraHome} alt="Etcetera home page, with charms hanging from a brass rail" sizes="(max-width: 1023px) 90vw, 52vw" />
+            </Browser>
+            <div className="wk-own-room">
+              <Shot src={etceteraRoom} alt="Etcetera lockets room on a deep red wall" sizes="(max-width: 1023px) 46vw, 24vw" />
+            </div>
+            <div className="wk-own-phone">
+              <Shot src={etceteraPhone} alt="Etcetera product page on a phone: glass cherries hanging on a green wall" sizes="(max-width: 1023px) 30vw, 14vw" />
+            </div>
           </div>
-          <div className="wk-own-phone">
-            <Shot src={etceteraPhone} alt="Etcetera product page on a phone: glass cherries hanging on a green wall" sizes="(max-width: 1023px) 30vw, 14vw" />
+        </div>
+        <div className="wk-own-copy">
+          <p className="hm-kicker">Where stores are going</p>
+          <h2 id="wk-own-t" className="wk-own-title">
+            Etcetera, the store we built for ourselves.
+          </h2>
+          <p className="wk-own-lead">We know how people like to shop, so we built the store we would want to shop in.</p>
+          <p className="wk-own-body">
+            Etcetera is our own concept store for small things: bag charms, phone charms, lockets and keyrings. Every
+            piece hangs like an exhibit in a gallery, and you can pick one up and swing it. It shows how we think
+            online stores should feel, and what we can build for your brand.
+          </p>
+          <ul className="wk-own-parts">
+            {ETCETERA_PARTS.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          <div className="wk-own-actions">
+            <a
+              href={ETCETERA_URL}
+              target="_blank"
+              rel="noopener"
+              className={`hm-btn hm-btn--ink ${FOCUS_RING}`}
+              onClick={() => trackEvent('work_open', { slug: 'etcetera', from: 'own-store' })}
+            >
+              Visit Etcetera
+            </a>
+            <Link
+              to="/work/etcetera"
+              className={`hm-link ${FOCUS_RING}`}
+              onClick={() => trackEvent('work_open', { slug: 'etcetera', from: 'own-store-story' })}
+            >
+              How it was designed
+            </Link>
+            <a href={`${ETCETERA_URL}/brand`} target="_blank" rel="noopener" className={`hm-link ${FOCUS_RING}`}>
+              See its brand kit
+            </a>
           </div>
         </div>
       </div>
-      <div className="wk-own-copy">
-        <p className="hm-kicker">Where stores are going</p>
-        <h2 id="wk-own-t" className="wk-own-title">
-          Etcetera, the store we built for ourselves.
-        </h2>
-        <p className="wk-own-lead">We know how people like to shop, so we built the store we would want to shop in.</p>
-        <p className="wk-own-body">
-          Etcetera is our own concept store for small things: bag charms, phone charms, lockets and keyrings. Every
-          piece hangs like an exhibit in a gallery, and you can pick one up and swing it. It shows how we think
-          online stores should feel, and what we can build for your brand.
-        </p>
-        <ul className="wk-own-parts">
-          {ETCETERA_PARTS.map((t) => (
-            <li key={t}>{t}</li>
+      <div className="wk-own-reel">
+        <EtceteraFilm from="work" />
+        <div className="wk-own-plates" aria-hidden>
+          {ETCETERA_PLATES.map((src) => (
+            <Link key={src.img.src} to="/work/etcetera" tabIndex={-1} className="wk-own-plate">
+              <Shot src={src} alt="" sizes="(max-width: 1023px) 46vw, 22vw" />
+            </Link>
           ))}
-        </ul>
-        <div className="wk-own-actions">
-          <a
-            href={ETCETERA_URL}
-            target="_blank"
-            rel="noopener"
-            className={`hm-btn hm-btn--ink ${FOCUS_RING}`}
-            onClick={() => trackEvent('work_open', { slug: 'etcetera', from: 'own-store' })}
-          >
-            Visit Etcetera
-          </a>
-          <a href={`${ETCETERA_URL}/brand`} target="_blank" rel="noopener" className={`hm-link ${FOCUS_RING}`}>
-            See its brand kit
-          </a>
         </div>
       </div>
     </section>
