@@ -41,7 +41,7 @@ function openInVisitorLanguage(): boolean {
       const wanted = localeForLanguageTag(navigator.languages?.[0] ?? navigator.language ?? "");
       target = wanted && wanted !== "en" ? wanted : null;
     }
-    if (!target || !isLocale(target)) return false;
+    if (!target || !isLocale(target) || !isLocalizedPath(path, target)) return false;
     window.location.replace(localePath(target, path) + window.location.search + window.location.hash);
     return true;
   } catch {

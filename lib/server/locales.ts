@@ -58,6 +58,13 @@ export const LOCALIZED_PATHS = [
   "/contact",
 ] as const
 
+/**
+ * Pages translated into the Indian languages only. Their prices are for
+ * businesses in India, so the other languages lead to the English page.
+ */
+export const INDIA_LOCALES = ["te", "hi", "ta"] as const
+export const INDIA_ONLY_PATHS = ["/pricing"] as const
+
 /** Cookie that records a language the visitor chose themselves ("en" included). */
 export const LANG_COOKIE = "ss-lang"
 /** Cookie the edge sets with a language suggested by the visitor's location. */
@@ -77,9 +84,23 @@ export function splitLocale(pathname: string): { locale: Locale | null; path: st
   return { locale: null, path: pathname }
 }
 
-export function isLocalizedPath(path: string): boolean {
+/** The languages a page is translated into; empty when it exists in English only. */
+export function localesForPath(path: string): readonly Locale[] {
   const p = path.length > 1 ? path.replace(/\/+$/, "") : path
-  return (LOCALIZED_PATHS as readonly string[]).includes(p)
+  if ((LOCALIZED_PATHS as readonly string[]).includes(p)) return LOCALES
+  if ((INDIA_ONLY_PATHS as readonly string[]).includes(p)) return INDIA_LOCALES
+  return []
+}
+
+/** Whether to link to a page from the given language: India-only pages are not offered in the other languages. */
+export function isOfferedIn(path: string, locale: Locale | null): boolean {
+  return !locale || !(INDIA_ONLY_PATHS as readonly string[]).includes(path) || isLocalizedPath(path, locale)
+}
+
+/** Whether a page has a translation: in the given language, or in any language when none is given. */
+export function isLocalizedPath(path: string, locale?: Locale | null): boolean {
+  const locales = localesForPath(path)
+  return locale ? locales.includes(locale) : locales.length > 0
 }
 
 export function localePath(locale: Locale | null, path: string): string {
@@ -87,12 +108,12 @@ export function localePath(locale: Locale | null, path: string): string {
   return path === "/" ? `/${locale}` : `/${locale}${path}`
 }
 
-/** <link rel="alternate" hreflang> tags for a page that exists in every language. */
+/** <link rel="alternate" hreflang> tags for a page, one per language it is translated into. */
 export function hreflangTags(path: string, siteUrl: string): string {
   const url = (l: Locale | null) => `${siteUrl}${localePath(l, path) === "/" ? "/" : localePath(l, path)}`
   return [
     `<link rel="alternate" hreflang="en" href="${url(null)}" />`,
-    ...LOCALES.map((l) => `<link rel="alternate" hreflang="${LOCALE_INFO[l].tag}" href="${url(l)}" />`),
+    ...localesForPath(path).map((l) => `<link rel="alternate" hreflang="${LOCALE_INFO[l].tag}" href="${url(l)}" />`),
     `<link rel="alternate" hreflang="x-default" href="${url(null)}" />`,
   ].join("\n    ")
 }

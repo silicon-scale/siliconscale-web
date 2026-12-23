@@ -88,6 +88,13 @@ export const STATIC_ROUTE_SEO: Record<
     ogType: "website",
     ogImagePath: "/og/whatsapp-agent.png",
   },
+  "/pricing": {
+    path: "/pricing",
+    title: "Pricing: Headless Stores, ChatOrder and Store Ops | SiliconScale",
+    description:
+      "Every SiliconScale price on one page: a headless Shopify store for ₹35,000, ChatOrder WhatsApp ordering from ₹999 a month, Store Ops plans and custom software from ₹50,000.",
+    ogType: "website",
+  },
   "/tool-stack": {
     path: "/tool-stack",
     title: "Tool Stack: Shopify, React, Next.js and AI Tools | SiliconScale",

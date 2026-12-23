@@ -132,16 +132,18 @@ export function HomeContact({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' }) {
   const [params] = useSearchParams()
   const Heading = headingAs
 
-  // Links like /contact?plan=growth or /contact?service=ai-agents pre-fill the form.
+  // Links like /contact?plan=growth, /contact?service=ai-agents or /contact?quote=… (from the pricing page) pre-fill the form.
   useEffect(() => {
     const plan = params.get('plan')
     const service = params.get('service')
-    if (!plan && !service) return
+    const quote = (params.get('quote') || '').replace(/[^\p{L}\p{N} ,.&-]/gu, '').slice(0, 160)
+    if (!plan && !service && !quote) return
     setForm((f) => ({
       ...f,
-      projectType: f.projectType || (service && SERVICE_TYPES[service]) || (plan ? 'Something else' : ''),
+      projectType: f.projectType || (service && SERVICE_TYPES[service]) || (quote ? 'Shopify store' : plan ? 'Something else' : ''),
       description:
-        f.description || (plan && PLAN_NAMES[plan] ? `I'm interested in the ${PLAN_NAMES[plan]} Store Ops plan for my store.` : ''),
+        f.description ||
+        (quote ? `I'd like a quote for: ${quote}.` : plan && PLAN_NAMES[plan] ? `I'm interested in the ${PLAN_NAMES[plan]} Store Ops plan for my store.` : ''),
     }))
   }, [params])
   const [submitting, setSubmitting] = useState(false)

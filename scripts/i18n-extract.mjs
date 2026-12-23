@@ -14,7 +14,7 @@ import puppeteer from "puppeteer"
 
 const locale = process.argv[2] ?? "te"
 const BASE = process.env.I18N_BASE ?? "http://127.0.0.1:4321"
-const ROUTES = ["/", "/services", "/services/shopify-development", "/services/headless-shopify", "/services/store-ops", "/whatsapp-agent", "/work", "/about", "/team", "/contact"]
+const ROUTES = ["/", "/services", "/services/shopify-development", "/services/headless-shopify", "/services/store-ops", "/whatsapp-agent", "/work", "/about", "/team", "/contact", "/pricing"]
 
 const browser = await puppeteer.launch({ headless: "new", args: ["--no-sandbox", "--disable-gpu"] })
 const misses = new Set()
