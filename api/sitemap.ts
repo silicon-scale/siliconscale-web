@@ -7,7 +7,7 @@ import {
   STATIC_SITEMAP_LASTMOD,
 } from "../lib/server/route-meta.js"
 import { getSiteUrl } from "../lib/server/site.js"
-import { LOCALES, LOCALIZED_PATHS, localePath } from "../lib/server/locales.js"
+import { INDIA_LOCALES, INDIA_ONLY_PATHS, LOCALES, LOCALIZED_PATHS, localePath } from "../lib/server/locales.js"
 
 function xmlEscape(value: string): string {
   return value
@@ -50,6 +50,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       "/work": "0.8",
       "/blog": "0.8",
       "/team": "0.6",
+      "/pricing": "0.8",
       "/tool-stack": "0.5",
       "/whatsapp-agent": "0.7",
       "/services/shopify-development": "0.8",
@@ -75,6 +76,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     for (const locale of LOCALES) {
       for (const path of LOCALIZED_PATHS) {
         entries.push(urlEntry(`${siteUrl}${localePath(locale, path)}`, STATIC_SITEMAP_LASTMOD, path === "/" ? "0.8" : "0.6"))
+      }
+    }
+
+    // Pages translated into the Indian languages only.
+    for (const locale of INDIA_LOCALES) {
+      for (const path of INDIA_ONLY_PATHS) {
+        entries.push(urlEntry(`${siteUrl}${localePath(locale, path)}`, STATIC_SITEMAP_LASTMOD, "0.6"))
       }
     }
 

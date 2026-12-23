@@ -3,7 +3,6 @@ import { Marked } from '@/i18n/Marked'
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { CtaButton } from '@/components/home/CtaButton'
-import { useMoney } from '@/context/CurrencyContext'
 import { FOCUS_RING } from '@/lib/focus'
 import { trackEvent } from '@/utils/analytics'
 
@@ -11,8 +10,9 @@ import { trackEvent } from '@/utils/analytics'
  * Pricing — every price on one page, and a quote that adds itself up.
  * Pick a build, a ChatOrder plan and a Store Ops plan on the left; the slip on
  * the right shows what is paid once, what is paid each month, and the launch
- * offer when it applies. All amounts are kept in rupees and shown through the
- * visitor's currency.
+ * offer when it applies. These are the prices for businesses in India, so every
+ * amount stays in rupees whatever currency the visitor has chosen; clients
+ * elsewhere are quoted separately.
  */
 
 /* ------------------------------------------------------------ the prices */
@@ -82,7 +82,6 @@ function summary(build: BuildId, chat: ChatId, ops: OpsId) {
 
 /** A number that runs to its new value when the quote changes. */
 function Amount({ value, prefix = '' }: { value: number; prefix?: string }) {
-  const { m } = useMoney()
   const [shown, setShown] = useState(value)
   const from = useRef(value)
   useEffect(() => {
@@ -109,7 +108,7 @@ function Amount({ value, prefix = '' }: { value: number; prefix?: string }) {
   return (
     <span className="qt-num">
       {prefix}
-      {m(rupees(shown))}
+      {rupees(shown)}
     </span>
   )
 }
@@ -149,7 +148,6 @@ function Option({
   line?: string
   children?: ReactNode
 }) {
-  const { m } = useMoney()
   return (
     <label className="qt-option" data-on={checked}>
       <input type="radio" name={name} value={value} checked={checked} onChange={onChange} />
@@ -160,7 +158,7 @@ function Option({
       </span>
       {price ? (
         <span className="qt-option-price">
-          <b>{m(price)}</b>
+          <b>{price}</b>
           {per ? <small>{per}</small> : null}
         </span>
       ) : null}
@@ -177,7 +175,7 @@ const STORE_PARTS = [
 ] as const
 
 const GLANCE = [
-  { label: 'Headless store', amount: STORE, per: 'once' },
+  { label: 'Headless Store', amount: STORE, per: 'once' },
   { label: 'ChatOrder', amount: 999, per: 'a month, from' },
   { label: 'Store Ops', amount: CARE, per: 'a month, from' },
   { label: 'Custom software', amount: 50000, per: 'from' },
@@ -195,7 +193,6 @@ export default function Pricing() {
   const [build, setBuild] = useState<BuildId>('headless')
   const [chat, setChat] = useState<ChatId>('lite')
   const [ops, setOps] = useState<OpsId>('none')
-  const { m } = useMoney()
   const id = useId()
   const q = useMemo(() => quote(build, chat, ops), [build, chat, ops])
   const nothing = q.once.length === 0 && q.monthly.length === 0
@@ -238,13 +235,19 @@ export default function Pricing() {
                 <div key={g.label}>
                   <dt>{g.label}</dt>
                   <dd>
-                    {m(rupees(g.amount))}
+                    {rupees(g.amount)}
                     <small>{g.per}</small>
                   </dd>
                 </div>
               ))}
             </dl>
           </div>
+          <p className="qt-india tm-in" style={{ '--d': '0.26s' } as CSSProperties}>
+            These prices are for businesses in India. Based elsewhere?{' '}
+            <Link to="/contact" className={`hm-link ${FOCUS_RING}`}>
+              Ask us for a quote
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -319,9 +322,7 @@ export default function Pricing() {
               title="No ChatOrder for now"
             />
             <p className="qt-foot" role="note">
-              Setup is {m(rupees(CHAT_SETUP))} once on every plan: your WhatsApp number and Meta account, the Shopify
-              and payment connections, a catalogue PDF in your brand, and test orders before launch. A chat is one
-              customer’s conversation within 24 hours.
+              {`Setup is ${rupees(CHAT_SETUP)} once on every plan: your WhatsApp number and Meta account, the Shopify and payment connections, a catalogue PDF in your brand, and test orders before launch. A chat is one customer’s conversation within 24 hours.`}
             </p>
           </Group>
 
@@ -372,7 +373,7 @@ export default function Pricing() {
                     {q.once.map((l) => (
                       <div key={l.label}>
                         <dt>{l.label}</dt>
-                        <dd>{m(rupees(l.amount))}</dd>
+                        <dd>{rupees(l.amount)}</dd>
                       </div>
                     ))}
                   </dl>
@@ -390,7 +391,7 @@ export default function Pricing() {
                     {q.monthly.map((l) => (
                       <div key={l.label} data-credit={l.amount < 0}>
                         <dt>{l.label}</dt>
-                        <dd>{l.amount < 0 ? `−${m(rupees(-l.amount))}` : m(rupees(l.amount))}</dd>
+                        <dd>{l.amount < 0 ? `−${rupees(-l.amount)}` : rupees(l.amount)}</dd>
                       </div>
                     ))}
                   </dl>
@@ -405,7 +406,7 @@ export default function Pricing() {
                 <span className="qt-tag qt-tag--blue">Launch offer</span>
                 {q.offer ? (
                   ops === 'none' ? (
-                    <p>One month of Store Ops Care is included free, worth {m(rupees(CARE))}.</p>
+                    <p>{`One month of Store Ops Care is included free, worth ${rupees(CARE)}.`}</p>
                   ) : (
                     <p>
                       Your first month is <Amount value={q.firstMonth} />: one month of Store Ops Care is free.
@@ -433,12 +434,12 @@ export default function Pricing() {
           <span className="qt-bar-sums">
             {q.onceTotal > 0 ? (
               <span>
-                <b className="qt-num">{m(rupees(q.onceTotal))}</b> once
+                <b className="qt-num">{rupees(q.onceTotal)}</b> once
               </span>
             ) : null}
             {q.monthlyTotal > 0 ? (
               <span>
-                <b className="qt-num">{m(rupees(q.monthlyTotal))}</b> a month
+                <b className="qt-num">{rupees(q.monthlyTotal)}</b> a month
               </span>
             ) : null}
           </span>
@@ -452,7 +453,7 @@ export default function Pricing() {
           <div>
             <p className="hm-kicker">Custom software</p>
             <h2 id="qt-custom" className="qt-h2">
-              Not a store? From {m(rupees(50000))}.
+              {`Not a store? From ${rupees(50000)}.`}
             </h2>
           </div>
           <div className="qt-custom-copy">

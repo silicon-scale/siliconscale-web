@@ -148,7 +148,7 @@ function AppContent() {
     if (!locale) return
     const prefix = `/${locale}`
     const leave = (path: string) => window.location.assign(path)
-    if (!isLocalizedPath(location.pathname)) {
+    if (!isLocalizedPath(location.pathname, locale)) {
       leave(location.pathname + location.search + location.hash)
       return
     }
@@ -158,7 +158,7 @@ function AppContent() {
       if (!a || a.target === '_blank' || a.origin !== window.location.origin) return
       if (a.pathname !== prefix && !a.pathname.startsWith(`${prefix}/`)) return
       const inner = a.pathname.slice(prefix.length) || '/'
-      if (isLocalizedPath(inner)) return
+      if (isLocalizedPath(inner, locale)) return
       e.preventDefault()
       e.stopPropagation()
       leave(inner + a.search + a.hash)

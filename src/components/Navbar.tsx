@@ -15,6 +15,8 @@ import { useScrollThreshold } from '@/hooks/useScrollThreshold'
 import { MOBILE_BREAKPOINT } from '@/lib/breakpoints'
 import { brandGoldAlpha } from '@/lib/brand'
 import { FOCUS_RING } from '@/lib/focus'
+import { useI18n } from '@/i18n/I18nContext'
+import { isOfferedIn } from '../../lib/server/locales'
 import { NAVBAR_BLUR_RADIUS_PX, setNavbarDebug } from '@/utils/perfDebug'
 
 const MENU_EASE = [0.22, 1, 0.36, 1] as const
@@ -110,7 +112,9 @@ export function Navbar() {
   ]
 
   // Pricing sits in the menu and the footer; the desktop bar has room for five links in the longer languages.
-  const mobileNavLinks = [{ name: 'Home', path: '/' }, ...navLinks, { name: 'Pricing', path: '/pricing' }]
+  // Its prices are for businesses in India, so the link is offered in English and the Indian languages only.
+  const { locale } = useI18n()
+  const mobileNavLinks = [{ name: 'Home', path: '/' }, ...navLinks, { name: 'Pricing', path: '/pricing' }].filter((l) => isOfferedIn(l.path, locale))
 
 
   const closeMobileMenu = useCallback(() => {
