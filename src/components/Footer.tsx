@@ -6,6 +6,8 @@ import { Instagram, Linkedin, Facebook, X as XIcon, Mail } from 'lucide-react'
 
 import { useSectionInView } from '@/hooks/useSectionInView'
 import { FOCUS_RING } from '@/lib/focus'
+import { useI18n } from '@/i18n/I18nContext'
+import { isOfferedIn } from '../../lib/server/locales'
 import { openConsentSettings } from '@/lib/consent'
 import { CurrencySwitcher } from '@/components/CurrencyControls'
 import { LanguageSelect } from '@/components/LanguageControls'
@@ -40,6 +42,7 @@ const COLUMNS: { title: string; links: { to: string; label: string; muted?: bool
     title: 'Quick links',
     links: [
       { to: '/services', label: 'Services' },
+      { to: '/pricing', label: 'Pricing' },
       { to: '/tool-stack', label: 'Tool stack' },
       { to: '/blog', label: 'Blog' },
       { to: '/contact', label: 'Contact' },
@@ -76,6 +79,7 @@ function FooterLink({ to, children, muted }: { to: string; children: ReactNode; 
 function FooterComponent() {
   const footerRef = useRef<HTMLElement>(null)
   useSectionInView(footerRef)
+  const { locale } = useI18n()
 
   const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 
@@ -119,7 +123,7 @@ function FooterComponent() {
               <div key={c.title}>
                 <p className="ft-col-title">{c.title}</p>
                 <ul>
-                  {c.links.map((l) => (
+                  {c.links.filter((l) => isOfferedIn(l.to, locale)).map((l) => (
                     <li key={l.to}>
                       <FooterLink to={l.to} muted={l.muted}>
                         {l.label}

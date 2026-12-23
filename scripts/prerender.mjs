@@ -22,6 +22,7 @@ const ROUTES = [
   "/work",
   "/contact",
   "/team",
+  "/pricing",
   "/tool-stack",
   "/whatsapp-agent",
   "/services/shopify-development",
@@ -50,6 +51,10 @@ const listOf = (name) =>
   JSON.parse(localesSource.match(new RegExp(`export const ${name} = (\\[[\\s\\S]*?\\]) as const`))[1].replace(/,\s*\]/, "]"))
 const ALL_LOCALES = listOf("LOCALES")
 const LOCALIZED_PATHS = listOf("LOCALIZED_PATHS")
+// Pages published in the Indian languages only (pricing): see lib/server/locales.ts.
+const INDIA_LOCALES = listOf("INDIA_LOCALES")
+const INDIA_ONLY_PATHS = listOf("INDIA_ONLY_PATHS")
+const pathsFor = (code) => (INDIA_LOCALES.includes(code) ? [...LOCALIZED_PATHS, ...INDIA_ONLY_PATHS] : LOCALIZED_PATHS)
 const langsArg = process.argv.find((a) => a.startsWith("--langs="))
 const LANGS = langsArg ? langsArg.slice(8).split(",").filter((l) => ALL_LOCALES.includes(l)) : ALL_LOCALES
 const ENGLISH = !langsArg
@@ -208,7 +213,8 @@ try {
       continue
     }
     const data = { meta: {}, content: {} }
-    for (const path of LOCALIZED_PATHS) {
+    const paths = pathsFor(code)
+    for (const path of paths) {
       const route = path === "/" ? `/${code}` : `/${code}${path}`
       const res = await fast.goto(BASE + route, { waitUntil: "networkidle0", timeout: 60000 })
       if (!res || !res.ok()) {
@@ -221,7 +227,7 @@ try {
       // Links to pages that exist in English only point straight at the English address.
       data.content[path] = (await fast.evaluate(extract)).replace(
         new RegExp(`href="/${code}(/[^"#?]*)`, "g"),
-        (m, inner) => (LOCALIZED_PATHS.includes(inner) ? m : `href="${inner}`),
+        (m, inner) => (paths.includes(inner) ? m : `href="${inner}`),
       )
       data.meta[path] = await fast.evaluate(() => ({
         title: document.title,

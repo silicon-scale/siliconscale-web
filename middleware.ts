@@ -236,7 +236,7 @@ function languageRedirect(request: Request, url: URL, pathname: string): Respons
     const wanted = primary ? localeForLanguageTag(primary) : null
     target = wanted && wanted !== "en" ? wanted : null
   }
-  if (!target) return null
+  if (!target || !isLocalizedPath(pathname, target)) return null
   return new Response(null, {
     status: 302,
     headers: {
@@ -254,14 +254,14 @@ function languageHint(request: Request, pathname: string): Record<string, string
     request.headers.get("x-vercel-ip-country"),
     request.headers.get("x-vercel-ip-country-region"),
   )
-  if (!hint || readCookie(request, SUGGEST_COOKIE) === hint) return {}
+  if (!hint || !isLocalizedPath(pathname, hint) || readCookie(request, SUGGEST_COOKIE) === hint) return {}
   return {
     "Set-Cookie": `${SUGGEST_COOKIE}=${hint}; Path=/; Max-Age=86400; SameSite=Lax; Secure`,
     "Cache-Control": "private, no-store",
   }
 }
 
-/** Language alternates for pages that exist in every language. */
+/** Language alternates for pages that have translations. */
 function withHreflang(html: string, path: string): string {
   if (!isLocalizedPath(path)) return html
   return html.replace("</head>", `  ${hreflangTags(path, getSiteUrl())}\n  </head>`)
@@ -327,7 +327,7 @@ export default async function middleware(request: Request): Promise<Response> {
     // Another language: /te/… Pages without a translation go to their English address.
     const { locale, path: basePath } = splitLocale(pathname)
     if (locale) {
-      if (!isLocalizedPath(basePath)) {
+      if (!isLocalizedPath(basePath, locale)) {
         return Response.redirect(new URL(basePath + url.search, request.url).toString(), 302)
       }
       return localizedPage(request, locale, basePath)

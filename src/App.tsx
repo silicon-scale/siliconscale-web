@@ -34,6 +34,7 @@ const TermsOfService = lazy(() => import("./components/TermsOfService"))
 const ServicesPage = lazy(() => import("./components/ServicesPage"))
 const ToolStack = lazy(() => import("./components/ToolStack"))
 const WhatsAppAgentPage = lazy(() => import("./components/agent/WhatsAppAgentPage"))
+const Pricing = lazy(() => import("./components/Pricing"))
 const ServiceLandingPage = lazy(() => import("./components/ServiceLandingPage"))
 const NotFound = lazy(() => import("./pages/NotFound"))
 const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"))
@@ -148,7 +149,7 @@ function AppContent() {
     if (!locale) return
     const prefix = `/${locale}`
     const leave = (path: string) => window.location.assign(path)
-    if (!isLocalizedPath(location.pathname)) {
+    if (!isLocalizedPath(location.pathname, locale)) {
       leave(location.pathname + location.search + location.hash)
       return
     }
@@ -158,7 +159,7 @@ function AppContent() {
       if (!a || a.target === '_blank' || a.origin !== window.location.origin) return
       if (a.pathname !== prefix && !a.pathname.startsWith(`${prefix}/`)) return
       const inner = a.pathname.slice(prefix.length) || '/'
-      if (isLocalizedPath(inner)) return
+      if (isLocalizedPath(inner, locale)) return
       e.preventDefault()
       e.stopPropagation()
       leave(inner + a.search + a.hash)
@@ -322,6 +323,14 @@ function AppContent() {
                 element={
                   <LazyRoute>
                     <WhatsAppAgentPage />
+                  </LazyRoute>
+                }
+              />
+              <Route
+                path="/pricing"
+                element={
+                  <LazyRoute>
+                    <Pricing />
                   </LazyRoute>
                 }
               />

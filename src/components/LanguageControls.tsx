@@ -41,10 +41,9 @@ function useLanguageOptions() {
     typeof window === "undefined"
       ? "/"
       : splitLocale(window.location.pathname).path;
-  const target = isLocalizedPath(here) ? here : "/";
   const options: { code: Code; href: string }[] = [
     { code: "en", href: here },
-    ...LOCALES.map((l) => ({ code: l as Code, href: localePath(l, target) })),
+    ...LOCALES.map((l) => ({ code: l as Code, href: localePath(l, isLocalizedPath(here, l) ? here : "/") })),
   ];
   return { current: (locale ?? "en") as Code, options };
 }
@@ -221,7 +220,7 @@ export function LanguageOffer() {
     const hint = readCookie(SUGGEST_COOKIE);
     if (!hint || !isLocale(hint)) return;
     const path = splitLocale(window.location.pathname).path;
-    if (!isLocalizedPath(path)) return;
+    if (!isLocalizedPath(path, hint)) return;
     let live = true;
     let timer = 0;
     void import("@/i18n/prompts.json").then((mod) => {

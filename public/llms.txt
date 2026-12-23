@@ -18,6 +18,7 @@ Key facts:
 - [Shopify development](https://siliconscale.dev/services/shopify-development): Shopify and headless Shopify stores for Indian brands, with UPI, cash on delivery and Razorpay.
 - [Headless Shopify development](https://siliconscale.dev/services/headless-shopify): Custom React storefronts on Shopify's checkout, inventory and admin.
 - [Store Ops plans](https://siliconscale.dev/services/store-ops): Monthly plans for live stores: Care ₹2,999, Growth ₹5,499, Partner ₹7,499 a month.
+- [Pricing](https://siliconscale.dev/pricing): Prices for businesses in India. Headless Shopify store ₹35,000 once; ChatOrder setup ₹5,999 once, then ₹999, ₹2,499 or ₹4,999 a month; Store Ops from ₹2,999 a month; custom software from ₹50,000. Clients outside India are quoted separately.
 - [Shopify developer in Nellore](https://siliconscale.dev/services/shopify-developer-nellore): Shopify stores for businesses in Nellore, Andhra Pradesh and Telangana.
 - [WhatsApp ordering agent](https://siliconscale.dev/whatsapp-agent): An AI agent that takes orders in WhatsApp chat and records them in Shopify, with a live demo.
 - [Custom platforms](https://siliconscale.dev/services#development): Booking systems, marketplaces, admin dashboards and internal tools.

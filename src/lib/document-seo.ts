@@ -4,7 +4,7 @@ import {
 } from "@/data/seo-routes"
 import { resolveCaseStudySeo, resolveStaticPageSeo } from "../../lib/server/route-meta"
 import { blogPostJsonLd } from "../../lib/server/post-schema"
-import { LOCALES, LOCALE_INFO, isLocalizedPath, localePath, type Locale } from "../../lib/server/locales"
+import { LOCALE_INFO, isLocalizedPath, localePath, localesForPath, type Locale } from "../../lib/server/locales"
 
 const SITE_URL = "https://siliconscale.dev"
 const DEFAULT_OG = `${SITE_URL}/og/siliconscale.png`
@@ -91,14 +91,14 @@ function syncHreflang(path: string | null): void {
     document.head.appendChild(link)
   }
   add("en", null)
-  LOCALES.forEach((l) => add(LOCALE_INFO[l].tag, l))
+  localesForPath(path).forEach((l) => add(LOCALE_INFO[l].tag, l))
   add("x-default", null)
 }
 
 function applyPageMeta(source: PageSeoMeta): void {
   const translated = isLocalizedPath(source.canonicalPath)
   const meta: PageSeoMeta =
-    seoLocale && translated
+    seoLocale && isLocalizedPath(source.canonicalPath, seoLocale)
       ? {
           ...source,
           title: seoTranslate(source.title),
