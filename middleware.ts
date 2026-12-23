@@ -369,7 +369,7 @@ export default async function middleware(request: Request): Promise<Response> {
     if (workMatch) {
       const slug = decodeURIComponent(workMatch[1])
       // Retired case study: send old links to the work page.
-      if (slug === "dden") return Response.redirect(new URL("/work", request.url).toString(), 301)
+      if (slug === "dden" || slug === "axels" || slug === "rdc") return Response.redirect(new URL("/work", request.url).toString(), 301)
       const meta = resolveCaseStudySeo(slug)
       if (!meta) return notFound(request)
       const shell = await loadShellHtml(request)

@@ -13,6 +13,8 @@ import siriShot from '@/assets/hero/siri-desktop-full.webp?responsive'
 import workmitraShot from '@/assets/project-images/workmitra.webp?responsive'
 import lavviShot from '@/assets/project-images/lavvi.webp?responsive'
 import medfarerShot from '@/assets/project-images/medfarer.webp?responsive'
+import labShot from '@/assets/project-images/mnrdc.webp?responsive'
+import etceteraShot from '@/assets/project-images/etcetera.webp?responsive'
 import pavanCut from '@/assets/team/pavan.webp'
 import maniCut from '@/assets/team/mani.webp'
 import { CtaButton } from '@/components/home/CtaButton'
@@ -20,8 +22,9 @@ import '@/components/home/home.css'
 import { Money } from '@/context/CurrencyContext'
 
 /*
- * About — who we are first, then the story told through what we actually shipped.
- * A progress rail fills as you read; each chapter reveals with its proof.
+ * About — who we are first, then the story from the research lab to the stores,
+ * told through what was actually shipped. A progress rail fills as you read;
+ * each chapter reveals with its proof.
  */
 
 type Chapter = {
@@ -29,6 +32,7 @@ type Chapter = {
   title: string
   body: ReactNode
   visual: ReactNode
+  more?: { to: string; label: string }
 }
 
 function Shot({ src, url, alt }: { src: ResponsivePicture; url: string; alt: string }) {
@@ -68,6 +72,31 @@ function Trio() {
   )
 }
 
+function Lab() {
+  return (
+    <div className="ab-lab">
+      <Shot src={labShot} url="Micro-Nano R&D Center" alt="Micro-Nano Research and Development Center website, with its Resource Booking button" />
+      <div className="ab-lab-stat">
+        <b>Zero</b>
+        <small>double bookings</small>
+      </div>
+    </div>
+  )
+}
+
+function Own() {
+  return (
+    <div className="ab-own">
+      <div className="ab-own-item">
+        <Shot src={medfarerShot} url="medfarer.com" alt="MedFarer website" />
+      </div>
+      <div className="ab-own-item">
+        <Shot src={etceteraShot} url="Etcetera" alt="Etcetera home page, with charms hanging from a brass rail" />
+      </div>
+    </div>
+  )
+}
+
 function Next() {
   return (
     <div className="ab-next">
@@ -81,13 +110,27 @@ function Next() {
 
 const CHAPTERS: Chapter[] = [
   {
+    when: 'At university',
+    title: 'A lab that could never double-book.',
+    body: (
+      <>
+        As an intern at Parul University, our founder Pavan Sohith built the booking, payment and invoicing
+        system for the Micro-Nano R&amp;D Center, where the lab equipment is worth more than <Money>₹6.7 crore</Money>.
+        He set up the server, wrote the booking rules and rebuilt the admin screens himself. One rule mattered
+        most: a slot could be booked only once.
+      </>
+    ),
+    visual: <Lab />,
+    more: { to: '/work/micronano-rnd', label: 'Read how it was built' },
+  },
+  {
     when: 'May 2025 – May 2026',
     title: 'The first store.',
     body: (
       <>
-        We started in May 2025. A year later we registered SiliconScale Tech as a business, became a Shopify
-        Partner and shipped our first headless store. Plaam went live selling jewellery-making materials, and
-        kept going.
+        We started SiliconScale Tech in May 2025 to build for shops with the same care. A year later we
+        registered the business, became a Shopify Partner and shipped our first headless store. Plaam went
+        live selling jewellery-making materials, and kept going.
       </>
     ),
     visual: <Shot src={plaamShot} url="plaam.in" alt="Plaam storefront" />,
@@ -106,15 +149,16 @@ const CHAPTERS: Chapter[] = [
   },
   {
     when: 'December 2026',
-    title: 'A product of our own.',
+    title: 'Then we built for ourselves.',
     body: (
       <>
-        MedFarer is ours, from the name to the code: a medical travel site that shows patients the whole cost
-        of treatment in India before they book. We built it the way we build for clients, and we run it
-        ourselves.
+        MedFarer is our own product: a medical travel site that shows patients the whole cost of treatment
+        in India before they book. Etcetera is our own store: fifty small pieces hung like a gallery, built
+        to show how we think shopping online should feel. We run both ourselves.
       </>
     ),
-    visual: <Shot src={medfarerShot} url="medfarer.com" alt="MedFarer website" />,
+    visual: <Own />,
+    more: { to: '/work#etcetera', label: 'See Etcetera' },
   },
   {
     when: 'Now',
@@ -173,6 +217,11 @@ function ChapterBlock({ c, i }: { c: Chapter; i: number }) {
         </p>
         <h3 className="ab-ch-title">{c.title}</h3>
         <p className="ab-ch-body">{c.body}</p>
+        {c.more ? (
+          <Link to={c.more.to} className={`hm-link ab-ch-more ${FOCUS_RING}`}>
+            {c.more.label}
+          </Link>
+        ) : null}
       </div>
       <div className="ab-ch-visual">{c.visual}</div>
     </li>
@@ -214,12 +263,13 @@ export default function About() {
         <div className="hm-shell">
           <p className="hm-kicker tm-in">About</p>
           <h1 id="ab-heading" className="ab-title tm-in" style={{ '--d': '0.08s' } as CSSProperties}>
-            <Marked>{'The studio behind stores [[that sell.]]'}</Marked>
+            <Marked>{'From a research lab to stores [[that sell.]]'}</Marked>
           </h1>
           <div className="ab-hero-row tm-in" style={{ '--d': '0.18s' } as CSSProperties}>
             <p className="hm-lede">
               SiliconScale Tech builds the stores, platforms and automations that businesses run on, and
-              looks after them once they are live. The people you talk to are the people who build it.
+              looks after them once they are live. It grew out of a booking system for a university lab,
+              and the people you talk to are still the people who build it.
             </p>
             <dl className="ab-hero-stats">
               <div>
@@ -274,8 +324,16 @@ export default function About() {
           <div className="ab-story-head">
             <p className="hm-kicker">Our story</p>
             <h2 id="ab-story-heading" className="hm-h2 mt-5">
-              Four chapters, all shipped.
+              It began in a research lab.
             </h2>
+            <p className="ab-thesis">
+              <span>A lab cannot lend one instrument to two people at the same hour.</span>{' '}
+              <span>A store cannot sell its last piece twice.</span>
+            </p>
+            <p className="hm-lede ab-thesis-note">
+              We learned the first rule before we built for the second. Everything since has been the same
+              job: software that keeps its promises when real people and real money depend on it.
+            </p>
           </div>
           <div className="ab-story-grid">
             <div className="ab-rail" aria-hidden>
@@ -346,6 +404,14 @@ export default function About() {
                 <dd>May 2025</dd>
               </div>
               <div>
+                <dt>Where it started</dt>
+                <dd>
+                  <Link to="/work/micronano-rnd" className={FOCUS_RING}>
+                    A lab equipment booking system for Parul University’s Micro-Nano R&amp;D Center
+                  </Link>
+                </dd>
+              </div>
+              <div>
                 <dt>Registered</dt>
                 <dd>MSME (Udyam) registered micro enterprise since May 2026</dd>
               </div>
@@ -369,9 +435,11 @@ export default function About() {
                 </dd>
               </div>
               <div>
-                <dt>Our own product</dt>
+                <dt>Our own work</dt>
                 <dd>
                   <a href="https://medfarer.com" target="_blank" rel="noopener" className={FOCUS_RING}>MedFarer</a>, a medical travel platform
+                  <br />
+                  <a href="https://etcetera-store.vercel.app" target="_blank" rel="noopener" className={FOCUS_RING}>Etcetera</a>, our concept store
                 </dd>
               </div>
               <div>
@@ -394,7 +462,7 @@ export default function About() {
         <div className="hm-shell">
           <div className="hm-dark tm-cta">
             <div>
-              <p className="hm-kicker">Chapter five</p>
+              <p className="hm-kicker">The next chapter</p>
               <h2 id="ab-cta" className="tm-cta-title">
                 Your store could be the next one in this story.
               </h2>

@@ -29,8 +29,6 @@ import plaam9 from '@/assets/case-studies/plaam/9.webp?responsive'
 // 
 
 import mnrdcImage from '@/assets/project-images/mnrdc.webp?responsive'
-import rdcImage from '@/assets/project-images/rdc.webp?responsive'
-import axelsImage from '@/assets/project-images/axels.webp?responsive'
 import plaamImage from '@/assets/project-images/plaam.webp?responsive'
 import lavviImage from '@/assets/project-images/lavvi.webp?responsive'
 import siriImage from '@/assets/hero/siri-store.webp?responsive'
@@ -334,27 +332,6 @@ export const PROJECTS: Project[] = [
     },
     results: [],
   },
-  {
-    id: 'axels',
-    slug: 'axels',
-    title: 'AXELS',
-    description:
-      'A practice jewellery store we built on our own time to learn catalogues, product pages and checkout end to end. Not a client project.',
-    image: axelsImage,
-    imageAlt: 'AXELS practice jewellery store home page',
-    link: 'https://axels-beta.vercel.app/',
-    websiteUrl: 'https://axels-beta.vercel.app/',
-    tag: 'Sample Project — Not a Client Engagement',
-    year: '2024',
-    services: 'PRODUCT · DESIGN · DEVELOPMENT',
-    tagline: 'Practice work that sharpened our process.',
-    isSample: true,
-    stat: '+95%',
-    gallery: galleryFrom(axelsImage),
-    challenge: placeholderChallenge('AXELS'),
-    solution: placeholderSolution('AXELS'),
-    results: placeholderResults('AXELS'),
-  },
 ]
 
 export const INDEPENDENT_PROJECTS: Project[] = [
@@ -424,27 +401,6 @@ export const INDEPENDENT_PROJECTS: Project[] = [
       },
     ],
     resultsHeading: 'Built to run in production',
-  },
-  {
-    id: 'rdc',
-    slug: 'rdc',
-    title: 'RDC',
-    description:
-      'Research and Development Center fostering innovation and technological advancement.',
-    image: rdcImage,
-    imageAlt: 'RDC research website homepage',
-    link: 'https://rdc.paruluniversity.ac.in/',
-    websiteUrl: 'https://rdc.paruluniversity.ac.in/',
-    tag: 'Research Website',
-    year: '2023',
-    services: 'STRATEGY · DESIGN · DEVELOPMENT',
-    tagline: 'From Research to Real-World Impact',
-    isIndependent: true,
-    stat: '+74%',
-    gallery: galleryFrom(rdcImage),
-    challenge: placeholderChallenge('RDC'),
-    solution: placeholderSolution('RDC'),
-    results: placeholderResults('RDC'),
   },
 ]
 
