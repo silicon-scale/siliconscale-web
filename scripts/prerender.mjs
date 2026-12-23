@@ -33,6 +33,7 @@ const ROUTES = [
   "/terms",
   "/cookies",
   "/work/plaam",
+  "/work/etcetera",
   "/work/micronano-rnd",
 ]
 const OUT = "lib/server/prerender-content.ts"

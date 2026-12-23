@@ -39,6 +39,7 @@ Key facts:
 - [Plaam case study](https://siliconscale.dev/work/plaam): From WhatsApp orders to a headless Shopify store for craft and jewellery-making materials.
 - [MedFarer](https://medfarer.com): SiliconScale Tech's own medical travel platform, taken from name and brand to launch. Trip cost calculator, treatment prices and a hospital directory.
 - [Etcetera](https://etcetera-store.vercel.app): SiliconScale Tech's own concept store, from name, logo and brand kit to a 50-piece headless Shopify storefront.
+- [How Etcetera was designed](https://siliconscale.dev/work/etcetera): The design decisions behind Etcetera in order: the name, the mark, colour, type, the hanging rail, phone layout and what runs behind the store, with a 24-second film.
 - [Micro-Nano R&D booking platform](https://siliconscale.dev/work/micronano-rnd): The lab equipment booking system where the studio's story starts.
 
 ## Company
