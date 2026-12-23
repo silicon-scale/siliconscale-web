@@ -40,6 +40,7 @@ const COLUMNS: { title: string; links: { to: string; label: string; muted?: bool
     title: 'Quick links',
     links: [
       { to: '/services', label: 'Services' },
+      { to: '/pricing', label: 'Pricing' },
       { to: '/tool-stack', label: 'Tool stack' },
       { to: '/blog', label: 'Blog' },
       { to: '/contact', label: 'Contact' },

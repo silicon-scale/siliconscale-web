@@ -33,6 +33,7 @@ const TermsOfService = lazy(() => import("./components/TermsOfService"))
 const ServicesPage = lazy(() => import("./components/ServicesPage"))
 const ToolStack = lazy(() => import("./components/ToolStack"))
 const WhatsAppAgentPage = lazy(() => import("./components/agent/WhatsAppAgentPage"))
+const Pricing = lazy(() => import("./components/Pricing"))
 const ServiceLandingPage = lazy(() => import("./components/ServiceLandingPage"))
 const NotFound = lazy(() => import("./pages/NotFound"))
 const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"))
@@ -313,6 +314,14 @@ function AppContent() {
                 element={
                   <LazyRoute>
                     <WhatsAppAgentPage />
+                  </LazyRoute>
+                }
+              />
+              <Route
+                path="/pricing"
+                element={
+                  <LazyRoute>
+                    <Pricing />
                   </LazyRoute>
                 }
               />

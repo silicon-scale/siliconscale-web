@@ -109,7 +109,8 @@ export function Navbar() {
     { name: 'Services', path: '/services' },
   ]
 
-  const mobileNavLinks = [{ name: 'Home', path: '/' }, ...navLinks]
+  // Pricing sits in the menu and the footer; the desktop bar has room for five links in the longer languages.
+  const mobileNavLinks = [{ name: 'Home', path: '/' }, ...navLinks, { name: 'Pricing', path: '/pricing' }]
 
 
   const closeMobileMenu = useCallback(() => {
