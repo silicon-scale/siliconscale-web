@@ -149,6 +149,12 @@ export const CASE_STUDY_SEO: Record<
     headline: "PLAAM — Craft & Jewellery Store",
     client: { name: "Plaam", url: "https://www.plaam.in/" },
   },
+  medfarer: {
+    title: "How MedFarer Was Designed: Name, Mark and Medical Travel Platform | SiliconScale",
+    description:
+      "MedFarer is our own product for patients travelling to India for treatment. How we chose its name, drew its mark and built an estimate that shows the whole bill.",
+    headline: "How MedFarer was designed",
+  },
   etcetera: {
     title: "How Etcetera Was Designed: Brand and Headless Shopify Store | SiliconScale",
     description:

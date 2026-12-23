@@ -18,10 +18,16 @@ import plateRooms from '@/assets/project-images/etcetera-story/plate-03.webp?res
 import platePhones from '@/assets/project-images/etcetera-story/plate-05.webp?responsive'
 import plateBag from '@/assets/project-images/etcetera-story/plate-06.webp?responsive'
 import plateStates from '@/assets/project-images/etcetera-story/plate-07.webp?responsive'
-import { EtceteraFilm } from '@/components/work/EtceteraFilm'
+import { ETCETERA_FILM, MEDFARER_FILM, ProjectFilm } from '@/components/work/ProjectFilm'
+import mfStamps from '@/assets/project-images/medfarer-story/stamps.webp?responsive'
+import mfEstimate from '@/assets/project-images/medfarer-story/estimate.webp?responsive'
+import mfPrices from '@/assets/project-images/medfarer-story/prices.webp?responsive'
+import mfLogo from '@/assets/project-images/medfarer-story/logo.webp?responsive'
 import type { ResponsivePicture } from '@/types/images'
 import '@/components/home/home.css'
 import { Money } from '@/context/CurrencyContext'
+
+const MEDFARER_PROJECT = PROJECTS.find((p) => p.id === 'medfarer')!
 
 /*
  * Work — Plaam as the featured case study, then every live client project
@@ -244,77 +250,142 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
 
 /* ------------------------------------------------------- our own store */
 
-const ETCETERA_URL = 'https://etcetera-store.vercel.app'
-const ETCETERA_PARTS = [
-  'Name, logo and brand kit',
-  '50 pieces across five rooms, with stock kept in Shopify',
-  'Checkout that records every order in Shopify',
-  'Every screen designed, down to sold out, offline and error',
-] as const
-const ETCETERA_PLATES = [plateRooms, platePhones, plateBag, plateStates] as const
+type OwnProject = {
+  id: string
+  url: string
+  /** Label in the browser frame of the picture. */
+  frame: string
+  kicker: string
+  title: string
+  lead: string
+  body: string
+  parts: readonly string[]
+  visit: string
+  brandKit: string
+  /** Wall colour behind the three screens. */
+  wall: string
+  shots: { home: ResponsivePicture; homeAlt: string; side: ResponsivePicture; sideAlt: string; phone: ResponsivePicture; phoneAlt: string }
+  film: { film: string; src: string; poster: string; label: string }
+  plates: readonly ResponsivePicture[]
+}
 
-function Etcetera() {
+const ETCETERA: OwnProject = {
+  id: 'etcetera',
+  url: 'https://etcetera-store.vercel.app',
+  frame: 'Etcetera',
+  kicker: 'Where stores are going',
+  title: 'Etcetera, the store we built for ourselves.',
+  lead: 'We know how people like to shop, so we built the store we would want to shop in.',
+  body: 'Etcetera is our own concept store for small things: bag charms, phone charms, lockets and keyrings. Every piece hangs like an exhibit in a gallery, and you can pick one up and swing it. It shows how we think online stores should feel, and what we can build for your brand.',
+  parts: [
+    'Name, logo and brand kit',
+    '50 pieces across five rooms, with stock kept in Shopify',
+    'Checkout that records every order in Shopify',
+    'Every screen designed, down to sold out, offline and error',
+  ],
+  visit: 'Visit Etcetera',
+  brandKit: 'https://etcetera-store.vercel.app/brand',
+  wall: '#ede7dc',
+  shots: {
+    home: etceteraHome,
+    homeAlt: 'Etcetera home page, with charms hanging from a brass rail',
+    side: etceteraRoom,
+    sideAlt: 'Etcetera lockets room on a deep red wall',
+    phone: etceteraPhone,
+    phoneAlt: 'Etcetera product page on a phone: glass cherries hanging on a green wall',
+  },
+  film: ETCETERA_FILM,
+  plates: [plateRooms, platePhones, plateBag, plateStates],
+}
+
+const MEDFARER: OwnProject = {
+  id: 'medfarer',
+  url: 'https://medfarer.com',
+  frame: 'medfarer.com',
+  kicker: 'Our own product',
+  title: 'MedFarer, the product we built for ourselves.',
+  lead: 'Treatment abroad is usually priced one bill at a time. We built the site that shows the whole trip.',
+  body: MEDFARER_PROJECT.description,
+  parts: [
+    'Name, logo and brand kit',
+    'Trip estimates with flights, visas and stay',
+    'Price ranges for 36 treatments',
+    'A directory of hospitals, city by city',
+  ],
+  visit: 'Visit MedFarer',
+  brandKit: 'https://medfarer.com/brand',
+  wall: '#ffe4d6',
+  shots: {
+    home: MEDFARER_PROJECT.image,
+    homeAlt: MEDFARER_PROJECT.imageAlt,
+    side: MEDFARER_PROJECT.gallery[1],
+    sideAlt: '',
+    phone: MEDFARER_PROJECT.gallery[2],
+    phoneAlt: '',
+  },
+  film: MEDFARER_FILM,
+  plates: [mfStamps, mfEstimate, mfPrices, mfLogo],
+}
+
+function OwnProjectSection({ p }: { p: OwnProject }) {
   const [ref, on] = useInView<HTMLElement>()
+  const titleId = `wk-own-${p.id}`
   return (
-    <section ref={ref} id="etcetera" className="wk-own" data-on={on} aria-labelledby="wk-own-t">
+    <section ref={ref} id={p.id} className="wk-own" data-on={on} aria-labelledby={titleId}>
       <div className="wk-own-top">
-        <div className="wk-own-visual" aria-hidden>
+        <div className="wk-own-visual" aria-hidden style={{ background: p.wall }}>
           <div className="wk-own-stage">
-            <Browser url="Etcetera" className="wk-own-browser">
-              <Shot src={etceteraHome} alt="Etcetera home page, with charms hanging from a brass rail" sizes="(max-width: 1023px) 90vw, 52vw" />
+            <Browser url={p.frame} className="wk-own-browser">
+              <Shot src={p.shots.home} alt={p.shots.homeAlt} sizes="(max-width: 1023px) 90vw, 52vw" />
             </Browser>
             <div className="wk-own-room">
-              <Shot src={etceteraRoom} alt="Etcetera lockets room on a deep red wall" sizes="(max-width: 1023px) 46vw, 24vw" />
+              <Shot src={p.shots.side} alt={p.shots.sideAlt} sizes="(max-width: 1023px) 46vw, 24vw" />
             </div>
             <div className="wk-own-phone">
-              <Shot src={etceteraPhone} alt="Etcetera product page on a phone: glass cherries hanging on a green wall" sizes="(max-width: 1023px) 30vw, 14vw" />
+              <Shot src={p.shots.phone} alt={p.shots.phoneAlt} sizes="(max-width: 1023px) 30vw, 14vw" />
             </div>
           </div>
         </div>
         <div className="wk-own-copy">
-          <p className="hm-kicker">Where stores are going</p>
-          <h2 id="wk-own-t" className="wk-own-title">
-            Etcetera, the store we built for ourselves.
+          <p className="hm-kicker">{p.kicker}</p>
+          <h2 id={titleId} className="wk-own-title">
+            {p.title}
           </h2>
-          <p className="wk-own-lead">We know how people like to shop, so we built the store we would want to shop in.</p>
-          <p className="wk-own-body">
-            Etcetera is our own concept store for small things: bag charms, phone charms, lockets and keyrings. Every
-            piece hangs like an exhibit in a gallery, and you can pick one up and swing it. It shows how we think
-            online stores should feel, and what we can build for your brand.
-          </p>
+          <p className="wk-own-lead">{p.lead}</p>
+          <p className="wk-own-body">{p.body}</p>
           <ul className="wk-own-parts">
-            {ETCETERA_PARTS.map((t) => (
+            {p.parts.map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>
           <div className="wk-own-actions">
             <a
-              href={ETCETERA_URL}
+              href={p.url}
               target="_blank"
               rel="noopener"
               className={`hm-btn hm-btn--ink ${FOCUS_RING}`}
-              onClick={() => trackEvent('work_open', { slug: 'etcetera', from: 'own-store' })}
+              onClick={() => trackEvent('work_open', { slug: p.id, from: 'own-store' })}
             >
-              Visit Etcetera
+              {p.visit}
             </a>
             <Link
-              to="/work/etcetera"
+              to={`/work/${p.id}`}
               className={`hm-link ${FOCUS_RING}`}
-              onClick={() => trackEvent('work_open', { slug: 'etcetera', from: 'own-store-story' })}
+              onClick={() => trackEvent('work_open', { slug: p.id, from: 'own-store-story' })}
             >
               How it was designed
             </Link>
-            <a href={`${ETCETERA_URL}/brand`} target="_blank" rel="noopener" className={`hm-link ${FOCUS_RING}`}>
+            <a href={p.brandKit} target="_blank" rel="noopener" className={`hm-link ${FOCUS_RING}`}>
               See its brand kit
             </a>
           </div>
         </div>
       </div>
       <div className="wk-own-reel">
-        <EtceteraFilm from="work" />
+        <ProjectFilm {...p.film} from="work" />
         <div className="wk-own-plates" aria-hidden>
-          {ETCETERA_PLATES.map((src) => (
-            <Link key={src.img.src} to="/work/etcetera" tabIndex={-1} className="wk-own-plate">
+          {p.plates.map((src) => (
+            <Link key={src.img.src} to={`/work/${p.id}`} tabIndex={-1} className="wk-own-plate">
               <Shot src={src} alt="" sizes="(max-width: 1023px) 46vw, 22vw" />
             </Link>
           ))}
@@ -328,7 +399,7 @@ function Etcetera() {
 
 function WorkListing() {
   const featured = PROJECTS.find((p) => p.id === 'plaam')!
-  const ORDER = ['lavvi', 'siri-bridal-bangles', 'workmitra', 'medfarer'] // stores first, our own product last
+  const ORDER = ['lavvi', 'siri-bridal-bangles', 'workmitra'] // client work; our own product and store have their own sections below
   const listed = ORDER.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean) as Project[]
 
   const { hash } = useLocation()
@@ -393,7 +464,8 @@ function WorkListing() {
 
       {/* ------------------------------------------------- our own store */}
       <div className="hm-shell">
-        <Etcetera />
+        <OwnProjectSection p={MEDFARER} />
+        <OwnProjectSection p={ETCETERA} />
       </div>
 
       {/* ------------------------------------------------------------ CTA */}

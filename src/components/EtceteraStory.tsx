@@ -1,11 +1,11 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 
-import { OptimizedImage } from '@/components/OptimizedImage'
 import { CtaButton } from '@/components/home/CtaButton'
-import { EtceteraFilm } from '@/components/work/EtceteraFilm'
+import { ETCETERA_FILM, ProjectFilm } from '@/components/work/ProjectFilm'
+import { Chapter, Plate, Swatches } from '@/components/work/StoryParts'
 import { ETCETERA_MARK } from '@/data/etcetera-mark'
 import { Marked } from '@/i18n/Marked'
 import { FOCUS_RING } from '@/lib/focus'
@@ -18,7 +18,6 @@ import platePhones from '@/assets/project-images/etcetera-story/plate-05.webp?re
 import plateBag from '@/assets/project-images/etcetera-story/plate-06.webp?responsive'
 import plateStates from '@/assets/project-images/etcetera-story/plate-07.webp?responsive'
 import plateKit from '@/assets/project-images/etcetera-story/plate-08.webp?responsive'
-import type { ResponsivePicture } from '@/types/images'
 import '@/components/home/home.css'
 
 /*
@@ -52,50 +51,6 @@ const REAL = [
   { part: 'Payments', how: 'Razorpay in test mode, so no real money moves' },
 ] as const
 
-function useInView<T extends Element>() {
-  const ref = useRef<T>(null)
-  const [on, setOn] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setOn(true)
-          io.disconnect()
-        }
-      },
-      { rootMargin: '0px 0px -10% 0px' },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-  return [ref, on] as const
-}
-
-function Chapter({ id, title, children, media }: { id: string; title: string; children: ReactNode; media?: ReactNode }) {
-  const [ref, on] = useInView<HTMLElement>()
-  return (
-    <section ref={ref} className="es-chapter cs-reveal" data-on={on} aria-labelledby={id}>
-      <div className="es-chapter-head">
-        <h2 id={id} className="es-h2">
-          {title}
-        </h2>
-        <div className="es-prose">{children}</div>
-      </div>
-      {media}
-    </section>
-  )
-}
-
-function Plate({ src, alt, eager = false }: { src: ResponsivePicture; alt: string; eager?: boolean }) {
-  return (
-    <figure className="es-plate">
-      <OptimizedImage src={src} alt={alt} fill loading={eager ? 'eager' : 'lazy'} decoding="async" sizes="(max-width: 1279px) 94vw, 1200px" />
-    </figure>
-  )
-}
-
 function Mark({ ring }: { ring: string }) {
   const m = ETCETERA_MARK
   return (
@@ -103,24 +58,6 @@ function Mark({ ring }: { ring: string }) {
       <path d={m.d} fill="currentColor" />
       <circle cx={m.ring.cx} cy={m.ring.cy} r={m.ring.r} fill="none" stroke={ring} strokeWidth={m.ring.strokeWidth} />
     </svg>
-  )
-}
-
-function Swatches({ label, items }: { label: string; items: readonly { name: string; hex: string; use: string }[] }) {
-  return (
-    <div className="es-swatches">
-      <h3>{label}</h3>
-      <ul>
-        {items.map((c) => (
-          <li key={c.hex}>
-            <i style={{ background: c.hex }} />
-            <b>{c.name}</b>
-            <code>{c.hex}</code>
-            <span>{c.use}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
   )
 }
 
@@ -187,7 +124,7 @@ export default function EtceteraStory() {
             </dl>
           </div>
           <figure className="es-hero-film tm-in" style={{ '--d': '0.34s' } as CSSProperties}>
-            <EtceteraFilm from="story" />
+            <ProjectFilm {...ETCETERA_FILM} from="story" />
             <figcaption>The store in 24 seconds.</figcaption>
           </figure>
         </div>

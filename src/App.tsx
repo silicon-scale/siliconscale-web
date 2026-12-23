@@ -26,6 +26,7 @@ const About = lazy(() => import("./components/About"))
 const Work = lazy(() => import("./components/Work"))
 const WorkCaseStudy = lazy(() => import("./components/WorkCaseStudy"))
 const EtceteraStory = lazy(() => import("./components/EtceteraStory"))
+const MedFarerStory = lazy(() => import("./components/MedFarerStory"))
 const Team = lazy(() => import("./components/Team"))
 const Contact = lazy(() => import("./components/Contact"))
 const PrivacyPolicy = lazy(() => import("./components/PrivacyPolicy"))
@@ -243,6 +244,14 @@ function AppContent() {
                 element={
                   <LazyRoute>
                     <Work />
+                  </LazyRoute>
+                }
+              />
+              <Route
+                path="/work/medfarer"
+                element={
+                  <LazyRoute>
+                    <MedFarerStory />
                   </LazyRoute>
                 }
               />
