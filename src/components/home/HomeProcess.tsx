@@ -272,23 +272,80 @@ export function HomeProcess() {
   }, [pinned])
 
   // Phones and tablets: the page scrolls natively and the step crossing a line a little
-  // below mid-screen becomes the current one. No scroll listener, no pinning.
+  // below mid-screen becomes the current one.
+  //
+  // Everything here is measured against a screen height that is read once and then held.
+  // Some phone browsers resize the page every time their address bar slides away or comes
+  // back, which happens constantly while scrolling. Sized in live viewport units, the steps
+  // changed height under the reader's thumb and the "current step" line moved with them, so
+  // the canvas flicked back and forth between two stages. Held still, none of that can happen.
+  const sectionRef = useRef<HTMLElement>(null)
   const flowRef = useRef<HTMLOListElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (pinned) return
+    const sec = sectionRef.current
     const list = flowRef.current
-    if (!list || typeof IntersectionObserver === 'undefined') return
-    const items = Array.from(list.children)
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setStage(items.indexOf(entry.target))
-        }
-      },
-      { rootMargin: '-68% 0px -32% 0px' },
-    )
-    items.forEach((el) => io.observe(el))
+    if (!sec || !list) return
+    const items = Array.from(list.children) as HTMLElement[]
+    if (!items.length) return
+
+    // The small viewport (bars showing) where the browser knows it, the window otherwise.
+    const probe = document.createElement('div')
+    probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none'
+    sec.appendChild(probe)
+    const read = () => probe.offsetHeight || document.documentElement.clientHeight || window.innerHeight
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
+    let width = window.innerWidth
+    let height = read()
+    const publish = () => {
+      sec.style.setProperty('--hp-vhu', `${(height / 100).toFixed(3)}px`)
+      sec.dataset.h = height <= 620 ? 'short' : height <= 700 ? 'mid' : 'tall'
+    }
+    publish()
+
+    // The current step only changes once the line is clearly inside another step, so a
+    // thumb resting on a boundary cannot make the canvas flip between two stages.
+    const SLACK = 24
+    let current = 0
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const line = height * 0.68
+      const box = items[current].getBoundingClientRect()
+      let next = current
+      if (line > box.bottom + SLACK) {
+        while (next < items.length - 1 && line > items[next].getBoundingClientRect().bottom) next++
+      } else if (line < box.top - SLACK) {
+        while (next > 0 && line < items[next].getBoundingClientRect().top) next--
+      }
+      if (next !== current) {
+        current = next
+        setStage(next)
+      }
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    const onResize = () => {
+      const w = window.innerWidth
+      const h = read()
+      if (w !== width || finePointer.matches) {
+        // a rotated phone or a resized window: measure again
+        width = w
+        height = h
+        publish()
+      } else if (h < height && height - h <= 140) {
+        // the browser's bars came back and the page is a little shorter: settle on that once
+        height = h
+        publish()
+      }
+      // anything else is the address bar sliding away or the keyboard opening: keep still
+      onScroll()
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onResize)
 
     // Each step is sized to fill the screen under the stuck canvas, so the canvas's
     // real height is published to CSS and kept current as the screen changes.
@@ -296,12 +353,18 @@ export function HomeProcess() {
     const flow = list.parentElement
     let ro: ResizeObserver | undefined
     if (stageEl && flow && typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(() => flow.style.setProperty('--hp-stage-h', `${Math.round(stageEl.offsetHeight)}px`))
+      ro = new ResizeObserver(() => {
+        flow.style.setProperty('--hp-stage-h', `${Math.round(stageEl.offsetHeight)}px`)
+        onScroll()
+      })
       ro.observe(stageEl)
     }
     return () => {
-      io.disconnect()
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onResize)
       ro?.disconnect()
+      probe.remove()
     }
   }, [pinned])
 
@@ -331,7 +394,7 @@ export function HomeProcess() {
 
   if (!pinned) {
     return (
-      <section aria-labelledby="hp-heading" className="hp hp--flow hm-section">
+      <section ref={sectionRef} aria-labelledby="hp-heading" className="hp hp--flow hm-section">
         <div className="hm-shell">
           {head}
           <div className="hp-flow">
