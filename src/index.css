@@ -457,18 +457,34 @@ html {
   }
 }
 
-/* Mobile optimizations for video */
-@media (max-width: 768px) {
-  html, body {
-    overflow-x: clip !important;
+/*
+ * Phones and tablets: stop the page scrolling sideways without clipping anything that
+ * holds a stuck element. In WebKit (every iPhone and iPad browser) position: sticky is
+ * placed a pixel or two wrong on each frame when an ancestor has overflow-x: clip, which
+ * shows as the stuck element shaking while you scroll (WebKit bug 247130). So below the
+ * desktop layout the sideways clip sits on the root, where it becomes the viewport's own,
+ * and body stays unclipped.
+ */
+@media (max-width: 1023.98px) {
+  html {
+    overflow-x: hidden;
     width: 100%;
     max-width: 100%;
   }
-  
-  /* Force all sections to stay within viewport without breaking sticky */
+  body {
+    overflow-x: visible;
+  }
+}
+
+/* Mobile optimizations for video */
+@media (max-width: 768px) {
+  /* Sections keep their own sideways clip, except the one with a stuck canvas. */
   section {
     max-width: 100%;
     overflow-x: clip;
+  }
+  section.hp--flow {
+    overflow-x: visible;
   }
   
   /* Ensure containers don't exceed viewport */

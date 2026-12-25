@@ -4772,7 +4772,9 @@ html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 6.5rem; scr
 .hp-flow-bar .hp-cta-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .hp-flow-bar .hp-cta-tile { width: 2.15rem; height: 2.15rem; }
 .hp-flow-bar .hp-cta-arrow { margin-right: 0.35rem; }
-.hp-flow-steps { display: grid; }
+/* one column that can never grow past the screen: a long word wraps instead of pushing the step wider */
+.hp-flow-steps { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hp-flow-step .hp-stage-title { overflow-wrap: anywhere; }
 .hp-flow-step {
   display: flex;
   flex-direction: column;
