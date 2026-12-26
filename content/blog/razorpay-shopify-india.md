@@ -25,7 +25,7 @@ Two fees apply to each online payment:
 
 On a ₹1,000 order on Shopify Basic, that is ₹23.60 to Razorpay (including GST) and ₹20 to Shopify: about ₹43.60, before GST on Shopify's fee. Razorpay charges no setup fee and no yearly fee on its standard plan.
 
-<figure><img src="/blog/razorpay-shopify-india/fees-plans.webp" alt="Bar chart of fees on a ₹1,000 online order: ₹43.60 on Shopify Basic, ₹33.60 on Grow and ₹29.60 on Advanced. Razorpay’s ₹23.60 is the same on every plan." width="1600" height="815" loading="lazy" decoding="async"><figcaption>Fees on a ₹1,000 online order by Shopify plan, before GST on Shopify’s fee.</figcaption></figure>
+<figure><picture><source media="(max-width: 767px)" srcset="/blog/razorpay-shopify-india/fees-plans-m.webp" width="1200" height="1749"><img src="/blog/razorpay-shopify-india/fees-plans.webp" alt="Bar chart of fees on a ₹1,000 online order: ₹43.60 on Shopify Basic, ₹33.60 on Grow and ₹29.60 on Advanced. Razorpay’s ₹23.60 is the same on every plan." width="1600" height="815" loading="lazy" decoding="async"></picture><figcaption>Fees on a ₹1,000 online order by Shopify plan, before GST on Shopify’s fee.</figcaption></figure>
 
 New Razorpay accounts activated from 1 July 2026 get a welcome offer: no platform fee on eligible domestic payments for 90 days or the first ₹5 lakh of sales, whichever comes first. GST still applies. For the full cost of running a store, see [Shopify pricing in India](/blog/shopify-store-cost-india).
 
@@ -47,7 +47,7 @@ Many Indian buyers still choose cash on delivery, especially on a first order. S
 ## The checks we run before launch
 
 
-<figure><img src="/blog/razorpay-shopify-india/checklist.webp" alt="The six checks before launch: test each payment method, fail one on purpose, check the order in Shopify, refund a test order, read the confirmations, go live with one real order." width="1600" height="684" loading="lazy" decoding="async"><figcaption>The six checks, in order.</figcaption></figure>
+<figure><picture><source media="(max-width: 767px)" srcset="/blog/razorpay-shopify-india/checklist-m.webp" width="1200" height="2103"><img src="/blog/razorpay-shopify-india/checklist.webp" alt="The six checks before launch: test each payment method, fail one on purpose, check the order in Shopify, refund a test order, read the confirmations, go live with one real order." width="1600" height="684" loading="lazy" decoding="async"></picture><figcaption>The six checks, in order.</figcaption></figure>
 
 1. **A test payment** for each method you will accept: UPI, a card and netbanking, in test mode.
 2. **A failed payment.** Cancel one on purpose and check the customer lands back on the checkout, not a dead end.

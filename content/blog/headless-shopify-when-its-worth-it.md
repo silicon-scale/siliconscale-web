@@ -27,7 +27,7 @@ That sounds like a technical detail. In practice it decides how your store looks
 | Who can make changes | Your team, in the theme editor | Mostly a developer |
 
 
-<figure><img src="/blog/headless-shopify-when-its-worth-it/architecture.webp" alt="Diagram comparing a Shopify theme and a headless storefront. Both run on Shopify for checkout, inventory, orders and admin; headless replaces only the pages with a custom React storefront." width="1600" height="1004" loading="lazy" decoding="async"><figcaption>Both setups keep Shopify for checkout, inventory, orders and admin.</figcaption></figure>
+<figure><picture><source media="(max-width: 767px)" srcset="/blog/headless-shopify-when-its-worth-it/architecture-m.webp" width="1200" height="2898"><img src="/blog/headless-shopify-when-its-worth-it/architecture.webp" alt="Diagram comparing a Shopify theme and a headless storefront. Both run on Shopify for checkout, inventory, orders and admin; headless replaces only the pages with a custom React storefront." width="1600" height="1004" loading="lazy" decoding="async"></picture><figcaption>Both setups keep Shopify for checkout, inventory, orders and admin.</figcaption></figure>
 
 The checkout and admin rows matter most. Going headless does not mean giving up Shopify's checkout or making your team learn new software.
 
@@ -40,7 +40,7 @@ Since launch in May 2026: ₹12.8 lakh+ in sales, 1,315 orders, and about 17% of
 **Lavvi**, another headless store for jewellery-making materials, went live in August 2026: ₹5.3 lakh+ in sales, 491 orders, and about 14% of visitors buy.
 
 
-<figure><img src="/blog/headless-shopify-when-its-worth-it/stores.webp" alt="Screenshots of three headless stores we built: Plaam, Lavvi and Siri Bridal Bangles, with their results." width="1600" height="1004" loading="lazy" decoding="async"><figcaption>Three headless storefronts we built and run.</figcaption></figure>
+<figure><picture><source media="(max-width: 767px)" srcset="/blog/headless-shopify-when-its-worth-it/stores-m.webp" width="1200" height="3354"><img src="/blog/headless-shopify-when-its-worth-it/stores.webp" alt="Screenshots of three headless stores we built: Plaam, Lavvi and Siri Bridal Bangles, with their results." width="1600" height="1004" loading="lazy" decoding="async"></picture><figcaption>Three headless storefronts we built and run.</figcaption></figure>
 
 A typical online store converts 1–3% of visitors. To be fair to themes: Plaam already had loyal customers ordering on WhatsApp, and returning buyers convert well on any store. The storefront did not create that demand. What it did was give those customers a fast place to browse and pay without waiting for a reply.
 

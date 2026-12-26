@@ -16,7 +16,7 @@ A lot of Indian shoppers would rather send a WhatsApp message than browse a webs
 
 Here is what happens in a conversation, step by step.
 
-<figure><img src="/blog/whatsapp-ordering-agent-shopify/agent-flow.webp" alt="Flow diagram: customer messages on WhatsApp, the agent picks the next step, checks Shopify, sends a Razorpay link, and the paid order is created in Shopify. The store team can take over any chat." width="1600" height="815" loading="lazy" decoding="async"><figcaption>Behind one conversation: WhatsApp, Shopify, Razorpay and the order.</figcaption></figure>
+<figure><picture><source media="(max-width: 767px)" srcset="/blog/whatsapp-ordering-agent-shopify/agent-flow-m.webp" width="1200" height="2532"><img src="/blog/whatsapp-ordering-agent-shopify/agent-flow.webp" alt="Flow diagram: customer messages on WhatsApp, the agent picks the next step, checks Shopify, sends a Razorpay link, and the paid order is created in Shopify. The store team can take over any chat." width="1600" height="815" loading="lazy" decoding="async"></picture><figcaption>Behind one conversation: WhatsApp, Shopify, Razorpay and the order.</figcaption></figure>
 
 ## 1. The customer says hi and gets the catalogue
 

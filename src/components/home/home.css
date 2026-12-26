@@ -3538,6 +3538,9 @@ a.sp-proof-a:hover { transform: translateX(4px); box-shadow: 0 0 0 1px #8fabd4; 
 .bp-prose pre code { padding: 0; background: none; color: inherit; }
 .bp-prose img { border-radius: 18px; box-shadow: 0 0 0 1px rgba(11, 18, 32, 0.06); }
 .bp-prose figure { margin-block: 2.4em; }
+.bp-prose figure picture { display: block; }
+/* Phones get a figure redrawn for a narrow column; keep it from growing past its drawn size. */
+@media (max-width: 767px) { .bp-prose figure picture img { max-width: 26rem; margin-inline: auto; } }
 .bp-prose figure img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 0 0 1px rgba(11, 18, 32, 0.06), 0 40px 70px -50px rgba(11, 18, 32, 0.45); }
 @media (min-width: 1280px) { .bp-prose figure { margin-inline: -3rem; } }
 .bp-prose figcaption { display: flex; gap: 0.6rem; align-items: baseline; margin-top: 0.9rem; font-size: 0.86rem; line-height: 1.5; color: #626c7a; }
