@@ -77,7 +77,7 @@ Shopify offers Hydrogen, its own React framework for headless stores, with hosti
 4. How will search engines see the pages? (Each page should load real text, a title and a description without waiting for JavaScript.)
 5. What happens if we stop working with the agency? The code and accounts should be yours.
 
-If you are weighing a theme against headless for your store, [tell us what you sell](/contact). We will tell you which we would build and why, even if the answer is a theme. See how we build [headless Shopify stores](/services/headless-shopify), and for the full cost picture, see [Shopify pricing in India](/blog/shopify-store-cost-india).
+If you are weighing a theme against headless for your store, [tell us what you sell](/contact). We will tell you which we would build and why, even if the answer is a theme. See how we build [headless Shopify stores](/services/headless-shopify), and for every cost line by line, see [Headless Shopify pricing in India](/blog/headless-shopify-pricing-india). For a theme store, see [Shopify pricing in India](/blog/shopify-store-cost-india).
 
 ## Common questions
 
@@ -87,7 +87,7 @@ Yes. Shopify still runs the checkout, payments, inventory, orders and the admin.
 
 ### Is headless Shopify more expensive than a theme?
 
-The build costs more. The Shopify plan and payment fees are the same as for a theme store, and the frontend needs its own hosting: Plaam spends ₹2,999 a month on hosting and infrastructure.
+The build costs more. The Shopify plan and payment fees are the same as for a theme store, and the frontend needs its own hosting: Plaam spends ₹2,999 a month on hosting and infrastructure. Our build starts at ₹35,000; the sums are in [Headless Shopify pricing in India](/blog/headless-shopify-pricing-india).
 
 ### Do Shopify apps work on a headless store?
 

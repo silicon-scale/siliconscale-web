@@ -24,7 +24,8 @@ export type ServicePage = {
   /** A question people search, answered in two sentences straight under the hero. */
   answer?: { q: string; a: string }
   /** A small table of what things cost, in rupees. Use only published figures. */
-  costs?: { heading: string; rows: { item: string; cost: string }[]; note?: string }
+  /** `costAbroad` is shown in place of `cost` on the language versions for visitors outside India. */
+  costs?: { heading: string; rows: { item: string; cost: string; costAbroad?: string }[]; note?: string }
   /** Places named in the Service schema when the page is about one area. Defaults to India and worldwide. */
   areaServed?: string[]
   includesHeading: string
@@ -158,7 +159,11 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
         { item: "Payment fees", cost: "About 4.4% of online sales on Basic" },
         { item: "Hosting for the storefront", cost: "Plaam spends ₹2,999 a month on hosting and infrastructure" },
         { item: "Upkeep, if you want us to run it", cost: "Store Ops plans start at ₹2,999 a month and include hosting" },
-        { item: "The build", cost: "Quoted against a written scope" },
+        {
+          item: "The build",
+          cost: "From ₹35,000 for eleven pages, Shopify setup included",
+          costAbroad: "Quoted against a written scope",
+        },
       ],
       note: "The plan and payment fees are the same as for a theme store. Prices checked in December 2026.",
     },
@@ -230,6 +235,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       },
     ],
     related: [
+      { label: "Headless Shopify pricing in India", to: "/blog/headless-shopify-pricing-india" },
       { label: "Headless Shopify: when it is worth it", to: "/blog/headless-shopify-when-its-worth-it" },
       { label: "Plaam case study", to: "/work/plaam" },
       { label: "What a Shopify store costs in India", to: "/blog/shopify-store-cost-india" },

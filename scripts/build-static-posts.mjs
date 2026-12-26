@@ -5,6 +5,9 @@
  * Posts written in the admin editor still come from the database; both lists
  * are merged wherever published posts are read.
  *
+ * It also writes src/data/latest-guides.json, the three newest posts shown on
+ * the home page.
+ *
  * Run after adding or editing a post:  npm run posts
  *
  * Front matter (simple `key: value` lines; tags as [a, b]):
@@ -14,6 +17,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 
 const DIR = "content/blog"
 const OUT = "lib/server/static-posts.ts"
+const LATEST = "src/data/latest-guides.json"
 
 function parse(file) {
   const raw = readFileSync(`${DIR}/${file}`, "utf8")
@@ -92,3 +96,16 @@ export function mergePublished<T extends { slug: string; published_at: string | 
 `
 writeFileSync(OUT, out)
 console.log(`wrote ${OUT}: ${posts.length} posts`)
+
+// The three newest posts, for the guides block on the home page. Kept small and
+// separate so the home page links to them without loading every post's text.
+const latest = posts.slice(0, 3).map((p) => ({
+  slug: p.slug,
+  title: p.title,
+  excerpt: p.excerpt,
+  cover: p.cover_image_url,
+  tag: p.tags[1] ?? p.tags[0] ?? null,
+  minutes: p.reading_time_minutes,
+}))
+writeFileSync(LATEST, JSON.stringify(latest, null, 2) + "\n")
+console.log(`wrote ${LATEST}: ${latest.length} posts`)
