@@ -3544,11 +3544,43 @@ a.sp-proof-a:hover { transform: translateX(4px); box-shadow: 0 0 0 1px #8fabd4; 
 .bp-prose figcaption::before { content: ''; flex: none; width: 0.6rem; height: 0.42rem; border-radius: 0.1rem; background: #8fabd4; transform: skewX(-14deg) translateY(-0.05rem); }
 .bp-prose hr { border: 0; height: 1px; background: #d9dfe7; margin-block: 2.5em; }
 .bp-prose .bp-table { overflow-x: auto; background: #ffffff; border-radius: 18px; box-shadow: 0 0 0 1px #d9dfe7; }
-.bp-prose table { width: 100%; min-width: 32rem; border-collapse: collapse; font-size: 0.92rem; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.bp-prose table { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.55; font-variant-numeric: tabular-nums; }
+@media (min-width: 48rem) { .bp-prose table { min-width: 32rem; } }
 .bp-prose th, .bp-prose td { padding: 0.8rem 1rem; border-bottom: 1px solid #e3e8ef; text-align: left; vertical-align: top; }
 .bp-prose th { font-weight: 600; font-size: 0.82rem; color: #4b5563; background: #f4f6f9; }
 .bp-prose tbody tr:last-child td { border-bottom: 0; }
 .bp-prose td strong { color: #0b1220; }
+
+/* Phones first: a table of three or more columns is read one row at a time. The first cell
+   is the row's title; each other cell shows its column heading as a label (BlogPost.tsx adds it). */
+@media (max-width: 47.99rem) {
+  .bp-prose .bp-table--stack { overflow: hidden; }
+  .bp-prose .bp-table--stack table,
+  .bp-prose .bp-table--stack tbody,
+  .bp-prose .bp-table--stack tr,
+  .bp-prose .bp-table--stack td { display: block; }
+  .bp-prose .bp-table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bp-prose .bp-table--stack tr { padding: 1.05rem 1.1rem 0.7rem; border-bottom: 1px solid #d9dfe7; }
+  .bp-prose .bp-table--stack tbody tr:last-child { border-bottom: 0; }
+  .bp-prose .bp-table--stack td { padding: 0; border: 0; overflow-wrap: anywhere; }
+  .bp-prose .bp-table--stack td:first-child { padding-bottom: 0.6rem; font-size: 1.02rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.02em; color: #0b1220; }
+  .bp-prose .bp-table--stack td:first-child:empty { display: none; }
+  /* The label sits in the cell's left padding, so links and bold text in the value stay in one flow. */
+  /* The label floats in the cell's left padding: the cell grows with whichever is taller, and
+     links or bold text in the value stay in one flow. */
+  .bp-prose .bp-table--stack { --bp-label: 7.5rem; }
+  .bp-prose .bp-table--stack td:not(:first-child) { display: flow-root; padding: 0.5rem 0 0.5rem calc(var(--bp-label) + 1rem); border-top: 1px solid #eef1f5; color: #0b1220; }
+  .bp-prose .bp-table--stack td:not(:first-child)::before { content: attr(data-label); float: left; width: var(--bp-label); margin: 0.12rem 0 0 calc(-1 * (var(--bp-label) + 1rem)); font-size: 0.8rem; line-height: 1.5; color: #626c7a; }
+  .bp-prose .bp-table--tall td:not(:first-child) { padding-left: 0; }
+  .bp-prose .bp-table--tall td:not(:first-child)::before { float: none; display: block; width: auto; margin: 0 0 0.15rem; }
+}
+/* Large phones and small tablets have room for a wider label. */
+@media (min-width: 30rem) and (max-width: 47.99rem) { .bp-prose .bp-table--stack { --bp-label: 11rem; } }
+/* The narrowest phones have no room for a label beside the value. */
+@media (max-width: 22.49rem) {
+  .bp-prose .bp-table--stack td:not(:first-child) { padding-left: 0; }
+  .bp-prose .bp-table--stack td:not(:first-child)::before { float: none; display: block; width: auto; margin: 0 0 0.15rem; }
+}
 
 .bp-end { margin-top: 3.5rem; padding: 1.75rem; border-radius: 24px; background: #ffffff; box-shadow: 0 0 0 1px rgba(11, 18, 32, 0.05); }
 .bp-end-mark { display: flex; gap: 0.2rem; }

@@ -4,14 +4,24 @@ import { normalizeMarkdownContent } from "./normalize-markdown.js"
 import type { Post, PostInput, PostStatus, PostUpdateInput } from "./types.js"
 import { STATIC_POSTS, mergePublished, staticPostBySlug } from "./static-posts.js"
 
+/**
+ * Covers kept in the repository (public/blog) for posts whose text lives in the database.
+ * A cover listed here replaces the one stored on the post, so every cover on the blog
+ * comes from the same brand template. Remove the entry to use the stored cover again.
+ */
+const REPO_COVERS: Record<string, string> = {
+  "why-we-built-our-own-blog": "/blog/why-we-built-our-own-blog/cover-ownblog.jpg",
+}
+
 function rowToPost(row: Record<string, unknown>): Post {
+  const repoCover = REPO_COVERS[String(row.slug)]
   return {
     id: String(row.id),
     slug: String(row.slug),
     title: String(row.title),
     excerpt: String(row.excerpt ?? ""),
     content: String(row.content ?? ""),
-    cover_image_url: row.cover_image_url ? String(row.cover_image_url) : null,
+    cover_image_url: repoCover ?? (row.cover_image_url ? String(row.cover_image_url) : null),
     tags: Array.isArray(row.tags) ? row.tags.map(String) : [],
     status: row.status as PostStatus,
     reading_time_minutes: Number(row.reading_time_minutes ?? 1),
