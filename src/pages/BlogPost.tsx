@@ -39,6 +39,36 @@ function slugify(text: string): string {
   )
 }
 
+/**
+ * Wrap each table, and prepare the wide ones for phones. A table with three or more columns
+ * cannot fit a phone, so there each row is shown as its own block: the first cell is the
+ * row's title and every other cell carries its column heading as a label. The roles keep it
+ * a table for screen readers once the CSS stops laying it out as one.
+ */
+function prepareTables(html: string): string {
+  return html.replace(/<table>([\s\S]*?)<\/table>/g, (_m, inner: string) => {
+    const heads = [...inner.matchAll(/<th(?:\s[^>]*)?>([\s\S]*?)<\/th>/g)].map((h) =>
+      h[1].replace(/<[^>]+>/g, '').replace(/"/g, '&quot;').trim(),
+    )
+    if (heads.length < 3) return `<div class="bp-table"><table>${inner}</table></div>`
+    const body = inner
+      .replace(/<thead>/g, '<thead role="rowgroup">')
+      .replace(/<tbody>/g, '<tbody role="rowgroup">')
+      .replace(/<th(?=[\s>])/g, '<th role="columnheader"')
+      .replace(/<tr>([\s\S]*?)<\/tr>/g, (_row, cells: string) => {
+        let i = 0
+        const labelled = cells.replace(/<td(?=[\s>])/g, () => {
+          const label = heads[i++] ?? ''
+          return `<td role="cell"${label ? ` data-label="${label}"` : ''}`
+        })
+        return `<tr role="row">${labelled}</tr>`
+      })
+    // Long column headings sit above their value instead of beside it.
+    const tall = heads.slice(1).some((h) => h.length > 22)
+    return `<div class="bp-table bp-table--stack${tall ? ' bp-table--tall' : ''}"><table role="table">${body}</table></div>`
+  })
+}
+
 /** Render markdown and give every h2 an id, so the contents list can link to it. */
 function renderPost(content: string): { html: string; headings: Heading[] } {
   const headings: Heading[] = []
@@ -49,7 +79,7 @@ function renderPost(content: string): { html: string; headings: Heading[] } {
   } catch {
     return { html: '<p>Unable to render this post.</p>', headings }
   }
-  html = html.replace(/<table>/g, '<div class="bp-table"><table>').replace(/<\/table>/g, '</table></div>')
+  html = prepareTables(html)
   html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, inner: string) => {
     let id = slugify(inner)
     while (used.has(id)) id += '-2'
