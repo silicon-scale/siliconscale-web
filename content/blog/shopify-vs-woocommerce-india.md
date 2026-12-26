@@ -71,7 +71,7 @@ On these numbers, WooCommerce costs about ₹5,700 a month less, and almost all 
 
 Moving a store means moving products, customers and order history, and keeping your old page addresses working so you do not lose search traffic. Ask whoever does the move how they will redirect old URLs, and test payments and order emails before you switch the domain.
 
-If you are deciding between the two, [tell us what you sell](/contact). We will say which we would pick for your store and why, even if the answer is WooCommerce. If you choose Shopify, our [Shopify development](/services/shopify-development) page shows how we build and run stores.
+If you are deciding between the two, [tell us what you sell](/contact). We will say which we would pick for your store and why, even if the answer is WooCommerce. If you choose Shopify, our [Shopify development](/services/shopify-development) page shows how we build and run stores, and the [pricing page](/pricing) shows what we charge.
 
 ## Common questions
 

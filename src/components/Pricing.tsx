@@ -172,10 +172,11 @@ const STORE_PARTS = [
   'Shopify set up for you: products, payments, shipping and policies',
   'Built on a development store, so Shopify bills you nothing until launch',
   'Your domain connected and the store launched',
+  'Eleven pages are included. More pages, or features rebuilt from apps, are quoted before work starts',
 ] as const
 
 const GLANCE = [
-  { label: 'Headless Store', amount: STORE, per: 'once' },
+  { label: 'Headless Store', amount: STORE, per: 'once, from' },
   { label: 'ChatOrder', amount: 999, per: 'a month, from' },
   { label: 'Store Ops', amount: CARE, per: 'a month, from' },
   { label: 'Custom software', amount: 50000, per: 'from' },
@@ -269,7 +270,7 @@ export default function Pricing() {
               onChange={() => setBuild('headless')}
               title="Headless Store"
               price={rupees(STORE)}
-              per="once"
+              per="once, from"
               line="A custom storefront on Shopify, with the Shopify setup included."
             >
               <ul className="qt-parts">

@@ -7,17 +7,22 @@ import { linkProps } from '@/lib/anchor'
 import { trackEvent } from '@/utils/analytics'
 import NotFound from '@/pages/NotFound'
 import { SERVICE_PAGES } from '../../lib/server/service-pages'
+import { INDIA_LOCALES } from '../../lib/server/locales'
 import '@/components/home/home.css'
 import '@/components/agent/live-agent.css'
 import './service-landing.css'
 import { useMoney } from '@/context/CurrencyContext'
 import { Marked, markPhrase } from '@/i18n/Marked'
+import { useI18n } from '@/i18n/I18nContext'
 import { CurrencyNote } from '@/components/CurrencyControls'
 
 /** Splits the h1 so the marked words sit on the Signal Blue band. */
 export default function ServiceLandingPage() {
   const { slug = '' } = useParams()
   const { mAll } = useMoney()
+  const { locale } = useI18n()
+  // Rupee build prices are for India: English and the Indian languages show them, the others do not.
+  const indiaPrices = locale === null || (INDIA_LOCALES as readonly string[]).includes(locale)
   const source = SERVICE_PAGES[slug]
   const page = useMemo(() => (source ? mAll(source) : source), [source, mAll])
   if (!page) return <NotFound />
@@ -99,7 +104,7 @@ export default function ServiceLandingPage() {
                 {page.costs.rows.map((r) => (
                   <tr key={r.item}>
                     <th scope="row">{r.item}</th>
-                    <td>{r.cost}</td>
+                    <td>{indiaPrices ? r.cost : r.costAbroad ?? r.cost}</td>
                   </tr>
                 ))}
               </tbody>

@@ -56,7 +56,7 @@ New Razorpay accounts activated from 1 July 2026 also get a welcome offer: no pl
 
 This is the number agencies quote, and it varies most. Three things move it:
 
-- **Theme or custom design.** A store built on a Shopify theme costs less and launches sooner. A headless store, with a frontend designed and coded for your products, costs more and gives you a store nobody else has. We explain the trade-off in [Headless Shopify: when it is worth it](/blog/headless-shopify-when-its-worth-it).
+- **Theme or custom design.** A store built on a Shopify theme costs less and launches sooner. A headless store, with a frontend designed and coded for your products, costs more and gives you a store nobody else has. We explain the trade-off in [Headless Shopify: when it is worth it](/blog/headless-shopify-when-its-worth-it), and cost it line by line in [Headless Shopify pricing in India](/blog/headless-shopify-pricing-india).
 - **Catalogue and content.** Uploading 50 products is a different job from 1,500 products with variants, photos and descriptions.
 - **Integrations.** Shipping, COD checks, WhatsApp updates, invoices and a CRM each add work.
 
@@ -92,7 +92,7 @@ For a new store on Basic, plan for:
 - upkeep, either your time or a monthly plan;
 - any paid apps.
 
-If you want a quote for your store, [tell us what you sell](/contact). We will say honestly whether Shopify is the right fit, and what it would cost to build and run. Our [Shopify development](/services/shopify-development) page shows how a project runs.
+If you want a quote for your store, [tell us what you sell](/contact). We will say honestly whether Shopify is the right fit, and what it would cost to build and run. Our [Shopify development](/services/shopify-development) page shows how a project runs, and our own prices are on the [pricing page](/pricing).
 
 ## Common questions
 

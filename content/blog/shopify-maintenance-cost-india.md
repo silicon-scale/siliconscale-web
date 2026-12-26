@@ -48,7 +48,7 @@ Our prices are fixed and public.
 | Growth | ₹5,499 | Everything in Care, plus new pages, offers and banners each month, speed and SEO upkeep, and a monthly sales and traffic report |
 | Partner | ₹7,499 | Everything in Growth, plus new features every month, priority fixes and a monthly call with the founders |
 
-Plans are not bought on the site. You send us the store's address, we look at it, and then we recommend a plan. The details are on the [Store Ops page](/services/store-ops).
+Plans are not bought on the site. You send us the store's address, we look at it, and then we recommend a plan. The details are on the [Store Ops page](/services/store-ops), and every price we charge is on the [pricing page](/pricing).
 
 ## What does a live store actually spend?
 
@@ -61,7 +61,7 @@ A maintenance plan sits on top of costs every Shopify store has:
 - **The Shopify plan.** Basic is ₹1,499 a month on yearly billing, plus GST, on [Shopify's India pricing page](https://www.shopify.in/pricing).
 - **Payment fees.** About 4.4% of online sales on Basic, when you use Razorpay. [Razorpay on Shopify](/blog/razorpay-shopify-india) shows how that adds up.
 - **Paid apps.** Charged separately, on top of the plan.
-- **A rebuild.** A new design or a move to [headless](/blog/headless-shopify-when-its-worth-it) is a project with its own quote.
+- **A rebuild.** A new design or a move to [headless](/blog/headless-shopify-when-its-worth-it) is a project with its own quote. Our [headless build](/services/headless-shopify) starts at ₹35,000; see [headless Shopify pricing in India](/blog/headless-shopify-pricing-india).
 
 ## How to compare two maintenance quotes
 

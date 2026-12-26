@@ -79,7 +79,7 @@ The store's team can read every chat, step in and reply themselves. The agent st
 
 You can chat with the same agent on a demo store, place an order and pay in Razorpay test mode, on our [WhatsApp agent demo](/whatsapp-agent). Every step runs in real systems.
 
-If your customers already order on WhatsApp, [tell us about your store](/contact?service=ai-agents). We will tell you honestly whether an agent would save your team time.
+If your customers already order on WhatsApp, [tell us about your store](/contact?service=ai-agents). We will tell you honestly whether an agent would save your team time. You can [try the agent](/whatsapp-agent) first, and its plans are on the [pricing page](/pricing).
 
 ## Sources
 

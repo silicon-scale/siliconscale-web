@@ -12,14 +12,25 @@ import { PRERENDERED } from "./prerender-content.js"
  * mount. It is the same content React renders, so it is not cloaking.
  */
 
+// The same links the site's own menu and footer carry (src/components/Footer.tsx), so a crawler
+// reading this first HTML can reach every main page without running the app.
 const NAV: [string, string][] = [
   ["/", "Home"],
   ["/services", "Services"],
+  ["/pricing", "Pricing"],
   ["/work", "Work"],
   ["/about", "About"],
   ["/blog", "Blog"],
   ["/team", "Team"],
   ["/contact", "Contact"],
+]
+
+const SERVICES: [string, string][] = [
+  ["/services/shopify-development", "Shopify development"],
+  ["/services/headless-shopify", "Headless Shopify stores"],
+  ["/services/store-ops", "Store Ops plans"],
+  ["/whatsapp-agent", "WhatsApp ordering agent"],
+  ["/tool-stack", "Tool stack"],
 ]
 
 const FOOT: [string, string][] = [
@@ -31,11 +42,13 @@ const FOOT: [string, string][] = [
 function chrome(content: string): string {
   const nav = NAV.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")
   const foot = FOOT.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")
+  const services = SERVICES.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")
   return (
     `<div id="ss-prerender">` +
     `<header><a href="/">SiliconScale Tech</a><nav aria-label="Main"><ul>${nav}</ul></nav></header>` +
     `<main>${content}</main>` +
     `<footer><p>SiliconScale Tech, commerce engineering studio and Shopify Partner. Nellore, Andhra Pradesh, India.</p>` +
+    `<nav aria-label="Services"><ul>${services}</ul></nav>` +
     `<p><a href="mailto:contact@siliconscale.dev">contact@siliconscale.dev</a></p><ul>${foot}</ul></footer>` +
     `</div>`
   )

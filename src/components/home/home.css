@@ -3456,6 +3456,14 @@ a.sp-proof-a:hover { transform: translateX(4px); box-shadow: 0 0 0 1px #8fabd4; 
 .bl-search input::placeholder { color: #8a94a3; }
 .bl-search input:focus { outline: none; box-shadow: inset 0 0 0 1.5px #4a6890; }
 
+/* Guides block on the home page: reuses the blog cards. */
+.hm-guides { --bl-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+.hm-guides-head { display: grid; gap: 1.5rem; }
+.hm-guides-aside { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; max-width: 26rem; }
+@media (min-width: 1024px) { .hm-guides-head { grid-template-columns: 1fr auto; align-items: end; gap: 3rem; } }
+.hm-guides .bl-grid { margin-top: 2.5rem; }
+@media (min-width: 640px) and (max-width: 1023.98px) { .hm-guides .bl-grid > li:nth-child(3) { display: none; } }
+
 .bl-grid { display: grid; gap: 1.25rem; margin-top: 2rem; }
 @media (min-width: 640px) { .bl-grid { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1024px) { .bl-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
@@ -3567,7 +3575,8 @@ a.sp-proof-a:hover { transform: translateX(4px); box-shadow: 0 0 0 1px #8fabd4; 
   .bp-prose .bp-table--stack tbody tr:last-child { border-bottom: 0; }
   .bp-prose .bp-table--stack td { padding: 0; border: 0; overflow-wrap: anywhere; }
   .bp-prose .bp-table--stack td:first-child { padding-bottom: 0.6rem; font-size: 1.02rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.02em; color: #0b1220; }
-  .bp-prose .bp-table--stack td:first-child:empty { display: none; }
+  .bp-prose .bp-table--stack td:first-child:empty,
+  .bp-prose .bp-table--stack td:not(:first-child):empty { display: none; }
   /* The label sits in the cell's left padding, so links and bold text in the value stay in one flow. */
   /* The label floats in the cell's left padding: the cell grows with whichever is taller, and
      links or bold text in the value stay in one flow. */
@@ -5024,12 +5033,12 @@ html[data-script='tamil'] .hp-flow-bar .hp-cta-label { font-size: 0.8em; }
 @media (min-width: 1100px) { .qt-hero-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4rem; align-items: end; } }
 .qt-lede { max-width: 38rem; }
 .qt-india { margin-top: 2.25rem; font-size: 0.86rem; line-height: 1.6; color: var(--ink-3); }
-.qt-glance { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; }
+.qt-glance { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 2rem; }
 @media (min-width: 640px) { .qt-glance { grid-template-columns: repeat(4, auto); gap: 2.5rem; justify-content: start; } }
 .qt-glance div { display: flex; flex-direction: column-reverse; gap: 0.35rem; }
 .qt-glance dt { font-size: 0.75rem; color: var(--ink-3); }
 .qt-glance dd { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.qt-glance dd small { display: block; margin-top: 0.4rem; font-size: 0.7rem; font-weight: 400; letter-spacing: 0; color: var(--ink-3); }
+.qt-glance dd small { display: block; margin-top: 0.4rem; font-size: 0.7rem; font-weight: 400; letter-spacing: 0; line-height: 1.35; white-space: normal; color: var(--ink-3); }
 
 .qt-builder { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: start; }
 .qt-choices, .qt-slip { min-width: 0; }
@@ -5066,7 +5075,8 @@ html[data-script='tamil'] .hp-flow-bar .hp-cta-label { font-size: 0.8em; }
 .qt-option-line { font-size: 0.86rem; line-height: 1.5; color: var(--ink-3); }
 .qt-option-price { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .qt-option-price b { display: block; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
-.qt-option-price small { display: block; margin-top: 0.15rem; font-size: 0.72rem; color: var(--ink-3); }
+/* The label under the price may wrap (long in Tamil and Telugu) rather than run into the title. */
+.qt-option-price small { display: block; max-width: 7.5rem; margin-top: 0.15rem; margin-inline-start: auto; font-size: 0.72rem; line-height: 1.35; white-space: normal; color: var(--ink-3); }
 .qt-option-more { grid-column: 2 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease); }
 .qt-option[data-on='true'] .qt-option-more { grid-template-rows: 1fr; }
 .qt-option-more > * { min-height: 0; overflow: hidden; }

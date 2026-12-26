@@ -25,6 +25,7 @@ import { HomeProcess } from './HomeProcess'
 import { HomeNumbers } from './HomeNumbers'
 import { AgentDemo } from './AgentDemo'
 import { Voices } from './Voices'
+import { HomeGuides } from './HomeGuides'
 import './home.css'
 import { Money } from '@/context/CurrencyContext'
 import { CurrencyNote } from '@/components/CurrencyControls'
@@ -423,6 +424,7 @@ function HomeSectionsComponent() {
       <HomeProcess />
       <Plans />
       <Voices />
+      <HomeGuides />
       <HomeContact />
     </div>
   )
