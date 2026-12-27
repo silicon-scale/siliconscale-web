@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node"
-import { isAdminRequest, requireAdmin } from "../../lib/server/auth.js"
+import { isAdminRequest } from "../../lib/server/auth.js"
+import { requireAdminOrConsole } from "../../lib/server/console-auth.js"
 import { createPost, listPosts } from "../../lib/server/posts.js"
 import { badRequest, json, methodNotAllowed, serverError } from "../../lib/server/response.js"
 import type { PostInput, PostStatus } from "../../lib/server/types.js"
@@ -25,7 +26,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     if (req.method === "POST") {
-      if (!requireAdmin(req, res)) return
+      if (!(await requireAdminOrConsole(req, res))) return
 
       const body = (req.body ?? {}) as PostInput
       if (!body.slug || !body.title) {
