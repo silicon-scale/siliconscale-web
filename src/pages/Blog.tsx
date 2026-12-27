@@ -26,7 +26,7 @@ function Featured({ post }: { post: Post }) {
       onClick={() => trackEvent('blog_open', { slug: post.slug, from: 'featured' })}
     >
       <span className="bl-feat-media">
-        <PostCover post={post} eager sizes="(max-width: 1023px) 92vw, 56vw" />
+        <PostCover post={post} eager sizes="(max-width: 1099px) 92vw, 56vw" />
         <span className="bl-feat-badge">Latest</span>
       </span>
       <span className="bl-feat-copy">
