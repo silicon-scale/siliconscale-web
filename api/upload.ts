@@ -1,6 +1,6 @@
 import { put } from "@vercel/blob"
 import type { VercelRequest, VercelResponse } from "@vercel/node"
-import { requireAdmin } from "../lib/server/auth.js"
+import { requireAdminOrConsole } from "../lib/server/console-auth.js"
 import { badRequest, json, methodNotAllowed, serverError } from "../lib/server/response.js"
 
 export const config = {
@@ -35,7 +35,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return
   }
 
-  if (!requireAdmin(req, res)) return
+  if (!(await requireAdminOrConsole(req, res))) return
 
   const token = process.env.BLOB_READ_WRITE_TOKEN
   if (!token) {
