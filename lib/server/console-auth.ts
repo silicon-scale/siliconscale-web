@@ -8,7 +8,8 @@ import { isAdminRequest } from "./auth.js"
  * The console runs on Google Cloud. Google signs a short-lived token saying which
  * service account a server runs as, and for which website the token was made. We
  * accept only tokens signed by Google, made for siliconscale.dev, by the console's
- * account. That account may add a post, upload a cover and send Pavan a note.
+ * account. That account may add a post, upload a cover, send Pavan a note and
+ * answer people who wrote to hello@siliconscale.dev.
  * It can't change or delete posts, and can't open the admin pages.
  */
 const CONSOLE = "agent-console@project-5614cce8-92a1-4829-9de.iam.gserviceaccount.com"
